@@ -1,0 +1,76 @@
+---
+title: "Traffic Analysis"
+description: Analysis of __ and __ using SQL
+author: Ava Li
+date: December 4, 2026
+format: html
+code-fold: true
+execute:
+    warning: false
+    message: false
+---
+
+## Data Source
+Pierson et al. (2020) citation + openpolicing.stanford.edu
+Pierson, Emma, Camelia Simoiu, Jan Overgoor, et al. 2020. “A Large-Scale Analysis of Racial Disparities in Police Stops Across the United States.” Nature Human Behaviour, 1–10.
+
+
+## Plan
+what i plan to do (3-4 sent)
+
+- how stop volume changed by year across 3 cities 
+- how search or arrest rates differ by driver race // age across three datasets
+- how search or arrest rates differ by time-of-day patterns // day of week
+- reasons for stop
+- type of car 
+- length of stop
+
+
+CODE
+
+## Setup
+```{r}
+library(DBI)
+library(tidyverse)
+
+con_traffic <- DBI::dbConnect(
+  RMariaDB::MariaDB(),
+  dbname = "traffic",
+  host = Sys.getenv("TRAFFIC_HOST"),
+  user = Sys.getenv("TRAFFIC_USER"),
+  password = Sys.getenv("TRAFFIC_PWD")
+)
+```
+
+## Exploring the tables
+
+```{sql}
+--| connection: con_traffic
+SHOW TABLES;
+```
+
+
+## Analysis
+```{sql}
+--| connection: con_traffic
+--| output.var: stops_df
+
+SELECT __
+
+```
+
+```{r}
+
+ggplot
+```
+
+sentences describing plots/tables -- what reader sees
+
+
+## Summary
+description of what i did (3-4 sent)
+
+
+```{r}
+dbDisconnect(con_traffic)
+```
