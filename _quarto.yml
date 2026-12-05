@@ -20,6 +20,8 @@ website:
             href: tx2026.qmd
           - text: "Ethics: Data and Power"
             href: ethics.qmd
+          - text: "Traffic Stop Analysis"
+            href: traffic.qmd
 
 
 format:

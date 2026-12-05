@@ -1,6 +1,6 @@
 ---
-title: "Traffic Analysis"
-description: Analysis of __ and __ using SQL
+title: "Traffic Stop Data Analyss"
+description: Analysis of search rate vs. contraband-found rate using SQL
 author: Ava Li
 date: December 4, 2026
 format: html
@@ -10,29 +10,24 @@ execute:
     message: false
 ---
 
-## Data Source
-Pierson et al. (2020) citation + openpolicing.stanford.edu
-Pierson, Emma, Camelia Simoiu, Jan Overgoor, et al. 2020. “A Large-Scale Analysis of Racial Disparities in Police Stops Across the United States.” Nature Human Behaviour, 1–10.
+## The Data
+Pierson, Emma, Camelia Simoiu, Jan Overgoor, et al. 2020. “A Large-Scale Analysis of Racial Disparities in Police Stops Across the United States.” Nature Human Behaviour, 1–10. https://openpolicing.stanford.edu/
 
+This project uses SQL to query a database that includes a compilation of the Stanford Open Policing Project, published in Pierson et al. (2020). The project aims to collect and standardize data on vehicle and pedestrain stops from law enforcement throughout the U.S. This SQL database includes 88 tables from 42 different states, detailing interactions of police with vehicular occupants during traffic stops.
 
 ## Plan
-what i plan to do (3-4 sent)
+I plan to compare how often searches happen during traffic stops, and how often they actually find contraband. I will compare search rates and contraband-found rates across different races as well. The results will give insight into whether certain groups are searched more often than others, and whether those searches are actually yield contraband, possibly being an indicator of predijuce or bias. 
 
-- how stop volume changed by year across 3 cities 
-- how search or arrest rates differ by driver race // age across three datasets
-- how search or arrest rates differ by time-of-day patterns // day of week
-- reasons for stop
-- type of car 
-- length of stop
-
-
-CODE
+I am examining the "hit rate" by race, comparing the search rate to the contraband-found rate across 3 states. 
+* Search rate = searches / all stops, by race
+* Hit rate = searches that found contraband / all searches, by race
 
 ## Setup
 ```{r}
 library(DBI)
 library(tidyverse)
 
+Sys.setenv(MARIADB_TLS_DISABLE_PEER_VERIFICATION = 1)
 con_traffic <- DBI::dbConnect(
   RMariaDB::MariaDB(),
   dbname = "traffic",
@@ -44,25 +39,8 @@ con_traffic <- DBI::dbConnect(
 
 ## Exploring the tables
 
-```{sql}
---| connection: con_traffic
-SHOW TABLES;
-```
-
 
 ## Analysis
-```{sql}
---| connection: con_traffic
---| output.var: stops_df
-
-SELECT __
-
-```
-
-```{r}
-
-ggplot
-```
 
 sentences describing plots/tables -- what reader sees
 
