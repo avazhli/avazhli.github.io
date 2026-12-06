@@ -8,7 +8,7 @@
 
 <meta name="author" content="Ava Li">
 <meta name="dcterms.date" content="2026-12-04">
-<meta name="description" content="Analysis of search rate vs.&nbsp;contraband-found rate using SQL">
+<meta name="description" content="Analysis of search rate vs.&nbsp;contraband-found rate using SQL &amp; R">
 
 <title>Traffic Stop Data Analysis – Ava Li</title>
 <style>
@@ -186,8 +186,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
    
   <ul>
   <li><a href="#the-data" id="toc-the-data" class="nav-link active" data-scroll-target="#the-data">The Data</a></li>
-  <li><a href="#plan" id="toc-plan" class="nav-link" data-scroll-target="#plan">Plan</a></li>
-  <li><a href="#setup-and-exploring-the-tables" id="toc-setup-and-exploring-the-tables" class="nav-link" data-scroll-target="#setup-and-exploring-the-tables">Setup and exploring the tables</a></li>
+  <li><a href="#the-plan" id="toc-the-plan" class="nav-link" data-scroll-target="#the-plan">The Plan</a></li>
+  <li><a href="#setup-and-data-exploration" id="toc-setup-and-data-exploration" class="nav-link" data-scroll-target="#setup-and-data-exploration">Setup and Data Exploration</a></li>
   <li><a href="#analysis" id="toc-analysis" class="nav-link" data-scroll-target="#analysis">Analysis</a></li>
   <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary">Summary</a></li>
   </ul>
@@ -203,7 +203,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <div>
   <div class="description">
-    Analysis of search rate vs.&nbsp;contraband-found rate using SQL
+    Analysis of search rate vs.&nbsp;contraband-found rate using SQL &amp; R
   </div>
 </div>
 
@@ -234,20 +234,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <section id="the-data" class="level2">
 <h2 class="anchored" data-anchor-id="the-data">The Data</h2>
-<p>This project uses SQL to query a database that includes a compilation of the Stanford Open Policing Project, published in Pierson et al.&nbsp;(2020). The project aims to collect and standardize data on vehicle and pedestrain stops from law enforcement throughout the U.S. This SQL database includes 88 tables from 42 different states, detailing interactions of police with vehicular occupants during traffic stops.</p>
-<p>Pierson, Emma, Camelia Simoiu, Jan Overgoor, et al.&nbsp;2020. “A Large-Scale Analysis of Racial Disparities in Police Stops Across the United States.” Nature Human Behaviour, 1–10. https://openpolicing.stanford.edu/</p>
+<p>This project uses SQL to query a database compiled from the Stanford Open Policing Project, which aims to collect and standardize data on vehicle and pedestrian stops across the U.S. The database includes 88 tables covering 42 different states, detailing interactions between state and local law enforcement agencies and the public during traffic stops.</p>
+<p>Reference: Pierson, Emma, Camelia Simoiu, Jan Overgoor, et al.&nbsp;2020. “A Large-Scale Analysis of Racial Disparities in Police Stops Across the United States.” Nature Human Behaviour, 1–10. Data available at https://openpolicing.stanford.edu/.</p>
 </section>
-<section id="plan" class="level2">
-<h2 class="anchored" data-anchor-id="plan">Plan</h2>
-<p>I plan to compare how often searches happen during traffic stops, and how often they actually find contraband. I will compare search rates and contraband-found rates across different races as well. The results will give insight into whether certain groups are searched more often than others, and whether those searches are actually yield contraband, possibly being an indicator of predijuce or bias.</p>
-<p>I am examining the “hit rate” by race, comparing the search rate to the contraband-found rate across 3 Californian cities (San Diego, San Francisco, San Jose).</p>
-<ul>
-<li>Search rate = searches / all stops, by race</li>
-<li>Hit rate = searches that found contraband / all searches, by race</li>
-</ul>
+<section id="the-plan" class="level2">
+<h2 class="anchored" data-anchor-id="the-plan">The Plan</h2>
+<p>For this analysis, I plan to compare how often police conduct searches during traffic stops with how often those searches actually find contraband. This analysis will be broken down by driver race and be conducted across four Californian cities: San Francisco, San Diego, Oakland, and San Jose. I define the search rate as the share of traffic stops that involve a search, and the “hit” rate as the share of searches that find contraband. Together, these results will give insight into whether certain groups are searched more often than others, and whether those searches are equally likely to uncover contraband. If a group is searched more often but its searches are less fruitful, that pattern could be an indicator of a lower threshold applied in deciding to search that group. I will use SQL to access the data, then combine the four city tables, before calculating and comparing both rates by race, presenting the finding in multiple figures.</p>
 </section>
-<section id="setup-and-exploring-the-tables" class="level2">
-<h2 class="anchored" data-anchor-id="setup-and-exploring-the-tables">Setup and exploring the tables</h2>
+<section id="setup-and-data-exploration" class="level2">
+<h2 class="anchored" data-anchor-id="setup-and-data-exploration">Setup and Data Exploration</h2>
 <p>First I connected to the remote SQL database.</p>
 <div class="cell">
 <details class="code-fold">
@@ -314,7 +309,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </table>
 </div>
 </div>
-<p>Next, I gained insight into what variables were measured in each dataset.</p>
+<p>Next, I checked what variables were recorded in the San Francscio table and checked that the three other city tables had the same variables and names.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
@@ -419,7 +414,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </table>
 </div>
 </div>
-<p>I decided to focus on search rate and contraband-found rate by race. Here, I am selecting the variables I want to focus on, grouping the values by race.</p>
+<p>I decided to focus on search rate and contraband-found rate by subject race. As a first check, I counted the stops, searches, and contraband finds by race in the San Francisco table.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
@@ -479,7 +474,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="analysis" class="level2">
 <h2 class="anchored" data-anchor-id="analysis">Analysis</h2>
-<p>In order to explore my research question, I first select the variables I want to examine, then combine the data from all four cities into one table. I also created a new variable that contains the number of “hits.”</p>
+<p>To explore my research question, I first selected the variables I wanted to examine, then combined the data from all four cities into one, using UNION ALL. I also created a new variable that contains the number of “hits”, describing the number of stops in which a search found contraband.</p>
 <div class="cell" data-output.var="hit_table">
 <details class="code-fold">
 <summary>Code</summary>
@@ -528,7 +523,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb5-43"><a href="#cb5-43" aria-hidden="true" tabindex="-1"></a><span class="kw">ORDER</span> <span class="kw">BY</span> dataset, race;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<p>After creating a new table consisting of all four cities, I calculate the search rate and hit rate by race for each city. Then, with this new data table, I explore the relationship between race and search rate. This figure shows the share of stops with searches by driver race in each of the four cities. We can see that across all cities, Black and Hispanic individuals are subject to searches during traffic stops at a higher rate than other races, with almost 40% of Black drivers being searched in Oakland.</p>
+<p>After creating the table consisting of all four cities, I calculated the search rate (searches/stops) and hit rate (hits/searches) for each race in each city. In exploring the relationship between race and search rate, this figure shows the share of stops that involved searches by driver race, with one panel per city. We can see that across all cities, Black and Hispanic individuals are subject to searches during traffic stops more often than other races. This gap is largest in Oakland, with almost 40% of Black drivers being searched, compared to about 15% for white individuals. In San Jose, Black and Hispanic drivers are searched at a high rate, with searches performed during one in three traffic stops. Overall, search rates are much lower in San Francisco and San Jose, though the same search patterns hold.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
@@ -537,51 +532,23 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>         <span class="at">hit_rate =</span> n_hits<span class="sc">/</span>n_searches,</span>
 <span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>         <span class="at">race =</span> <span class="fu">fct_relevel</span>(race, <span class="st">"black"</span>, <span class="st">"hispanic"</span>, </span>
 <span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>              <span class="st">"asian/pacific islander"</span>, <span class="st">"white"</span>, <span class="st">"other"</span>))</span>
-<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>hit_table</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(hit_table)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
-<pre><code>         dataset                   race n_stops n_searches n_contraband n_hits
-1        Oakland asian/pacific islander    8099       1304          176    176
-2        Oakland                  black   78925      30025         4364   4364
-3        Oakland               hispanic   26257       6722         1116   1116
-4        Oakland                  other    4498        706           85     85
-5        Oakland                  white   15628       2400          411    411
-6      San Diego asian/pacific islander   32541        910           95     95
-7      San Diego                  black   42705       3873          361    361
-8      San Diego               hispanic  117083       6501          528    528
-9      San Diego                  other   27238        451           43     43
-10     San Diego                  white  162226       4510          518    518
-11 San Francisco asian/pacific islander  157684       2861         1033   1033
-12 San Francisco                  black  152196      23622         2183   2183
-13 San Francisco               hispanic  116014      11445         1165   1165
-14 San Francisco                  other  106858       3746          761    761
-15 San Francisco                  white  372318      11707         2834   2834
-16      San Jose asian/pacific islander   16062       2155          388    388
-17      San Jose                  black   13538       4398          821    821
-18      San Jose               hispanic   79885      27157         4266   4266
-19      San Jose                  other   11523       1574          358    358
-20      San Jose                  white   26341       6411         1272   1272
-   search_rate   hit_rate
-1   0.16100753 0.13496933
-2   0.38042445 0.14534555
-3   0.25600792 0.16602202
-4   0.15695865 0.12039660
-5   0.15357051 0.17125000
-6   0.02796472 0.10439560
-7   0.09069196 0.09320940
-8   0.05552471 0.08121827
-9   0.01655775 0.09534368
-10  0.02780072 0.11485588
-11  0.01814388 0.36106257
-12  0.15520776 0.09241385
-13  0.09865189 0.10179118
-14  0.03505587 0.20315003
-15  0.03144355 0.24207739
-16  0.13416760 0.18004640
-17  0.32486335 0.18667576
-18  0.33995118 0.15708657
-19  0.13659637 0.22744600
-20  0.24338484 0.19840898</code></pre>
+<pre><code>    dataset                   race n_stops n_searches n_contraband n_hits
+1   Oakland asian/pacific islander    8099       1304          176    176
+2   Oakland                  black   78925      30025         4364   4364
+3   Oakland               hispanic   26257       6722         1116   1116
+4   Oakland                  other    4498        706           85     85
+5   Oakland                  white   15628       2400          411    411
+6 San Diego asian/pacific islander   32541        910           95     95
+  search_rate  hit_rate
+1  0.16100753 0.1349693
+2  0.38042445 0.1453455
+3  0.25600792 0.1660220
+4  0.15695865 0.1203966
+5  0.15357051 0.1712500
+6  0.02796472 0.1043956</code></pre>
 </div>
 <details class="code-fold">
 <summary>Code</summary>
@@ -608,7 +575,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </div>
-<p>Next, we can see what percentage of searches conducted during traffic stops actually find contraband. By plotting driver race by share of searches finding contraband, it is clear that in most cities, the “hit” rate is fairly even across all races. San Francisco exhibits an exception to this generalization, in which Asian/Pacific Islanders are more often found in possession of contraband followed by white individuals, both at much greater rates (almost two to three times more) than Black and Hispanic individuals.</p>
+<p>This figure shows the share of searches conducted during traffic stops that found contraband. By plotting across driver race, it is clear that in most cities, the “hit” rate is fairly similar across all races (around 10-20%). San Francisco exhibits an exception to this generalization, in which Asian/Pacific Islanders are more often found in possession of contraband (about 35%), followed by white individuals (about 25%). Both groups have much greater rates of found contraband, roughly three to four times as often as in searches of Black and Hispanic individuals. In every city and for every group, fewer than half of searches found contraband.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
@@ -635,7 +602,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </div>
-<p>Putting these findings together,</p>
+<p>Putting these findings together, this figure plots each group’s search rate against its hit rate, with one panel per city. Points farther right are groups searched more often, and points higher up mean higher hit rates. In Oakland, San Diego, and San Jose, Black and Hispanic drivers sit to the right of other groups, but at similar or slightly lower heights, meaning they are searched more often, but often without searches being more productive. In San Francisco, Black and Hispanic groups are searched at higher rates, however, they have the lowest hit rates, with white and Asian/Pacific Islanders having almost no searches while having the high hit rates.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
@@ -662,7 +629,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </div>
-<p>In this figure, it is clear that hit rate remains relatively equal across all races, while serach rates vary and are disproportionately higher for Black and Hispanic individuals.</p>
+<p>This figure places each group’s search rate next to its hit rate. In Oakland and San Jose, it is clear that the search rate for Black and Hispanic drivers exceeds their hit rate, while for other groups, the rates are more similar. In San Diego and San Francisco, Black and Hispanic individuals are searched at similar rates to their hit rates, while white and Asian/Pacific Islander drivers seem to be under-searched, with their hit rates being exponentionally greater that their search rates. Overall, hit rates are relatively equal across all racial groups in most cities, while search rates are disproportionately higher for Black and Hispanic individuals.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
@@ -695,8 +662,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="summary" class="level2">
 <h2 class="anchored" data-anchor-id="summary">Summary</h2>
-<p>In this project, I explored the ___ database, containing information on ___.</p>
-<p>I chose to compare the search rate and contraband-found rate or “hit rate” by race across four Californian cities of San Francisco, San Jose, Oakland, and San Diego. I found that while Black and Hispanic individuals are disproportionately searched at traffic stops, contraband is found less than half the time. While search rates are skewed twoards Black and Hispanic individuals, hit rates are relatively equal across all groups, with the exception of Asian/Pacific Islanders and White individuals having higher hit rates in San Francisco.</p>
+<p>In this project, I explored the Stanford Open Policing Project database, which contains traffic and pedestrian stop records from across the U.S. I compared search rates and contraband “hit” rates by subject race in four California cities: San Francisco, San Diego, Oakland, and San Jose.</p>
+<p>I found that Black and Hispanic individuals were disproportionately searched compared to other groups in every city, reaching as high as 30-40% of traffic stops. Fewer than half of searches across all four cities found contraband for any group, with hit rates fairly similar across groups in three of the four cities. San Francisco was the excpetion, with Black and Hispanic drivers having higher search rates but the lowest hit rates, while white and Asian/Pacific Islander drivers had high hit rates with almost non-existent search rates. These results show disparities in who gets searched, which could be associated with a lower threshold for searching applied to Black and Hispanic individuals. This could reflect prejudice or bias against certain groups, however the data can show these disparities but not their cause.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>

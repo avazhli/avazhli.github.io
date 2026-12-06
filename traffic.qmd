@@ -1,6 +1,6 @@
 ---
 title: "Traffic Stop Data Analysis"
-description: Analysis of search rate vs. contraband-found rate using SQL
+description: Analysis of search rate vs. contraband-found rate using SQL & R
 author: Ava Li
 date: December 4, 2026
 format: html
@@ -11,14 +11,15 @@ execute:
 ---
 
 ## The Data
-This project uses SQL to query a database compiled from the Stanford Open Policing Project. The project aims to collect and standardize data on vehicle and pedestrian stops by state and local law enforcement agencies across the U.S. The database includes 88 tables covering 42 different states, detailing interactions between police and the public during traffic stops.
+This project uses SQL to query a database compiled from the Stanford Open Policing Project, which aims to collect and standardize data on vehicle and pedestrian stops across the U.S. The database includes 88 tables covering 42 different states, detailing interactions between state and local law enforcement agencies and the public during traffic stops.
 
-Reference: Pierson, Emma, Camelia Simoiu, Jan Overgoor, et al. 2020. “A Large-Scale Analysis of Racial Disparities in Police Stops Across the United States.” Nature Human Behaviour, 1–10. Data available at https://openpolicing.stanford.edu/.
+Reference: Pierson, Emma, Camelia Simoiu, Jan Overgoor, et al. 2020. “A Large-Scale Analysis of Racial Disparities in Police Stops Across the United States.” Nature Human Behaviour, 1–10. 
+Data available at https://openpolicing.stanford.edu/.
 
-## Plan
-For this analysis, I plan to compare how often police search drivers during traffic stops with how often those searches actually find contraband. This analysis will be broken down by driver race and across four Californian cities: San Francisco, San Diego, Oakland, and San Jose. I define the search rate as the share of traffic stops that involve a search, and the "hit rate" as the share of searches that find contraband. Together, these results will give insight into whether certain groups are searched more often than others, and whether those searches are equally likely to uncover contraband. If a group is searched more often but its searches are less fruitful, that pattern could be an indicator of a lower threshold applied in deciding to search that group. I will use SQL to access the data, then combine the four city tables, before calculating and comparing both rates by race, presenting the finding in multiple figures.
+## The Plan
+For this analysis, I plan to compare how often police conduct searches during traffic stops with how often those searches actually find contraband. This analysis will be broken down by driver race and be conducted across four Californian cities: San Francisco, San Diego, Oakland, and San Jose. I define the search rate as the share of traffic stops that involve a search, and the "hit" rate as the share of searches that find contraband. Together, these results will give insight into whether certain groups are searched more often than others, and whether those searches are equally likely to uncover contraband. If a group is searched more often but its searches are less fruitful, that pattern could be an indicator of a lower threshold applied in deciding to search that group. I will use SQL to access the data, then combine the four city tables, before calculating and comparing both rates by race, presenting the finding in multiple figures.
 
-## Setup and exploring the tables
+## Setup and Data Exploration 
 First I connected to the remote SQL database.
 ```{r}
 library(DBI)
@@ -59,7 +60,7 @@ ORDER BY n_stops DESC;
 ```
 
 ## Analysis
-To explore my research question, I first selected the variables I want to examine, then combined the data from all four cities into one, using UNION ALL. I also created a new variable that contains the number of "hits", describing the number of stops in which a search found contraband.
+To explore my research question, I first selected the variables I wanted to examine, then combined the data from all four cities into one, using UNION ALL. I also created a new variable that contains the number of "hits", describing the number of stops in which a search found contraband.
 ```{sql}
 --| connection: con_traffic
 --| output.var: hit_table
@@ -108,7 +109,7 @@ GROUP BY subject_race
 ORDER BY dataset, race;
 ```
 
-After creating the table consisting of all four cities, I calculated the search rate (searches/stops) and hit rate (hits/searches) for each race in each city. In exploring the relationship between race and search rate, this figure shows the share of stops that involved searches by driver race, with one panel per city. We can see that across all cities, Black and Hispanic individuals are subject to searches during traffic stops more often than other races. This gap is largest in Oakland, with almost 40% of Black drivers being searched, compared to about 15% for white individuals. In San Jose, Black and Hispanic drivers are searched at a high rate, almost one third of cases. Overall, search rates are much lower in San Francisco and San Jose, though the same search patterns hold.
+After creating the table consisting of all four cities, I calculated the search rate (searches/stops) and hit rate (hits/searches) for each race in each city. In exploring the relationship between race and search rate, this figure shows the share of stops that involved searches by driver race, with one panel per city. We can see that across all cities, Black and Hispanic individuals are subject to searches during traffic stops more often than other races. This gap is largest in Oakland, with almost 40% of Black drivers being searched, compared to about 15% for white individuals. In San Jose, Black and Hispanic drivers are searched at a high rate, with searches performed during one in three traffic stops. Overall, search rates are much lower in San Francisco and San Jose, though the same search patterns hold.
 ```{r}
 hit_table <- hit_table |>
   mutate(search_rate = n_searches/n_stops, 
@@ -133,7 +134,7 @@ ggplot(hit_table, aes(x = race, y = search_rate, fill = race)) +
     theme(axis.text.x = element_text(angle = 45, hjust = 1))
 ```
 
-This figure shows the share of searches conducted during traffic stops that found contraband. By plotting across driver race, it is clear that in most cities, the "hit" rate is fairly similar across all races, around 10-20%. San Francisco exhibits an exception to this generalization, in which Asian/Pacific Islanders are more often found in possession of contraband at a rate of about 35%, followed by white individuals at about 25%. Both groups have much greater rates of found contraband roughly three to four times as often as searches of Black and Hispanic individuals. In every city and for every group, fewer than half of searches found contraband.
+This figure shows the share of searches conducted during traffic stops that found contraband. By plotting across driver race, it is clear that in most cities, the "hit" rate is fairly similar across all races (around 10-20%). San Francisco exhibits an exception to this generalization, in which Asian/Pacific Islanders are more often found in possession of contraband (about 35%), followed by white individuals (about 25%). Both groups have much greater rates of found contraband, roughly three to four times as often as in searches of Black and Hispanic individuals. In every city and for every group, fewer than half of searches found contraband.
 ```{r}
 ggplot(hit_table, aes(x = race, y = hit_rate, fill = race)) +
     geom_col() +
@@ -169,7 +170,7 @@ ggplot(hit_table, aes(x = search_rate, y = hit_rate, color = race)) +
          color = "Driver race")
 ```
 
-This figure places each group's search rate next to its hit rate. In Oakland and San Jose, it is clear that the search rate for Black and Hispanic drivers exceeds their hit rate, while for other groups, the rates are more similar. In San Diego and San Francisco, Black and Hispanic individuals are searched at similar rates to their hit rates, however, white and Asian/Pacific Islander drivers seem to be under-searched, with their hit rates being exponentionally greater that their search rates. Overall, hit rates are relatively equal across all racial groups in most cities, while search rates are disproportionately higher for Black and Hispanic individuals. 
+This figure places each group's search rate next to its hit rate. In Oakland and San Jose, it is clear that the search rate for Black and Hispanic drivers exceeds their hit rate, while for other groups, the rates are more similar. In San Diego and San Francisco, Black and Hispanic individuals are searched at similar rates to their hit rates, while white and Asian/Pacific Islander drivers seem to be under-searched, with their hit rates being exponentionally greater that their search rates. Overall, hit rates are relatively equal across all racial groups in most cities, while search rates are disproportionately higher for Black and Hispanic individuals. 
 ```{r}
 hit_table |>
   pivot_longer(c(search_rate, hit_rate), 
@@ -192,7 +193,7 @@ hit_table |>
 
 
 ## Summary
-In this project, I explored the Stanford Open Policing Project database, which contains traffic and pedestrian stop records from across the U.S. I compared search rates and contraband "hit" rates by subject race in four California cities: San Francisco, San Diego, Oakland, and San Jose. I used SQL to combine the city tables and count stops, searches, and hits, then calculated and plotted the rates in R.
+In this project, I explored the Stanford Open Policing Project database, which contains traffic and pedestrian stop records from across the U.S. I compared search rates and contraband "hit" rates by subject race in four California cities: San Francisco, San Diego, Oakland, and San Jose. 
 
 I found that Black and Hispanic individuals were disproportionately searched compared to other groups in every city, reaching as high as 30-40% of traffic stops. Fewer than half of searches across all four cities found contraband for any group, with hit rates fairly similar across groups in three of the four cities. San Francisco was the excpetion, with Black and Hispanic drivers having higher search rates but the lowest hit rates, while white and Asian/Pacific Islander drivers had high hit rates with almost non-existent search rates. These results show disparities in who gets searched, which could be associated with a lower threshold for searching applied to Black and Hispanic individuals. This could reflect prejudice or bias against certain groups, however the data can show these disparities but not their cause.
 
