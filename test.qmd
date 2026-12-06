@@ -1,0 +1,72 @@
+CALIFORNA
+```{sql}
+--| connection: con_traffic
+SELECT subject_race, COUNT(1) AS n_stops,
+       SUM(search_conducted) AS n_searches,
+       SUM(contraband_found) AS n_contraband
+FROM ca_san_francisco_2020_04_01
+GROUP BY subject_race
+ORDER BY n_stops DESC;
+```
+
+```{sql}
+--| connection: con_traffic
+SELECT subject_race, COUNT(1) AS n_stops,
+       SUM(search_conducted) AS n_searches,
+       SUM(contraband_found) AS n_contraband
+FROM ca_san_diego_2020_04_01
+GROUP BY subject_race
+ORDER BY n_stops DESC;
+```
+
+```{sql}
+--| connection: con_traffic
+SELECT subject_race, COUNT(1) AS n_stops,
+       SUM(search_conducted) AS n_searches,
+       SUM(contraband_found) AS n_contraband
+FROM ca_oakland_2020_04_01
+GROUP BY subject_race
+ORDER BY n_stops DESC;
+```
+
+```{sql}
+--| connection: con_traffic
+SELECT subject_race, COUNT(1) AS n_stops,
+       SUM(search_conducted) AS n_searches,
+       SUM(contraband_found) AS n_contraband
+FROM ca_san_jose_2020_04_01
+GROUP BY subject_race
+ORDER BY n_stops DESC;
+```
+
+
+NORTH CAROLINA
+```{sql}
+--| connection: con_traffic
+SELECT subject_race, COUNT(1) AS n_stops,
+       SUM(search_conducted) AS n_searches,
+       SUM(contraband_found) AS n_contraband
+FROM nc_greensboro_2020_04_01
+GROUP BY subject_race
+ORDER BY n_stops DESC;
+```
+
+```{sql}
+--| connection: con_traffic
+SELECT subject_race, COUNT(1) AS n_stops,
+       SUM(search_conducted) AS n_searches,
+       SUM(contraband_found) AS n_contraband
+FROM nc_charlotte_2020_04_01
+GROUP BY subject_race
+ORDER BY n_stops DESC;
+```
+
+```{sql}
+--| connection: con_traffic
+SELECT subject_race, COUNT(1) AS n_stops,
+       SUM(search_conducted) AS n_searches,
+       SUM(contraband_found) AS n_contraband
+FROM nc_raleigh_2020_04_01
+GROUP BY subject_race
+ORDER BY n_stops DESC;
+```
