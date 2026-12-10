@@ -3,6 +3,7 @@ title: "NSF Grant Terminations"
 description: Analysis of NSF grants terminated by the Trump Administration from TidyTuesday
 author: Ava Li
 date: September 30, 2026
+date-modified: today
 format: html
 code-fold: true
 ---
@@ -23,6 +24,10 @@ Retrieved from TidyTuesday:
 
 The dataset includes information on grants for scientific research and education projects from the U.S. National Science Foundation (NSF) that have been terminated by the Trump administration in 2025. The data was collected by Grant Watch through crowdsourcing from researchers and program administrators, as the administration has not released information on these terminations. 
 
+## Introduction
+This is one of two first exploratory attempts at using R to visualize data. I chose weekly National Science Foundation grant terminations because of its relevance to the current presidential administration and its invovlement in a greater __ of research grant terminations. I thought this would be timely topic to analyze and relevant to my majors in public policy and economics.
+
+I begin by exploring the number of grant terminations per day. The data includes two waves of grant terminatinos, with almost 400 terminations mid-April, and almost 700 terminations at the end of April, for a total of around 1,100 terminations.
 ```{r}
 nsf |> 
     group_by(termination_letter_date) |> 
@@ -52,6 +57,7 @@ nsf |>
 ```
 -->
 
+To see if there are specific areas in which these grant terminations were targeting, I looked into what divisions these grant terminations occurred in. Here are the top 3 divisions with grants terminated, each with over 100 terminations. It seems funding toward "research on learning in formal and informal settings" was disproportionately targeted, with around 230 terminations. "Social and economics sciences," followed by "equity for excellence in STEM" were both divisions also largely impacted. 
 ```{r}
 nsf |> 
     filter(!is.na(division)) |> 
@@ -69,6 +75,7 @@ nsf |>
         theme_minimal()
 ```
 
+With these divisions in mind, I then looked at grant terminations by directorate, or the NSF organization that adminsitered the grant. The bar chart shows that over 400 grants were cut from the STEM Education directorate, followed by "Social, Behavioral, and Economic sciences" with over 250 cuts. Enginerring and Computer and Information Sicenece and Engineering each received around 100 terminations. 
 ```{r}
 nsf |> 
     filter(!is.na(directorate)) |> 
@@ -87,6 +94,7 @@ nsf |>
         theme_minimal()
 ```
 
+Looking at the award type of NSF terminations, we can see that around two-thirds of terminations involved standard grants, and almost a third of terminaitions were of continuing grants.
 ```{r}
 nsf |> 
     group_by(award_type) |> 
@@ -123,6 +131,7 @@ ggplot(org_dollar, aes(x = n_terminations, y = total_dollars)) +
   theme_minimal()
 ```
 
+Looking more specifically at each organization that had grants terminated. We can see that a majority had 1 grant terminted, worth $10,000 to $5 million. A few organizations had ___ grants terminated, adding up to over $__ million of funding, likely causing massive impacts on these organzations' research work.
 ```{r}
 top_orgs <- nsf |>
   filter(!is.na(org_name), !is.na(usaspending_obligated)) |>
@@ -142,6 +151,7 @@ ggplot(top_orgs, aes(x = total_dollars, y = fct_reorder(org_name, total_dollars)
   theme_minimal()
 ```
 
+To see which of these organizations were impacted the most, I sorted the organization names by those with the most NSF funding termindated. The data shows that University of Colorado Boulder, Arizona State University, and University of California-Irvine were among the top 3 organziations that lost the most funding. These top 15 organizations are all large research universities ?
 ```{r}
 nsf |> 
     group_by(org_state) |> 
@@ -159,6 +169,7 @@ nsf |>
         theme_minimal()
 ```
 
+However, examining the terminations by state, we can see that California was disrporotionately impacted, with over 110 terminations, much gretaer than the next two states. Texas and New York both have around 70 terminatinos. 
 ```{r}
 top_states <- nsf |> 
   filter(!is.na(org_state)) |> 
@@ -166,7 +177,11 @@ top_states <- nsf |>
   summarize(total = n()) |> 
   arrange(desc(total)) |> 
   slice_head(n=16)
+```
 
+The fact that California was the state with the leading number of terminiations seems to possibly be connected to political reasons of the current presidential adminstration being unaligned with their political ideology..? 
+One interesting variable in this data set was the Cruz List, meaning whether or not __ was on Republic Senator Ted Cruz's __ list. I thought this factor would make for an interesting way to examine the termination data, and see if there are any possible conjectures. Looking at the terminations by state again, we can see that most states had only half of their actual terminations appear on Cruz's list. 
+```{r}
 cruz_states <- nsf |>
   filter(!is.na(org_state)) |>
   group_by(org_state, in_cruz_list) |>
@@ -186,6 +201,7 @@ ggplot(cruz_states, aes(x = n_terminations,
         theme_minimal()
 ```
 
+Looking at these terminations altogether in aggregate, we can see that in fact a little less than half of actual terminations appeared on Cruz's List. This could mean ___, but also it is not a clear indication that ___. 
 ```{r}
 nsf |> 
     group_by(in_cruz_list) |> 

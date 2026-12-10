@@ -10,18 +10,22 @@ website:
         text: Home 
       - text: "Data Viz"
         menu:
-          - text: "NSF Grants"
-            href: nsf.qmd
-          - text: "U.S. Gas Prices"
-            href: gas.qmd
-          - text: "Obama Tweets"
-            href: obama.qmd
           - text: "Texas 2026 Midterms"
             href: tx2026.qmd
-          - text: "Ethics: Data and Power"
-            href: ethics.qmd
           - text: "Traffic Stop Analysis"
             href: traffic.qmd
+          - text: "NSF Grants"
+            href: nsf.qmd
+          - text: "Obama Tweets"
+            href: obama.qmd
+          - text: "U.S. Gas Prices"
+            href: gas.qmd
+          
+          - text: "Ethics: Data and Power"
+            href: ethics.qmd
+          
+          - text: "DS 002 Final Presentation"
+            href: ds002.qmd
 
 
 format:
