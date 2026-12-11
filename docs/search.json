@@ -473,7 +473,7 @@
     "href": "ds002final.html#hypothesis",
     "title": "The 2026 Texas Senate Race",
     "section": "Hypothesis",
-    "text": "Hypothesis\nBecause the data cover every county, there is no unknown population to estimate. The question is about the process that produces each county’s swing.\n… - Null: Hispanic share plays no role in that process, so swings are as good as randomly assigned to counties - Alternative: Hispanic share is associated with swing - Statistic: correlation between Hispanic share and swing"
+    "text": "Hypothesis\nBecause the data cover every county, there is no unknown population to estimate. The question is about the process that produces each county’s swing.\n\nNull: Hispanic share plays no role in that process, so swings are as good as randomly assigned to counties\nAlternative: Hispanic share is associated with swing\nStatistic: correlation between Hispanic share and swing"
   },
   {
     "objectID": "ds002final.html#texas-county-by-county-1",
@@ -494,6 +494,6 @@
     "href": "ds002final.html#margin-shift-2026-senate-vs.-2024-presidential",
     "title": "The 2026 Texas Senate Race",
     "section": "Margin shift: 2026 Senate vs. 2024 presidential",
-    "text": "Margin shift: 2026 Senate vs. 2024 presidential\n\nMap of the 2026 Senate election margin shift by countySource: The New York Times, [article title and date]"
+    "text": "Margin shift: 2026 Senate vs. 2024 presidential\n\nMap of the 2026 Senate election margin shift by countySource: The New York Times"
   }
 ]
