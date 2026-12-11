@@ -424,7 +424,7 @@
     "href": "ds002final.html#texas-county-by-county",
     "title": "The 2026 Texas Senate Race",
     "section": "Texas, county by county",
-    "text": "Texas, county by county\n\nggplot(map_data, aes(fill = margin)) +\n  geom_sf(color = \"white\", linewidth = 0.1) +\n  facet_wrap(~ race) +\n  scale_fill_gradient2(low = \"#B2182B\", mid = \"#F7F7F7\", high = \"#2166AC\",\n                       midpoint = 0, limits = c(-0.9, 0.9),\n                       oob = scales::squish,\n                       labels = scales::label_percent(),\n                       name = \"Democratic margin\") +\n  labs(title = \"Democratic margin by county\") +\n  theme_void(base_size = 16) +\n  theme(strip.text = element_text(size = 18, face = \"bold\"),\n        legend.position = \"bottom\",\n        legend.key.width = grid::unit(2.5, \"cm\"))\n\n\nCounties won by Democrats: 12 in 2024, 40 in 2026. Blue means a Democratic win, red a Republican win."
+    "text": "Texas, county by county\n\n\n\n\n\n2024 presidential election\n\n\n\n\n\n\n2026 Senate election\n\n\n\nMaps from Wikipedia, “2024 United States presidential election in Texas” and “2026 United States Senate election in Texas”"
   },
   {
     "objectID": "ds002final.html#what-the-data-show",
@@ -445,14 +445,14 @@
     "href": "ds002final.html#the-simulation",
     "title": "The 2026 Texas Senate Race",
     "section": "The Simulation",
-    "text": "The Simulation\n\n\n\nKeep each county’s Hispanic share fixed\nShuffle the swings among the counties\nRecompute the correlation\nRepeat 5,000 times\n\n\n\nrandom_cor &lt;- function(rep, data) {\n  cor(data$hisp_share,\n      sample(data$swing))\n}\n\nnull_dist &lt;- map_dbl(\n  1:5000, random_cor,\n  data = full_data)"
+    "text": "The Simulation\n\n\n\nKeep each county’s Hispanic share fixed\nShuffle the swings among the counties\nRecompute the correlation\nRepeat 5,000 times\n\n\n\nrandom_cor &lt;- function(rep, data) {\n    shuffled &lt;- sample(data$swing)\n    cor(data$hisp_share, shuffled)\n}\n\nnull_dist &lt;- map_dbl(1:5000, random_cor, data = full_data)\nn_extreme &lt;- sum(abs(null_dist) &gt;= abs(obs_cor)) \np_value &lt;- n_extreme / 5000"
   },
   {
     "objectID": "ds002final.html#the-result",
     "href": "ds002final.html#the-result",
     "title": "The 2026 Texas Senate Race",
     "section": "The Result",
-    "text": "The Result\n\ntibble(null_dist = null_dist) |&gt;\n  ggplot(aes(x = null_dist)) +\n  geom_histogram(binwidth = 0.01, fill = \"antiquewhite4\", color = \"white\") +\n  geom_vline(xintercept = obs_cor, color = \"red\", linewidth = 1) +\n  annotate(\"text\", x = obs_cor, y = Inf, label = \"Observed\", color = \"red\",\n           vjust = 2, hjust = 1.1, size = 5) +\n  xlim(-0.4, 1) +\n  labs(title = \"Correlations after shuffling the swings\",\n       x = \"Correlation between Hispanic share and swing\",\n       y = \"Number of shuffles\") +\n  theme_minimal(base_size = 16)\n\n\nShuffled correlations ranged from -0.21 to 0.22. 0 of 5,000 shuffles were as far from zero as the observed 0.81 (p &lt; 0.0002)."
+    "text": "The Result\n\nnull_dist |&gt; \n    data.frame() |&gt; \n    ggplot(aes(x = null_dist)) +\n    geom_histogram(binwidth = 0.01, fill = \"antiquewhite4\", color = \"white\") +\n    geom_vline(xintercept = obs_cor, color = \"red\") +\n    labs(x = \"Correlation Between Hispanic Share and Swing (After Shuffling)\",\n        y = \"Number of Simulated Shuffles\",\n        title = \"Sampling Distribution When Null Hypothesis Is True\",\n        subtitle = \"Red line marks the observed correlation in the real data\")\n\n\nShuffled correlations ranged from -0.21 to 0.22. 0 of 5,000 shuffles were as far from zero as the observed 0.81 (p &lt; 0.0002)."
   },
   {
     "objectID": "ds002final.html#takeaways-and-limits",
@@ -474,5 +474,26 @@
     "title": "The 2026 Texas Senate Race",
     "section": "Hypothesis",
     "text": "Hypothesis\nBecause the data cover every county, there is no unknown population to estimate. The question is about the process that produces each county’s swing.\n… - Null: Hispanic share plays no role in that process, so swings are as good as randomly assigned to counties - Alternative: Hispanic share is associated with swing - Statistic: correlation between Hispanic share and swing"
+  },
+  {
+    "objectID": "ds002final.html#texas-county-by-county-1",
+    "href": "ds002final.html#texas-county-by-county-1",
+    "title": "The 2026 Texas Senate Race",
+    "section": "Texas, county by county",
+    "text": "Texas, county by county\n\n\n\n2024 US presidential election in Texas\n\n\n\n\n\n2026 US Senate election in Texas\n\n\nImages from Wikipedia"
+  },
+  {
+    "objectID": "ds002final.html#margin-shift",
+    "href": "ds002final.html#margin-shift",
+    "title": "The 2026 Texas Senate Race",
+    "section": "Margin Shift",
+    "text": "Margin Shift\n\n2026 US Senate election shiftImage from New York Times"
+  },
+  {
+    "objectID": "ds002final.html#margin-shift-2026-senate-vs.-2024-presidential",
+    "href": "ds002final.html#margin-shift-2026-senate-vs.-2024-presidential",
+    "title": "The 2026 Texas Senate Race",
+    "section": "Margin shift: 2026 Senate vs. 2024 presidential",
+    "text": "Margin shift: 2026 Senate vs. 2024 presidential\n\nMap of the 2026 Senate election margin shift by countySource: The New York Times, [article title and date]"
   }
 ]

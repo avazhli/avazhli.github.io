@@ -5,6 +5,7 @@ subtitle: "December 11, 2026"
 format:
   revealjs: 
     theme: serif
+    maring: 0.02
     scrollable: true
     slide-number: true
     show-slide-number: all
@@ -110,32 +111,27 @@ n_extreme <- sum(abs(null_dist) >= abs(obs_cor))
 - **Swing** = 2026 Senate margin − 2024 presidential margin (positive means the county moved toward Democrats)
 - `r n_counties` counties in the data: every county in Texas
 
-
 ## Texas, county by county
 
-```{r}
-#| fig-width: 11
-#| fig-height: 5
-#| fig-align: center
-ggplot(map_data, aes(fill = margin)) +
-  geom_sf(color = "white", linewidth = 0.1) +
-  facet_wrap(~ race) +
-  scale_fill_gradient2(low = "#B2182B", mid = "#F7F7F7", high = "#2166AC",
-                       midpoint = 0, limits = c(-0.9, 0.9),
-                       oob = scales::squish,
-                       labels = scales::label_percent(),
-                       name = "Democratic margin") +
-  labs(title = "Democratic margin by county") +
-  theme_void(base_size = 16) +
-  theme(strip.text = element_text(size = 18, face = "bold"),
-        legend.position = "bottom",
-        legend.key.width = grid::unit(2.5, "cm"))
-```
+::: {.columns}
+::: {.column width="50%"}
+![2024 presidential election](2024_United_States_presidential_election_in_Texas_results_map_by_county.png){width="100%"}
+:::
 
-Counties won by Democrats: **`r dem_won_24`** in 2024, **`r dem_won_26`** in 2026. Blue means a Democratic win, red a Republican win.
+::: {.column width="50%"}
+![2026 Senate election](2026_United_States_Senate_election_in_Texas_results_map_by_county.png){width="100%"}
+:::
+:::
+
+*Maps from Wikipedia, "2024 United States presidential election in Texas" and "2026 United States Senate election in Texas"*
+
+## Margin shift: 2026 Senate vs. 2024 presidential
+
+![Map of the 2026 Senate election margin shift by county](2026_senate_shift.png){fig-align="center" width="80%"}
+
+*Source: The New York Times*
 
 ## What the Data Shows
-
 ```{r}
 #| fig-width: 9
 #| fig-height: 4.8
@@ -159,7 +155,6 @@ ggplot(full_data, aes(x = hisp_share, y = swing)) +
 
 Because the data cover **every** county, there is no unknown population to estimate. The question is about the process that produces each county's swing.
 
-...
 - **Null:** Hispanic share plays no role in that process, so swings are as good as randomly assigned to counties
 - **Alternative:** Hispanic share is associated with swing
 - **Statistic:** correlation between Hispanic share and swing
@@ -179,13 +174,13 @@ Because the data cover **every** county, there is no unknown population to estim
 ```{r}
 #| echo: true
 random_cor <- function(rep, data) {
-  cor(data$hisp_share,
-      sample(data$swing))
+    shuffled <- sample(data$swing)
+    cor(data$hisp_share, shuffled)
 }
 
-null_dist <- map_dbl(
-  1:5000, random_cor,
-  data = full_data)
+null_dist <- map_dbl(1:5000, random_cor, data = full_data)
+n_extreme <- sum(abs(null_dist) >= abs(obs_cor)) 
+p_value <- n_extreme / 5000
 ```
 :::
 :::
@@ -193,20 +188,16 @@ null_dist <- map_dbl(
 ## The Result
 
 ```{r}
-#| fig-width: 9
-#| fig-height: 4.5
 #| fig-align: center
-tibble(null_dist = null_dist) |>
-  ggplot(aes(x = null_dist)) +
-  geom_histogram(binwidth = 0.01, fill = "antiquewhite4", color = "white") +
-  geom_vline(xintercept = obs_cor, color = "red", linewidth = 1) +
-  annotate("text", x = obs_cor, y = Inf, label = "Observed", color = "red",
-           vjust = 2, hjust = 1.1, size = 5) +
-  xlim(-0.4, 1) +
-  labs(title = "Correlations after shuffling the swings",
-       x = "Correlation between Hispanic share and swing",
-       y = "Number of shuffles") +
-  theme_minimal(base_size = 16)
+null_dist |> 
+    data.frame() |> 
+    ggplot(aes(x = null_dist)) +
+    geom_histogram(binwidth = 0.01, fill = "antiquewhite4", color = "white") +
+    geom_vline(xintercept = obs_cor, color = "red") +
+    labs(x = "Correlation Between Hispanic Share and Swing (After Shuffling)",
+        y = "Number of Simulated Shuffles",
+        title = "Sampling Distribution When Null Hypothesis Is True",
+        subtitle = "Red line marks the observed correlation in the real data")
 ```
 
 Shuffled correlations ranged from `r round(min(null_dist), 2)` to `r round(max(null_dist), 2)`. **`r n_extreme` of 5,000** shuffles were as far from zero as the observed `r round(obs_cor, 2)` (p < 0.0002).
