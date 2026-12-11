@@ -25,7 +25,7 @@ website:
             href: ethics.qmd
           
           - text: "DS 002 Final Presentation"
-            href: ds002.qmd
+            href: ds002final.qmd
 
 
 format:
