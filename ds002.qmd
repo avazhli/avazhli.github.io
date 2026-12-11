@@ -1,19 +1,7 @@
----
-title: "The Texas Senate Race"
-author: "Ava Li"
-subtitle: "December 11, 2026"
-format:
-  revealjs:
-    scrollable: true
-    slide-number: true
-    show-slide-number: all
-    embed-resources: true
-    transition: fade
-execute:
-  echo: true
-  warning: false
-  message: false
----
+
+
+subtitle: "Was Hispanic share linked to how far counties swung toward Democrats?"
+
 
 ## Background
 

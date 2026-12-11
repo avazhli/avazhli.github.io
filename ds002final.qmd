@@ -1,0 +1,220 @@
+---
+title: "The 2026 Texas Senate Race"
+author: "Ava Li"
+subtitle: "December 11, 2026"
+format:
+  revealjs: 
+    theme: serif
+    scrollable: true
+    slide-number: true
+    show-slide-number: all
+    embed-resources: true
+    transition: fade
+execute:
+  echo: true
+  warning: false
+  message: false
+---
+
+```{r}
+#| include: false
+library(tidyverse)
+
+# ---- Data ----
+pres24 <- read_csv("data/TX 24 pres by county.csv") |>
+  rename(candidate = "CANDIDATE NAME",
+         county = "COUNTY NAME",
+         votes = "TOTAL VOTES PER OFFICE PER COUNTY") |>
+  mutate(votes = parse_number(as.character(votes))) |>
+  group_by(county) |>
+  summarize(dem_24 = sum(votes[str_detect(candidate, "HARRIS")]),
+            rep_24 = sum(votes[str_detect(candidate, "TRUMP")]),
+            total_24 = sum(votes),
+            .groups = "drop") |>
+  mutate(margin_24 = (dem_24 - rep_24) / total_24)
+
+sen26 <- read_csv("data/TX 26 senate by county.csv") |>
+  rename(county = "COUNTY NAME",
+         dem_26 = "JAMES TALARICO",
+         rep_26 = "KEN PAXTON",
+         total_26 = "TOTAL VOTES PER OFFICE PER COUNTY") |>
+  select(county, dem_26, rep_26, total_26) |>
+  mutate(across(c(dem_26, rep_26, total_26), ~ parse_number(as.character(.x))),
+         margin_26 = (dem_26 - rep_26) / total_26)
+
+hisp <- read_csv("data/tx_hispanic_share.csv") |>
+  mutate(county = str_to_upper(str_remove(NAME, " County, Texas")),
+         county = str_replace(county, "^LA SALLE$", "LASALLE")) |>
+  select(county, GEOID, hisp_share, majority_hisp)
+
+full_data <- pres24 |>
+  inner_join(sen26, by = "county") |>
+  inner_join(hisp, by = "county") |>
+  mutate(swing = margin_26 - margin_24)
+
+# ---- County map shapes (downloaded once from the Census Bureau, then cached) ----
+library(sf)
+library(tigris)
+options(tigris_use_cache = TRUE)
+
+tx_counties <- counties(state = "TX", cb = TRUE, year = 2023, progress_bar = FALSE) |>
+  mutate(GEOID = as.numeric(GEOID))
+
+map_data <- tx_counties |>
+  left_join(full_data, by = "GEOID") |>
+  select(GEOID, geometry, margin_24, margin_26) |>
+  pivot_longer(c(margin_24, margin_26),
+               names_to = "race", values_to = "margin") |>
+  mutate(race = if_else(race == "margin_24",
+                        "2024 presidential race",
+                        "2026 Senate race"))
+
+dem_won_24 <- sum(full_data$margin_24 > 0)
+dem_won_26 <- sum(full_data$margin_26 > 0)
+
+# ---- Numbers used in the slides ----
+n_counties <- nrow(full_data)
+n_maj <- sum(full_data$majority_hisp)
+med_maj <- median(full_data$swing[full_data$majority_hisp]) * 100
+med_oth <- median(full_data$swing[!full_data$majority_hisp]) * 100
+
+# ---- Simulation ----
+set.seed(47)
+obs_cor <- cor(full_data$hisp_share, full_data$swing)
+
+random_cor <- function(rep, data) {
+  cor(data$hisp_share, sample(data$swing))
+}
+
+null_dist <- map_dbl(1:5000, random_cor, data = full_data)
+n_extreme <- sum(abs(null_dist) >= abs(obs_cor))
+```
+
+## The Question
+
+- On November 3rd, Democrats flipped the Texas Senate seat (James Talarico)
+- Many of the biggest shifts were in the Hispanic-majority border region
+- **Do counties with a higher Hispanic share swing more toward Democrats?**
+
+
+## The Data
+
+| Data | Source |
+|:--|:--|
+| 2024 presidential results by county | Texas Secretary of State |
+| 2026 Senate results by county (unofficial) | Texas Secretary of State |
+| Hispanic share of population | U.S. Census Bureau, ACS 2020–2024 5-year estimates (Table B03002) |
+
+
+- **Margin** = (Democratic votes − Republican votes) / total votes
+- **Swing** = 2026 Senate margin − 2024 presidential margin (positive means the county moved toward Democrats)
+- `r n_counties` counties in the data: every county in Texas
+
+
+## Texas, county by county
+
+```{r}
+#| fig-width: 11
+#| fig-height: 5
+#| fig-align: center
+ggplot(map_data, aes(fill = margin)) +
+  geom_sf(color = "white", linewidth = 0.1) +
+  facet_wrap(~ race) +
+  scale_fill_gradient2(low = "#B2182B", mid = "#F7F7F7", high = "#2166AC",
+                       midpoint = 0, limits = c(-0.9, 0.9),
+                       oob = scales::squish,
+                       labels = scales::label_percent(),
+                       name = "Democratic margin") +
+  labs(title = "Democratic margin by county") +
+  theme_void(base_size = 16) +
+  theme(strip.text = element_text(size = 18, face = "bold"),
+        legend.position = "bottom",
+        legend.key.width = grid::unit(2.5, "cm"))
+```
+
+Counties won by Democrats: **`r dem_won_24`** in 2024, **`r dem_won_26`** in 2026. Blue means a Democratic win, red a Republican win.
+
+## What the Data Shows
+
+```{r}
+#| fig-width: 9
+#| fig-height: 4.8
+#| fig-align: center
+ggplot(full_data, aes(x = hisp_share, y = swing)) +
+  geom_point(alpha = 0.6, color = "cadetblue4", size = 2) +
+  geom_smooth(method = "lm", formula = y ~ x, se = FALSE, color = "red") +
+  scale_x_continuous(labels = scales::label_percent()) +
+  scale_y_continuous(labels = scales::label_percent()) +
+  labs(title = "Swing toward Democrats rises with Hispanic share",
+       subtitle = "Each point is one Texas county",
+       x = "Hispanic share of county population",
+       y = "Change in Democratic margin (percentage points)") +
+  theme_minimal(base_size = 16)
+```
+
+- Correlation: **`r round(obs_cor, 2)`**
+- Majority-Hispanic counties (`r n_maj`): median swing about **`r round(med_maj)` points**; other counties: about **`r round(med_oth)` points**
+
+## Hypothesis
+
+Because the data cover **every** county, there is no unknown population to estimate. The question is about the process that produces each county's swing.
+
+...
+- **Null:** Hispanic share plays no role in that process, so swings are as good as randomly assigned to counties
+- **Alternative:** Hispanic share is associated with swing
+- **Statistic:** correlation between Hispanic share and swing
+
+
+## The Simulation
+
+::: {.columns}
+::: {.column width="45%"}
+1. Keep each county's Hispanic share fixed
+2. **Shuffle** the swings among the counties
+3. Recompute the correlation
+4. Repeat 5,000 times
+:::
+
+::: {.column width="55%"}
+```{r}
+#| echo: true
+random_cor <- function(rep, data) {
+  cor(data$hisp_share,
+      sample(data$swing))
+}
+
+null_dist <- map_dbl(
+  1:5000, random_cor,
+  data = full_data)
+```
+:::
+:::
+
+## The Result
+
+```{r}
+#| fig-width: 9
+#| fig-height: 4.5
+#| fig-align: center
+tibble(null_dist = null_dist) |>
+  ggplot(aes(x = null_dist)) +
+  geom_histogram(binwidth = 0.01, fill = "antiquewhite4", color = "white") +
+  geom_vline(xintercept = obs_cor, color = "red", linewidth = 1) +
+  annotate("text", x = obs_cor, y = Inf, label = "Observed", color = "red",
+           vjust = 2, hjust = 1.1, size = 5) +
+  xlim(-0.4, 1) +
+  labs(title = "Correlations after shuffling the swings",
+       x = "Correlation between Hispanic share and swing",
+       y = "Number of shuffles") +
+  theme_minimal(base_size = 16)
+```
+
+Shuffled correlations ranged from `r round(min(null_dist), 2)` to `r round(max(null_dist), 2)`. **`r n_extreme` of 5,000** shuffles were as far from zero as the observed `r round(obs_cor, 2)` (p < 0.0002).
+
+## Takeaways and Limits
+
+- Hispanic share and swing are strongly linked
+
+- **But:** this is an association, could be impacted by other factors (income, education, rural)
+- County-level data cannot show how individual Hispanic voters voted
+- A presidential race is compared with a Senate race, and the 2026 results were unofficial

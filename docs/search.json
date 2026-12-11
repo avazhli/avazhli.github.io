@@ -355,5 +355,124 @@
     "title": "U.S. Weekly Gas Prices",
     "section": "Introduction",
     "text": "Introduction\nThis is one of two first attempts at using R to visualize data. I chose weekly gas prices because of the sentiment that gas prices have remained at an all-time high following the COVID-19 pandemic. I thought this would be timely topic to analyze and relevant to my majors in public policy and economics.\n\nBasic Prices Overtime Comparison\nI begin by conducting a basic price overtime comparison, with the average U.S. retail price per gallon in U.S. dollars over the years. The prices for gasoline and diesel are also distinctly shown.\n\n\nCode\nggplot(weekly_gas, aes(x=date, y=price, color=fct_relevel(fuel, \"gasoline\", \"diesel\"))) +\n  geom_line() +\n  scale_color_manual(values = c(\"gasoline\" = \"#438eff\", \"diesel\" = \"#f6ba21\")) +\n  labs(title = \"Fuel Price Overtime\", color = \"Fuel\")\n\n\n\n\n\n\n\n\n\nFrom this graph, we can see that average price per gallon seem to peak twice, once in 2008, during the __ crisis, and again shortly after 2020 following the COVID-19 pandemic, hitting an average $6 per gallo. After the 2008 recession, the prices seemed to have dropped drastically, before climbing back up to over $4 from 2011-2015. This could be due to ___. Since the outbreak of COVID-19, prices have slowly started to fall, but the average has failed to drop below $3 a gallon.\nBetween gasoline and diesel, the prices seem to have followed similar trends, with diesel staying centered within gasoline prices but costing almsot half a dollar more during in 2008 than gasoline.  \n\n\nPrices by Fuel Type, Grade, and Formulation\nTo further analyze gas prices, I have broken down the average price by fuel type, grade, and formulation.\nLooking at average gasoline prices by grade, we can see that all grades followed a similar pattern, though midgrade and premium costed more on average.\n\n\nCode\nweekly_gas |&gt; \n  filter(fuel == \"gasoline\") |&gt; \n  ggplot(aes(x=date, y=price, color=grade)) +\n    geom_line() + \n    facet_wrap(~grade) + \n    labs(title = \"Prices for Gasoline by Grade\")\n\n\n\n\n\n\n\n\n\n\n\nCode\nweekly_gas|&gt; \n  filter(fuel == \"diesel\") |&gt; \n  ggplot( aes(x=date, y=price, color=grade)) +\n    geom_line() + \n    facet_wrap(~grade) + \n    labs(title = \"Prices for Diesel by Grade\")\n\n\n\n\n\n\n\n\n\n\n\nCode\nweekly_gas |&gt; \n  filter(fuel == \"gasoline\") |&gt; \n  ggplot(aes(x=date, y=price, color=formulation)) +\n    geom_line() + \n    facet_wrap(~grade) + \n    labs(\n    title = \"Prices by Formulation\", x = \"Date\", y= \"Price\",  color = \"Formulation\" )\n\n\n\n\n\n\n\n\n\n\n\nPrice Distribution\nAfter establishing ___, I wanted to further explore average price distribution by fuel type. This histogram displays the price volatility, showing that gasoline was much more volatile than diesel. explain more\n\n\nCode\nggplot(weekly_gas, aes(x=price, fill = fct_relevel(fuel, \"gasoline\", \"diesel\"))) +\n    geom_histogram(binwidth = 0.1) + \n    labs(title = \"Distribution of Price Changes by Fuel\", fill = \"Fuel\")\n\n\n\n\n\n\n\n\n\nLooking more closely at distribution of price changes by grade, we can see that while diesel had a higher median price for both grades, its price spread/distribution was much smaller than the different gasoline grades. Every gasoline grade had large price distributions and ranges, with max prices reaching the levels of diesel, though the lowest prices being over a dollar less than diesel prices.\n\n\nCode\nggplot(weekly_gas, aes(x=price, color = grade)) +\n    geom_boxplot() + \n    facet_wrap(~fuel) +\n    labs(title = \"Distribution of Price Changes by Grade\")"
+  },
+  {
+    "objectID": "texas_midterms_presentation.html#the-question",
+    "href": "texas_midterms_presentation.html#the-question",
+    "title": "The 2026 Texas Senate Race",
+    "section": "The question",
+    "text": "The question\n\nOn November 3rd, Democrats flipped the Texas Senate seat (James Talarico)\nMany of the biggest shifts were in the Hispanic-majority border region\nDo counties with a higher Hispanic share swing more toward Democrats?\n\n\n(about 30 seconds) Set up the question. Texas voted for Trump in 2024 and elected a Democratic senator in 2026. People pointed to the border region, so I wanted to check that against the data."
+  },
+  {
+    "objectID": "texas_midterms_presentation.html#the-data",
+    "href": "texas_midterms_presentation.html#the-data",
+    "title": "The 2026 Texas Senate Race",
+    "section": "The data",
+    "text": "The data\n\n\n\n\n\n\n\nData\nSource\n\n\n\n\n2024 presidential results by county\nTexas Secretary of State\n\n\n2026 Senate results by county (unofficial)\nTexas Secretary of State\n\n\nHispanic share of population\nU.S. Census Bureau, ACS 2020–2024 5-year estimates (Table B03002)\n\n\n\n\n\nMargin = (Democratic votes − Republican votes) / total votes\nSwing = 2026 Senate margin − 2024 presidential margin (positive means the county moved toward Democrats)\n254 counties in the data: every county in Texas\n\n\n(about 40 seconds) Three sources joined by county. Swing is the change in Democratic margin, so a positive number means a move toward Democrats. Because I have every Texas county, I’m not sampling from a larger population."
+  },
+  {
+    "objectID": "texas_midterms_presentation.html#what-the-data-show",
+    "href": "texas_midterms_presentation.html#what-the-data-show",
+    "title": "The 2026 Texas Senate Race",
+    "section": "What the data show",
+    "text": "What the data show\n\nggplot(full_data, aes(x = hisp_share, y = swing)) +\n  geom_point(alpha = 0.6, color = \"cadetblue4\", size = 2) +\n  geom_smooth(method = \"lm\", formula = y ~ x, se = FALSE, color = \"red\") +\n  scale_x_continuous(labels = scales::label_percent()) +\n  scale_y_continuous(labels = scales::label_percent()) +\n  labs(title = \"Swing toward Democrats rises with Hispanic share\",\n       subtitle = \"Each point is one Texas county\",\n       x = \"Hispanic share of county population\",\n       y = \"Change in Democratic margin (percentage points)\") +\n  theme_minimal(base_size = 16)\n\n\n\nCorrelation: 0.81\nMajority-Hispanic counties (64): median swing about 29 points; other counties: about 16 points\n\n\n(about 60 seconds) Every county swung toward Democrats, so the question is how much. The trend is clearly upward. The correlation is about 0.8, and the median swing for majority-Hispanic counties is nearly double that of other counties. Mention that I started with a 50% cutoff but switched to the continuous Hispanic share, since the cutoff is arbitrary."
+  },
+  {
+    "objectID": "texas_midterms_presentation.html#is-that-pattern-just-chance",
+    "href": "texas_midterms_presentation.html#is-that-pattern-just-chance",
+    "title": "The 2026 Texas Senate Race",
+    "section": "Is that pattern just chance?",
+    "text": "Is that pattern just chance?\nBecause the data cover every county, there is no unknown population to estimate. The question is about the process that produces each county’s swing.\n\nNull: Hispanic share plays no role in that process, so swings are as good as randomly assigned to counties\nAlternative: Hispanic share is associated with swing\nStatistic: correlation between Hispanic share and swing\n\n\n(about 45 seconds) This is the framing from my professor’s feedback. A county’s swing comes from many things: income, how rural it is, local candidates, and so on. I’m asking whether Hispanic share is linked to swing in that process, or whether a pattern this strong is what random assignment of swings could produce."
+  },
+  {
+    "objectID": "texas_midterms_presentation.html#the-simulation",
+    "href": "texas_midterms_presentation.html#the-simulation",
+    "title": "The 2026 Texas Senate Race",
+    "section": "The simulation",
+    "text": "The simulation\n\n\n\nKeep each county’s Hispanic share fixed\nShuffle the swings among the counties\nRecompute the correlation\nRepeat 5,000 times\n\n\n\nrandom_cor &lt;- function(rep, data) {\n  cor(data$hisp_share,\n      sample(data$swing))\n}\n\nnull_dist &lt;- map_dbl(\n  1:5000, random_cor,\n  data = full_data)\n\n\n\n(about 45 seconds) Shuffling breaks any link between the two variables, so each shuffled correlation shows what chance alone produces. I wrote a function that does one shuffle and used map_dbl to repeat it 5,000 times."
+  },
+  {
+    "objectID": "texas_midterms_presentation.html#the-result",
+    "href": "texas_midterms_presentation.html#the-result",
+    "title": "The 2026 Texas Senate Race",
+    "section": "The result",
+    "text": "The result\n\ntibble(null_dist = null_dist) |&gt;\n  ggplot(aes(x = null_dist)) +\n  geom_histogram(binwidth = 0.01, fill = \"antiquewhite4\", color = \"white\") +\n  geom_vline(xintercept = obs_cor, color = \"red\", linewidth = 1) +\n  annotate(\"text\", x = obs_cor, y = Inf, label = \"Observed\", color = \"red\",\n           vjust = 2, hjust = 1.1, size = 5) +\n  xlim(-0.4, 1) +\n  labs(title = \"Correlations after shuffling the swings\",\n       x = \"Correlation between Hispanic share and swing\",\n       y = \"Number of shuffles\") +\n  theme_minimal(base_size = 16)\n\n\nShuffled correlations ranged from -0.21 to 0.22. 0 of 5,000 shuffles were as far from zero as the observed 0.81 (p &lt; 0.0002).\n\n(about 45 seconds) The shuffled correlations center on zero. The red line, the real data, is far outside all of them. None of the 5,000 shuffles came close, so the p-value is smaller than 1 in 5,000."
+  },
+  {
+    "objectID": "texas_midterms_presentation.html#takeaways-and-limits",
+    "href": "texas_midterms_presentation.html#takeaways-and-limits",
+    "title": "The 2026 Texas Senate Race",
+    "section": "Takeaways and limits",
+    "text": "Takeaways and limits\n\nHispanic share and swing are strongly linked: a pattern this strong is not what random assignment of swings produces\nBut: this is an association, not proof of cause. Counties also differ in income, education, and how rural they are\nCounty-level data cannot show how individual Hispanic voters voted\nA presidential race is compared with a Senate race, and the 2026 results are unofficial\n\n\n(about 30 seconds) Wrap up. The simulation tells me the relationship is real in the process that generated these results, but not why. Close by noting that these limits are what I would explore next, for example by adding income or rural share."
+  },
+  {
+    "objectID": "ds002final.html#the-question",
+    "href": "ds002final.html#the-question",
+    "title": "The 2026 Texas Senate Race",
+    "section": "The Question",
+    "text": "The Question\n\nOn November 3rd, Democrats flipped the Texas Senate seat (James Talarico)\nMany of the biggest shifts were in the Hispanic-majority border region\nDo counties with a higher Hispanic share swing more toward Democrats?"
+  },
+  {
+    "objectID": "ds002final.html#the-data",
+    "href": "ds002final.html#the-data",
+    "title": "The 2026 Texas Senate Race",
+    "section": "The Data",
+    "text": "The Data\n\n\n\n\n\n\n\nData\nSource\n\n\n\n\n2024 presidential results by county\nTexas Secretary of State\n\n\n2026 Senate results by county (unofficial)\nTexas Secretary of State\n\n\nHispanic share of population\nU.S. Census Bureau, ACS 2020–2024 5-year estimates (Table B03002)\n\n\n\n\nMargin = (Democratic votes − Republican votes) / total votes\nSwing = 2026 Senate margin − 2024 presidential margin (positive means the county moved toward Democrats)\n254 counties in the data: every county in Texas"
+  },
+  {
+    "objectID": "ds002final.html#texas-county-by-county",
+    "href": "ds002final.html#texas-county-by-county",
+    "title": "The 2026 Texas Senate Race",
+    "section": "Texas, county by county",
+    "text": "Texas, county by county\n\nggplot(map_data, aes(fill = margin)) +\n  geom_sf(color = \"white\", linewidth = 0.1) +\n  facet_wrap(~ race) +\n  scale_fill_gradient2(low = \"#B2182B\", mid = \"#F7F7F7\", high = \"#2166AC\",\n                       midpoint = 0, limits = c(-0.9, 0.9),\n                       oob = scales::squish,\n                       labels = scales::label_percent(),\n                       name = \"Democratic margin\") +\n  labs(title = \"Democratic margin by county\") +\n  theme_void(base_size = 16) +\n  theme(strip.text = element_text(size = 18, face = \"bold\"),\n        legend.position = \"bottom\",\n        legend.key.width = grid::unit(2.5, \"cm\"))\n\n\nCounties won by Democrats: 12 in 2024, 40 in 2026. Blue means a Democratic win, red a Republican win."
+  },
+  {
+    "objectID": "ds002final.html#what-the-data-show",
+    "href": "ds002final.html#what-the-data-show",
+    "title": "The 2026 Texas Senate Race",
+    "section": "What the data show",
+    "text": "What the data show\n\nggplot(full_data, aes(x = hisp_share, y = swing)) +\n  geom_point(alpha = 0.6, color = \"cadetblue4\", size = 2) +\n  geom_smooth(method = \"lm\", formula = y ~ x, se = FALSE, color = \"red\") +\n  scale_x_continuous(labels = scales::label_percent()) +\n  scale_y_continuous(labels = scales::label_percent()) +\n  labs(title = \"Swing toward Democrats rises with Hispanic share\",\n       subtitle = \"Each point is one Texas county\",\n       x = \"Hispanic share of county population\",\n       y = \"Change in Democratic margin (percentage points)\") +\n  theme_minimal(base_size = 16)\n\n\n\nCorrelation: 0.81\nMajority-Hispanic counties (64): median swing about 29 points; other counties: about 16 points"
+  },
+  {
+    "objectID": "ds002final.html#is-that-pattern-just-chance",
+    "href": "ds002final.html#is-that-pattern-just-chance",
+    "title": "The 2026 Texas Senate Race",
+    "section": "Is that pattern just chance?",
+    "text": "Is that pattern just chance?\nBecause the data cover every county, there is no unknown population to estimate. The question is about the process that produces each county’s swing.\n\nNull: Hispanic share plays no role in that process, so swings are as good as randomly assigned to counties\nAlternative: Hispanic share is associated with swing\nStatistic: correlation between Hispanic share and swing"
+  },
+  {
+    "objectID": "ds002final.html#the-simulation",
+    "href": "ds002final.html#the-simulation",
+    "title": "The 2026 Texas Senate Race",
+    "section": "The Simulation",
+    "text": "The Simulation\n\n\n\nKeep each county’s Hispanic share fixed\nShuffle the swings among the counties\nRecompute the correlation\nRepeat 5,000 times\n\n\n\nrandom_cor &lt;- function(rep, data) {\n  cor(data$hisp_share,\n      sample(data$swing))\n}\n\nnull_dist &lt;- map_dbl(\n  1:5000, random_cor,\n  data = full_data)"
+  },
+  {
+    "objectID": "ds002final.html#the-result",
+    "href": "ds002final.html#the-result",
+    "title": "The 2026 Texas Senate Race",
+    "section": "The Result",
+    "text": "The Result\n\ntibble(null_dist = null_dist) |&gt;\n  ggplot(aes(x = null_dist)) +\n  geom_histogram(binwidth = 0.01, fill = \"antiquewhite4\", color = \"white\") +\n  geom_vline(xintercept = obs_cor, color = \"red\", linewidth = 1) +\n  annotate(\"text\", x = obs_cor, y = Inf, label = \"Observed\", color = \"red\",\n           vjust = 2, hjust = 1.1, size = 5) +\n  xlim(-0.4, 1) +\n  labs(title = \"Correlations after shuffling the swings\",\n       x = \"Correlation between Hispanic share and swing\",\n       y = \"Number of shuffles\") +\n  theme_minimal(base_size = 16)\n\n\nShuffled correlations ranged from -0.21 to 0.22. 0 of 5,000 shuffles were as far from zero as the observed 0.81 (p &lt; 0.0002)."
+  },
+  {
+    "objectID": "ds002final.html#takeaways-and-limits",
+    "href": "ds002final.html#takeaways-and-limits",
+    "title": "The 2026 Texas Senate Race",
+    "section": "Takeaways and Limits",
+    "text": "Takeaways and Limits\n\nHispanic share and swing are strongly linked\nBut: this is an association, could be impacted by other factors (income, education, rural)\nCounty-level data cannot show how individual Hispanic voters voted\nA presidential race is compared with a Senate race, and the 2026 results were unofficial"
+  },
+  {
+    "objectID": "ds002final.html#what-the-data-shows",
+    "href": "ds002final.html#what-the-data-shows",
+    "title": "The 2026 Texas Senate Race",
+    "section": "What the Data Shows",
+    "text": "What the Data Shows\n\nggplot(full_data, aes(x = hisp_share, y = swing)) +\n  geom_point(alpha = 0.6, color = \"cadetblue4\", size = 2) +\n  geom_smooth(method = \"lm\", formula = y ~ x, se = FALSE, color = \"red\") +\n  scale_x_continuous(labels = scales::label_percent()) +\n  scale_y_continuous(labels = scales::label_percent()) +\n  labs(title = \"Swing toward Democrats rises with Hispanic share\",\n       subtitle = \"Each point is one Texas county\",\n       x = \"Hispanic share of county population\",\n       y = \"Change in Democratic margin (percentage points)\") +\n  theme_minimal(base_size = 16)\n\n\n\nCorrelation: 0.81\nMajority-Hispanic counties (64): median swing about 29 points; other counties: about 16 points"
+  },
+  {
+    "objectID": "ds002final.html#hypothesis",
+    "href": "ds002final.html#hypothesis",
+    "title": "The 2026 Texas Senate Race",
+    "section": "Hypothesis",
+    "text": "Hypothesis\nBecause the data cover every county, there is no unknown population to estimate. The question is about the process that produces each county’s swing.\n… - Null: Hispanic share plays no role in that process, so swings are as good as randomly assigned to counties - Alternative: Hispanic share is associated with swing - Statistic: correlation between Hispanic share and swing"
   }
 ]
