@@ -3,6 +3,7 @@ title: "Texas in the 2026 Midterms"
 description: A simulation of votes by Texans in the 2026 Midterm Election
 author: Ava Li
 date: November 5, 2026
+date-modified: today
 format: html
 code-fold: true
 execute:
