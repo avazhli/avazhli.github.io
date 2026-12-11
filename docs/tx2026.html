@@ -143,24 +143,32 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     </a>
     <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="nav-menu-data-viz">    
         <li>
-    <a class="dropdown-item" href="./nsf.html">
- <span class="dropdown-text">NSF Grants</span></a>
+    <a class="dropdown-item" href="./tx2026.html">
+ <span class="dropdown-text">Texas 2026 Midterms</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="./gas.html">
- <span class="dropdown-text">U.S. Gas Prices</span></a>
+    <a class="dropdown-item" href="./traffic.html">
+ <span class="dropdown-text">Traffic Stop Analysis</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./nsf.html">
+ <span class="dropdown-text">NSF Grants</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="./obama.html">
  <span class="dropdown-text">Obama Tweets</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="./tx2026.html">
- <span class="dropdown-text">Texas 2026 Midterms</span></a>
+    <a class="dropdown-item" href="./gas.html">
+ <span class="dropdown-text">U.S. Gas Prices</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="./ethics.html">
  <span class="dropdown-text">Ethics: Data and Power</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./ds002.html">
+ <span class="dropdown-text">DS 002 Final Presentation</span></a>
   </li>  
     </ul>
   </li>
@@ -221,6 +229,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     </div>
   </div>
   
+    <div>
+    <div class="quarto-title-meta-heading">Modified</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date-modified">December 11, 2026</p>
+    </div>
+  </div>
     
   </div>
   
@@ -234,8 +248,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>The following three data sets used for this project were obtained from The Texas Secretary of State and the U.S. Census Bureau:</p>
 <ul>
 <li><p>2026 Senate Results by County (unofficial, Nov 4 2026, 4:48 pm CST) - <a href="https://goelect.txelections.civixapps.com/ivis-enr-ui/contestdetails?officeID=5075&amp;officeName=U.%20S.%20SENATOR%20&amp;officeType=FEDERAL%20OFFICES&amp;from=race">Texas Secretary of State’s Election Results</a></p></li>
-<li><p>2024 Presidential Results by County (Nov 26, 2024) - <a href="https://results.texas-election.com/contestdetails?officeID=1001&amp;officeName=PRESIDENT%2FVICE-PRESIDENT&amp;officeType=FEDERAL%20OFFICES&amp;from=frace">Texas Secretary of State’s Election Results</a></p></li>
-<li><p>Hispanic Population Share by County - U.S. Census Bureau, American Community Survey 5-Year Estimates, Table B03002, accessed via the tidycensus R package</p></li>
+<li><p>2024 Presidential Results by County (official, Nov 26, 2024) - <a href="https://results.texas-election.com/contestdetails?officeID=1001&amp;officeName=PRESIDENT%2FVICE-PRESIDENT&amp;officeType=FEDERAL%20OFFICES&amp;from=frace">Texas Secretary of State’s Election Results</a></p></li>
+<li><p>Hispanic Population Share by County - U.S. Census Bureau, American Community Survey 5-Year Estimates, Table B03002, accessed via the tidycensus R package on November 4, 2026.</p></li>
 </ul>
 <div class="cell">
 <details class="code-fold">
@@ -311,12 +325,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="introduction" class="level2">
 <h2 class="anchored" data-anchor-id="introduction">Introduction</h2>
-<p>In the November 3rd general election, Democrats flipped several Republican-held Senate seats across the country, including in Texas, where James Talarico won the Senate race. This outcome seemed to have been partially due to the state’s heavily Hispanic southern border region, where many counties shifted their votes toward Democrats compared to the 2024 presidential election, when the state largely voted for Trump. Overall, Hispanic residents make up a large share of the Texas population, with 64 of the state’s 254 counties being majority Hispanic.</p>
-<p>In this simulation study, I examine whether majority-Hispanic counties swung toward Democrats more than other Texas counties between the 2024 presidential race and the 2026 Senate race. I measure each county’s swing as the change in the Democratic margin between the two races, then use a permutation test, shuffling which counties are labeled “majority Hispanic,” to see whether the observed difference in median swing is larger than we would expect if county type had nothing to do with it. The answer helps show whether the Democratic gains in Texas were concentrated in majority-Hispanic counties or spread more evenly across the state.</p>
+<p>In the November 3rd general election, Democrats flipped several Republican-held Senate seats across the country, including in Texas, where James Talarico won the Senate race. One question about the outcomes of this Texas election was whether it was driven by the state’s heavily Hispanic southern border region, where many counties shifted their votes toward Democrats compared to the 2024 presidential election, when the state largely voted for Trump. Overall, Hispanic residents make up a large share of the Texas population, with 64 of the state’s 254 counties being majority Hispanic.</p>
+<p>In this simulation study, I examine whether a Texas county’s Hispanic share is associated with how far the county swung toward Democrats between the 2024 presidential race and the 2026 Senate race. I measure each county’s swing as the change in the Democratic margin between the two races. Because my data includes every Texas county, I can directly state that ___ . however, the median margin comes from a random process including Hispanic population share, income levels, rural population, etc. I want to know whether a Hispanic population share is associated with higher swing margins.</p>
+<p>I am testing the random process that creates this margin, because I already know the full population data</p>
+<p>this simulation instead asks whether the relationship between Hispanic share and swing is stronger than what we would see if swings were assigned to counties at random, using the correlation between the two variables.</p>
+<p>Key Variables: * A county’s margine is [Democratic votes - Republican votes] / total votes * Its swing is the 2026 Senate margin minus the 2024 presidential margin</p>
 </section>
 <section id="exploring-the-data" class="level2">
 <h2 class="anchored" data-anchor-id="exploring-the-data">Exploring the Data</h2>
-<p>We can first calculate the swing toward Democrats from the 2024 Presidential election to the 2026 Senate election. A positive swing means more Democratic votes.</p>
+<p>We can first calculate the swing toward Democrats from the 2024 presidential election to the 2026 Senate election. A positive swing means the county moved toward Democrats.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
@@ -333,7 +350,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 2 FALSE                0.162     0.166   190</code></pre>
 </div>
 </div>
-<p>While both majority-hispanic and other counties swung towards the Democrats in the 2026 Senate race, the 64 majority hispanic counties swung more extremely, at almost double the rate than non-majority counties in both a median and average swing.</p>
+<p>The table above compares the two groups of counties. The <code>majority_hisp</code> column is TRUE for majority-Hispanic counties and FALSE for all others, <code>median_swing</code> and <code>avg_swing</code> are each group’s median and mean swing, and <code>n</code> is the number of counties in each group. Swing is shown as a proportion, so 0.29 means a 29 percentage point shift toward Democrats. While both majority-Hispanic and other counties swung toward Democrats in the 2026 Senate election, the 64 majority-Hispanic counties swung nearly twice as much as the 190 other counties, in both median and average swing.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
@@ -358,7 +375,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 10 CULBERSON   -0.169     0.221  0.390 TRUE         </code></pre>
 </div>
 </div>
-<p>Arranging the data by counties with the greatest swings, we can see that among the top 10 counties, all are majority hispanic and all are either on or near the southern border. Starr County’s swing, about 72 percentage points, is the largest.</p>
+<p>This table lists the ten counties with the largest swings. For each county, <code>margin_24</code> and <code>margin_26</code> are the Democratic margins in the 2024 presidential race and the 2026 Senate race (positive when Democrats won, negative when Republicans won), and <code>swing</code> is the difference between them. Among the top 10 counties, all are majority Hispanic and most are on or near the southern border. Starr County’s swing, about 72 percentage points, is the largest.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
@@ -372,9 +389,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>        <span class="fu">geom_jitter</span>(<span class="at">width =</span> <span class="fl">0.15</span>, <span class="at">alpha =</span> <span class="fl">0.5</span>) <span class="sc">+</span></span>
 <span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>        <span class="fu">scale_y_continuous</span>(<span class="at">labels =</span> scales<span class="sc">::</span><span class="fu">label_percent</span>()) <span class="sc">+</span></span>
 <span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>        <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Democratic Swing in Texas Counties"</span>, </span>
-<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>            <span class="at">subtitle =</span> <span class="st">"between 2024 presidential and 2026 senate races"</span>,</span>
-<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a>            <span class="at">x =</span> <span class="st">"County Type"</span>, <span class="at">y =</span> <span class="st">"% Change in Democratic Margin"</span>) <span class="sc">+</span></span>
-<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a>        <span class="fu">guides</span>(<span class="at">fill =</span> <span class="st">"none"</span>) </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>            <span class="at">subtitle =</span> <span class="st">"between 2024 presidential and 2026 Senate races"</span>,</span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a>            <span class="at">x =</span> <span class="st">"County Type"</span>, <span class="at">y =</span> <span class="st">"% Change in Democratic Margin"</span>,</span>
+<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a>            <span class="at">y =</span> <span class="st">"Change in Democratic Margin (percentage points)"</span>) <span class="sc">+</span> </span>
+<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a>        <span class="fu">guides</span>(<span class="at">fill =</span> <span class="st">"none"</span>) </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <div>
@@ -384,67 +402,90 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </div>
-<p>The boxplot shows that the each group’s centers differ substantially: the median swing is almost 30 percentage points for majority-Hispanic counties and only around 15 percentage points for non-majority-Hispanic counties. The spread differs as well, with majority-Hispanic counties having almost twice as great of a spread as non-Hispanic-majority counties. The plot also makes it clear that each of the 254 counties swung towards Democrats from the 2024 to 2026 election, so the difference lies in <em>how much</em> the counties changed, not the direction.</p>
+<p>The boxplot shows that the two group’s centers differ substantially: the median swing is almost 30 percentage points for majority-Hispanic counties and only around 15 percentage points for non-majority-Hispanic counties. The spread differs as well, with majority-Hispanic counties spanning almost twice as many percentage points as non-Hispanic-majority counties. The plot also makes it clear that each of the 254 counties swung towards Democrats from the 2024 to 2026 election, so the difference lies in <em>how much</em> the counties changed, not the direction.</p>
+<p>Splitting counties at 50% hides how Hispanic share varies within each group, so the next plot uses Hispanic share directly.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>full_data <span class="sc">|&gt;</span> </span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>    <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> hisp_share, <span class="at">y =</span> swing)) <span class="sc">+</span> </span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>        <span class="fu">geom_point</span>(<span class="at">alpha =</span> <span class="fl">0.6</span>, <span class="at">color =</span> <span class="st">"cadetblue4"</span>) <span class="sc">+</span></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>        <span class="fu">geom_smooth</span>(<span class="at">method =</span> <span class="st">"lm"</span>, <span class="at">formula =</span> y <span class="sc">~</span> x, <span class="at">se =</span> <span class="cn">FALSE</span>, <span class="at">color =</span> <span class="st">"red"</span>) <span class="sc">+</span></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>        <span class="fu">scale_x_continuous</span>(<span class="at">labels =</span> scales<span class="sc">::</span><span class="fu">label_percent</span>()) <span class="sc">+</span></span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>        <span class="fu">scale_y_continuous</span>(<span class="at">labels =</span> scales<span class="sc">::</span><span class="fu">label_percent</span>()) <span class="sc">+</span></span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>        <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Democratic Swing and Hispanic Share in Texas Counties"</span>, </span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>            <span class="at">subtitle =</span> <span class="st">"Each point is one county; the line shows the overall linear trend"</span>,</span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>            <span class="at">x =</span> <span class="st">"Hispanic Share of County Population"</span>, </span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a>            <span class="at">y =</span> <span class="st">"Change in Democratic Margin (percentage points)"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="tx2026_files/figure-html/unnamed-chunk-8-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>In this scatterplot, each point is one of the 254 counties, with its Hispanic share on the x-axis and its swing on the y-axis. The points trend upward: counties with a larger Hispanic share tended to swing more toward Democrats. Across all 254 counties, the correlation between Hispanic share and swing is about 0.81, where 1 would be a perfect upward line and 0 would mean no linear relationship.</p>
 </section>
 <section id="hypothesis-and-simulation" class="level2">
 <h2 class="anchored" data-anchor-id="hypothesis-and-simulation">Hypothesis and Simulation</h2>
-<p><strong>Null Hypothesis</strong> A county’s label of majority Hispanic or not is unrelated to its swing between the 2024 presidential race and the 2026 Senate race, and any diffrence in median swing is due to random chance.</p>
-<p><strong>Alternative Hypothesis</strong> The median swing from 2024 to 2026 differs between majority-Hispanic and non-majority-Hispanic counties.</p>
-<p><strong>Test Statistic</strong> The median swing of majority-Hispanic counties minus the median swing of other counties.</p>
+<p>Because my data include every Texas county, there is no unknown population to estimate. The hypotheses instead concern the process that generates each county’s swing.</p>
+<p><strong>Null hypothesis:</strong> In the random process that produces each Texas county’s swing between the 2024 presidential race and the 2026 Senate race, Hispanic share plays no role. The relationship between Hispanic share and swing that we see across the 254 counties is no stronger than what we would see if swings were assigned to counties at random.</p>
+<p><strong>Alternative hypothesis:</strong> The process that produces county swings includes a component associated with Hispanic share, so Hispanic share and swing are correlated.</p>
+<p><strong>Test statistic:</strong> The correlation between Hispanic share and swing across the 254 counties.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">47</span>)</span>
-<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>obs_diff <span class="ot">&lt;-</span> full_data <span class="sc">|&gt;</span> </span>
-<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>    <span class="fu">summarize</span>(<span class="at">diff =</span> <span class="fu">median</span>(swing[majority_hisp]) <span class="sc">-</span></span>
-<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>              <span class="fu">median</span>(swing[<span class="sc">!</span>majority_hisp])) <span class="sc">|&gt;</span> </span>
-<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>    <span class="fu">pull</span>()</span>
-<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>obs_diff</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">47</span>)</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>obs_cor <span class="ot">&lt;-</span> full_data <span class="sc">|&gt;</span> </span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>    <span class="fu">summarize</span>(<span class="at">r =</span> <span class="fu">cor</span>(hisp_share, swing)) <span class="sc">|&gt;</span> </span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>    <span class="fu">pull</span>()</span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>obs_cor</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] 0.131809</code></pre>
+<pre><code>[1] 0.8054343</code></pre>
 </div>
 </div>
-<p>The observed difference (obs_diff) is the difference in median swing between majority-Hispanic counties and all other counties in the <em>real data</em>, about 0.13, or 13 percentage points. This percentage serves as the benchmark for comparison against the differences produced when shuffling the county labels to see whether a gap this large could plausibly happen by chance.</p>
+<p>The observed correlation (<code>obs_cor</code>) between Hispanic share and swing in the real data is 0.81. This value is the benchmark for comparison against the correlations produced when the swings are shuffled, to see whether a relationship this strong could plausibly arise by chance.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>random_diff <span class="ot">&lt;-</span> <span class="cf">function</span>(rep, data) {</span>
-<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>    shuffled <span class="ot">&lt;-</span> <span class="fu">sample</span>(data<span class="sc">$</span>majority_hisp)</span>
-<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>    <span class="fu">median</span>(data<span class="sc">$</span>swing[shuffled]) <span class="sc">-</span> <span class="fu">median</span>(data<span class="sc">$</span>swing[<span class="sc">!</span>shuffled])</span>
-<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>null_dist <span class="ot">&lt;-</span> <span class="fu">map_dbl</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">5000</span>, random_diff, <span class="at">data =</span> full_data)</span>
-<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a>p_val <span class="ot">&lt;-</span> <span class="fu">sum</span>(<span class="fu">abs</span>(null_dist) <span class="sc">&gt;=</span> <span class="fu">abs</span>(obs_diff)) <span class="sc">/</span> <span class="dv">5000</span></span>
-<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a>p_val</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>random_cor <span class="ot">&lt;-</span> <span class="cf">function</span>(rep, data) {</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>    shuffled <span class="ot">&lt;-</span> <span class="fu">sample</span>(data<span class="sc">$</span>swing)</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>    <span class="fu">cor</span>(data<span class="sc">$</span>hisp_share, shuffled)</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>null_dist <span class="ot">&lt;-</span> <span class="fu">map_dbl</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">5000</span>, random_cor, <span class="at">data =</span> full_data)</span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>n_extreme <span class="ot">&lt;-</span> <span class="fu">sum</span>(<span class="fu">abs</span>(null_dist) <span class="sc">&gt;=</span> <span class="fu">abs</span>(obs_cor)) </span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a>p_value <span class="ot">&lt;-</span> n_extreme <span class="sc">/</span> <span class="dv">5000</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
-<div class="cell-output cell-output-stdout">
-<pre><code>[1] 0</code></pre>
 </div>
-</div>
-<p>My function <code>random_diff()</code> simulates a world where the null is true. The function maintains each county’s real swing and the original number of majority Hispanic and other counties, then randomly reassigns the “majority Hispanic” label across the 254 counties. It then recomputes the test statistic. Using <code>map_dbl()</code>, this process is repeated 5,000 times, giving a distribution of differences we would see by chance alone.</p>
+<p>My function <code>random_cor()</code> simulates a world where the null is true. It keeps each county’s Hispanic share fixed and randomly reassigns the swings across the 254 counties, which breaks any link between the two variables. It then recomputes the correlation. Using <code>map_dbl()</code>, this process is repeated 5,000 times, giving a distribution of correlations we would see by chance alone.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>null_dist <span class="sc">|&gt;</span> </span>
 <span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>    <span class="fu">data.frame</span>() <span class="sc">|&gt;</span> </span>
 <span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>    <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> null_dist)) <span class="sc">+</span></span>
-<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_histogram</span>(<span class="at">binwidth =</span> <span class="fl">0.004</span>, <span class="at">fill =</span> <span class="st">"antiquewhite4"</span>, <span class="at">color =</span> <span class="st">"white"</span>) <span class="sc">+</span></span>
-<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_vline</span>(<span class="at">xintercept =</span> obs_diff, <span class="at">color =</span> <span class="st">"red"</span>) <span class="sc">+</span></span>
-<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a>    <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Difference in Median Swing (maj. Hisp. - non-maj. Hisp.)"</span>, </span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_histogram</span>(<span class="at">binwidth =</span> <span class="fl">0.01</span>, <span class="at">fill =</span> <span class="st">"antiquewhite4"</span>, <span class="at">color =</span> <span class="st">"white"</span>) <span class="sc">+</span></span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_vline</span>(<span class="at">xintercept =</span> obs_cor, <span class="at">color =</span> <span class="st">"red"</span>) <span class="sc">+</span></span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a>    <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Correlation Between Hispanic Share and Swing (After Shuffling)"</span>,</span>
 <span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a>        <span class="at">y =</span> <span class="st">"Number of Simulated Shuffles"</span>,</span>
-<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a>        <span class="at">title =</span> <span class="st">"Sampling distribution when null hypothesis is true"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a>        <span class="at">title =</span> <span class="st">"Sampling Distribution When Null Hypothesis Is True"</span>,</span>
+<span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a>        <span class="at">subtitle =</span> <span class="st">"Red line marks the observed correlation in the real data"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="tx2026_files/figure-html/unnamed-chunk-10-1.png" class="img-fluid figure-img" width="672"></p>
+<p><img src="tx2026_files/figure-html/unnamed-chunk-11-1.png" class="img-fluid figure-img" width="672"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>This histogram shows the distribution of the 5,000 shuffled differences in median swing under the null hypothesis. The distribution is centered around 0.00 and nearly all values fall between roughly -0.05 and 0.05. The red line demarcates the real observed difference under the alternative hypothesis at about 0.13, which lies far beyond every shuffled difference. The p-value is the proportion of simulated differences whos absolute value is at least as large as the observed difference, therefore telling us how often chance alone would produce the observed value. The p-value computed here is close to 0, therefore p-value &lt; 0.05.</p>
+<p>This histogram shows the distribution of the 5,000 shuffled correlations under the null hypothesis. The distribution is centered around 0.00 and nearly all values fall between roughly [read the range off your plot]. The red line marks the observed correlation in the real data, about 0.81, which lies far beyond every shuffled correlation. The p-value is the proportion of shuffled correlations whose absolute value is at least as large as the observed correlation, so it tells us how often chance alone would produce a relationship this strong. Of the 5,000 shuffles, 0 produced a correlation as far from zero as the observed one, so the p-value is smaller than 1 in 5,000 (p &lt; 0.0002), well below 0.05.</p>
+<p>The p-value computed here is close to 0, therefore p-value &lt; 0.05.</p>
 </section>
 <section id="conclusion" class="level2">
 <h2 class="anchored" data-anchor-id="conclusion">Conclusion</h2>
@@ -453,7 +494,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="summary" class="level2">
 <h2 class="anchored" data-anchor-id="summary">Summary</h2>
-<p>I compared the 2024-to-2026 Democratic swing in majority-Hispanic and other Texas counties using county-level election and Census data. In the original data, majority-Hispanic counties had a median swing about 13 percentage points larger. In the simulation, a function shuffled the county labels 5,000 times, finding that no shuffle produced a difference as large as the observed difference from the original data.</p>
+<p>I examined whether a Texas county’s Hispanic share is associated with its swing toward Democrats between the 2024 presidential race and the 2026 Senate race, using county-level election and Census data. In the original data, the two variables have a strong positive correlation of about [value]. I wrote a function that shuffles the swings among counties, ran it 5,000 times with <code>map_dbl()</code>, and found that no shuffle produced a correlation as far from zero as the observed one.</p>
 
 
 </section>

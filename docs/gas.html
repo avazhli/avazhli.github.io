@@ -143,24 +143,32 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     </a>
     <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="nav-menu-data-viz">    
         <li>
-    <a class="dropdown-item" href="./nsf.html">
- <span class="dropdown-text">NSF Grants</span></a>
+    <a class="dropdown-item" href="./tx2026.html">
+ <span class="dropdown-text">Texas 2026 Midterms</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="./gas.html">
- <span class="dropdown-text">U.S. Gas Prices</span></a>
+    <a class="dropdown-item" href="./traffic.html">
+ <span class="dropdown-text">Traffic Stop Analysis</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./nsf.html">
+ <span class="dropdown-text">NSF Grants</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="./obama.html">
  <span class="dropdown-text">Obama Tweets</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="./tx2026.html">
- <span class="dropdown-text">Texas 2026 Midterms</span></a>
+    <a class="dropdown-item" href="./gas.html">
+ <span class="dropdown-text">U.S. Gas Prices</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="./ethics.html">
  <span class="dropdown-text">Ethics: Data and Power</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./ds002.html">
+ <span class="dropdown-text">DS 002 Final Presentation</span></a>
   </li>  
     </ul>
   </li>
@@ -181,7 +189,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#the-data" id="toc-the-data" class="nav-link active" data-scroll-target="#the-data">The Data</a>
+  <li><a href="#the-data" id="toc-the-data" class="nav-link active" data-scroll-target="#the-data">The Data</a></li>
+  <li><a href="#introduction" id="toc-introduction" class="nav-link" data-scroll-target="#introduction">Introduction</a>
   <ul class="collapse">
   <li><a href="#basic-prices-overtime-comparison" id="toc-basic-prices-overtime-comparison" class="nav-link" data-scroll-target="#basic-prices-overtime-comparison">Basic Prices Overtime Comparison</a></li>
   <li><a href="#prices-by-fuel-type-grade-and-formulation" id="toc-prices-by-fuel-type-grade-and-formulation" class="nav-link" data-scroll-target="#prices-by-fuel-type-grade-and-formulation">Prices by Fuel Type, Grade, and Formulation</a></li>
@@ -221,6 +230,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     </div>
   </div>
   
+    <div>
+    <div class="quarto-title-meta-heading">Modified</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date-modified">December 11, 2026</p>
+    </div>
+  </div>
     
   </div>
   
@@ -231,11 +246,16 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <section id="the-data" class="level2">
 <h2 class="anchored" data-anchor-id="the-data">The Data</h2>
-<p>Retrieved from TidyTuesday:<br>
+<p>This data is retrieved from TidyTuesday:<br>
 <a href="https://github.com/rfordatascience/tidytuesday/tree/main/data/2025/2025-07-01">https://github.com/rfordatascience/tidytuesday/tree/main/data/2025/2025-07-01</a></p>
 <p>The data is originally from the U.S. Energy Information Administration (EIA), which publishes average retail gasoline and diesel prices weekly.</p>
+</section>
+<section id="introduction" class="level2">
+<h2 class="anchored" data-anchor-id="introduction">Introduction</h2>
+<p>This is one of two first attempts at using R to visualize data. I chose weekly gas prices because of the sentiment that gas prices have remained at an all-time high following the COVID-19 pandemic. I thought this would be timely topic to analyze and relevant to my majors in public policy and economics.</p>
 <section id="basic-prices-overtime-comparison" class="level3">
 <h3 class="anchored" data-anchor-id="basic-prices-overtime-comparison">Basic Prices Overtime Comparison</h3>
+<p>I begin by conducting a basic price overtime comparison, with the average U.S. retail price per gallon in U.S. dollars over the years. The prices for gasoline and diesel are also distinctly shown.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
@@ -252,7 +272,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </div>
-<!--
+<p>From this graph, we can see that average price per gallon seem to peak twice, once in 2008, during the __ crisis, and again shortly after 2020 following the COVID-19 pandemic, hitting an average $6 per gallo. After the 2008 recession, the prices seemed to have dropped drastically, before climbing back up to over $4 from 2011-2015. This could be due to ___. Since the outbreak of COVID-19, prices have slowly started to fall, but the average has failed to drop below $3 a gallon.</p>
+<p>Between gasoline and diesel, the prices seem to have followed similar trends, with diesel staying centered within gasoline prices but costing almsot half a dollar more during in 2008 than gasoline. <!--
 
 ::: {.cell}
 
@@ -268,8 +289,7 @@ ggplot(weekly_gas, aes(x=date, y=price, color=fuel)) +
 :::
 :::
 
--->
-<!--
+--> <!--
 Prices by Grade (ALL)
 
 ::: {.cell}
@@ -301,10 +321,12 @@ ggplot(weekly_gas, aes(x=date, y=price, color=grade)) +
 :::
 :::
 
--->
+--></p>
 </section>
 <section id="prices-by-fuel-type-grade-and-formulation" class="level3">
 <h3 class="anchored" data-anchor-id="prices-by-fuel-type-grade-and-formulation">Prices by Fuel Type, Grade, and Formulation</h3>
+<p>To further analyze gas prices, I have broken down the average price by fuel type, grade, and formulation.</p>
+<p>Looking at average gasoline prices by grade, we can see that all grades followed a similar pattern, though midgrade and premium costed more on average.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
@@ -363,6 +385,7 @@ ggplot(weekly_gas, aes(x=date, y=price, color=grade)) +
 </section>
 <section id="price-distribution" class="level3">
 <h3 class="anchored" data-anchor-id="price-distribution">Price Distribution</h3>
+<p>After establishing ___, I wanted to further explore average price distribution by fuel type. This histogram displays the price volatility, showing that gasoline was much more volatile than diesel. explain more</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
@@ -378,6 +401,7 @@ ggplot(weekly_gas, aes(x=date, y=price, color=grade)) +
 </div>
 </div>
 </div>
+<p>Looking more closely at distribution of price changes by grade, we can see that while diesel had a higher median price for both grades, its price spread/distribution was much smaller than the different gasoline grades. Every gasoline grade had large price distributions and ranges, with max prices reaching the levels of diesel, though the lowest prices being over a dollar less than diesel prices.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>

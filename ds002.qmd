@@ -8,6 +8,7 @@ format:
     slide-number: true
     show-slide-number: all
     embed-resources: true
+    transition: fade
 execute:
   echo: true
   warning: false
@@ -15,4 +16,108 @@ execute:
 ---
 
 ## Background
- * Econ Publ
+
+![2024 US presidential election in Texas](2024_United_States_presidential_election_in_Texas_results_map_by_county.png){fig-align=left width="40%"}
+![2026 US Senate election in Texas](2026_United_States_Senate_election_in_Texas_results_map_by_county.png){fig-align=right width="40%"}
+*Images from Wikipedia*
+
+## 
+![2026 US Senate election shift](2026_senate_shift.png){fig-align=center width="60%"}
+
+*Images from New York Times*
+
+
+## The Data
+The following three data sets used for this project were obtained from The Texas Secretary of State and the U.S. Census Bureau:
+
+* 2026 Senate Results by County (unofficial, Nov 4 2026, 4:48 pm CST) - [Texas Secretary of State's Election Results](https://goelect.txelections.civixapps.com/ivis-enr-ui/contestdetails?officeID=5075&officeName=U.%20S.%20SENATOR%20&officeType=FEDERAL%20OFFICES&from=race)
+
+* 2024 Presidential Results by County (official, Nov 26, 2024) - [Texas Secretary of State's Election Results](https://results.texas-election.com/contestdetails?officeID=1001&officeName=PRESIDENT%2FVICE-PRESIDENT&officeType=FEDERAL%20OFFICES&from=frace)
+
+* Hispanic Population Share by County - U.S. Census Bureau, American Community Survey 5-Year Estimates, Table B03002, accessed via the tidycensus R package on November 4, 2026.
+
+```{r}
+library(tidyverse)
+```
+```{r}
+#| eval: false
+library(tidycensus)
+
+## Hispanic Population Share by County (TX)
+hisp <- get_acs(
+    geography = "county",
+    state = "TX",
+    variables = c(total = "B03002_001", hispanic = "B03002_012"),
+    year = 2024,
+    survey = "acs5",
+    output = "wide" 
+) |> 
+    mutate(hisp_share = hispanicE / totalE,
+            majority_hisp = hisp_share > 0.5)
+
+write_csv(hisp, "data/tx_hispanic_share.csv")
+```
+
+```{r}
+## 2024 Presidential Results by County
+pres24_raw <- read_csv("data/TX 24 pres by county.csv")
+
+pres24 <- pres24_raw |> 
+    rename(candidate = "CANDIDATE NAME",
+           county = "COUNTY NAME",
+           votes = "TOTAL VOTES PER OFFICE PER COUNTY" ) |> 
+    ##mutate(votes = as.numeric(str_remove_all(as.character(votes), ","))) |> 
+    group_by(county) |> 
+    summarize(dem_24 = sum(votes[str_detect(candidate, "HARRIS")]),
+              rep_24 = sum(votes[str_detect(candidate, "TRUMP")]),
+              total_24 = sum(votes),
+              .groups = "drop") |> 
+    mutate (margin_24 = (dem_24 - rep_24) / total_24)
+
+## 2026 Senate Results by County
+sen26_raw <- read_csv("data/TX 26 senate by county.csv")
+
+sen26 <- sen26_raw |> 
+    rename(county = "COUNTY NAME",
+            dem_26 = "JAMES TALARICO",
+            rep_26 = "KEN PAXTON",
+            total_26 = "TOTAL VOTES PER OFFICE PER COUNTY") |> 
+    select(county, dem_26, rep_26, total_26) |> 
+    mutate(margin_26 = (dem_26 - rep_26) / total_26)
+```
+
+```{r}
+## Joining of Data Frames
+hisp <- read_csv("data/tx_hispanic_share.csv") |> 
+    mutate(county = str_to_upper(str_remove(NAME, " County, Texas")),
+           county = str_replace(county, "^LA SALLE$", "LASALLE")) |> 
+    select(county, GEOID, totalE, hispanicE, hisp_share, majority_hisp)
+
+full_data <- pres24 |> 
+    inner_join(sen26, by = "county") |> 
+    inner_join(hisp, by = "county") |> 
+    mutate(swing = margin_26 - margin_24)
+```
+
+
+## Original Project
+
+Did majority-Hispanic counties swing toward Democrats more than other Texas counties between the 2024 presidential race and the 2026 Senate race? 
+
+## The New Project 
+
+Is a Texas county's Hispanic share associated with how far the county swung toward Democrats between the 2024 presidential race and the 2026 Senate race? 
+
+I measure each county's swing as the change in the Democratic margin between the two races. Because my data include every Texas county, I can describe the pattern directly; the simulation instead asks whether the relationship between Hispanic share and swing is stronger than what we would see if swings were assigned to counties at random, using the correlation between the two variables.
+
+## The Change
+ * majority/not-majority label to 2 continuous variables (hisp_share and swing)
+ * correlation as the test statistic
+ * reframe the hypothesis test: we have all 254 counties, so the test is about the process that generates county swings, not an unknown population
+
+## Hypotheses
+ **Null hypothesis:** In the random process that produces each Texas county's swing between the 2024 presidential race and the 2026 Senate race, Hispanic share plays no role. 
+
+**Alternative hypothesis:** The process that produces county swings includes a component associated with Hispanic share, so Hispanic share and swing are correlated.
+
+**Test statistic:** The correlation between Hispanic share and swing across the 254 counties.

@@ -16,9 +16,10 @@ The following three data sets used for this project were obtained from The Texas
 
 * 2026 Senate Results by County (unofficial, Nov 4 2026, 4:48 pm CST) - [Texas Secretary of State's Election Results](https://goelect.txelections.civixapps.com/ivis-enr-ui/contestdetails?officeID=5075&officeName=U.%20S.%20SENATOR%20&officeType=FEDERAL%20OFFICES&from=race)
 
-* 2024 Presidential Results by County (Nov 26, 2024) - [Texas Secretary of State's Election Results](https://results.texas-election.com/contestdetails?officeID=1001&officeName=PRESIDENT%2FVICE-PRESIDENT&officeType=FEDERAL%20OFFICES&from=frace)
+* 2024 Presidential Results by County (official, Nov 26, 2024) - [Texas Secretary of State's Election Results](https://results.texas-election.com/contestdetails?officeID=1001&officeName=PRESIDENT%2FVICE-PRESIDENT&officeType=FEDERAL%20OFFICES&from=frace)
 
-* Hispanic Population Share by County - U.S. Census Bureau, American Community Survey 5-Year Estimates, Table B03002, accessed via the tidycensus R package
+* Hispanic Population Share by County - U.S. Census Bureau, American Community Survey 5-Year Estimates, Table B03002, accessed via the tidycensus R package on November 4, 2026.
+
 ```{r}
 library(tidyverse)
 ```
@@ -83,12 +84,21 @@ full_data <- pres24 |>
 ```
 
 ## Introduction
-In the November 3rd general election, Democrats flipped several Republican-held Senate seats across the country, including in Texas, where James Talarico won the Senate race. This outcome seemed to have been partially due to the state's heavily Hispanic southern border region, where many counties shifted their votes toward Democrats compared to the 2024 presidential election, when the state largely voted for Trump. Overall, Hispanic residents make up a large share of the Texas population, with 64 of the state's 254 counties being majority Hispanic. 
+In the November 3rd general election, Democrats flipped several Republican-held Senate seats across the country, including in Texas, where James Talarico won the Senate race. One question about the outcomes of this Texas election was whether it was driven by the state's heavily Hispanic southern border region, where many counties shifted their votes toward Democrats compared to the 2024 presidential election, when the state largely voted for Trump. Overall, Hispanic residents make up a large share of the Texas population, with 64 of the state's 254 counties being majority Hispanic. 
 
-In this simulation study, I examine whether majority-Hispanic counties swung toward Democrats more than other Texas counties between the 2024 presidential race and the 2026 Senate race. I measure each county's swing as the change in the Democratic margin between the two races, then use a permutation test, shuffling which counties are labeled "majority Hispanic," to see whether the observed difference in median swing is larger than we would expect if county type had nothing to do with it. The answer helps show whether the Democratic gains in Texas were concentrated in majority-Hispanic counties or spread more evenly across the state.
+In this simulation study, I examine whether a Texas county's Hispanic share is associated with how far the county swung toward Democrats between the 2024 presidential race and the 2026 Senate race. I measure each county's swing as the change in the Democratic margin between the two races. Because my data includes every Texas county, I can directly state that ___ . 
+however, the median margin comes from a random process including Hispanic population share, income levels, rural population, etc. I want to know whether a Hispanic population share is associated with higher swing margins. 
+
+I am testing the random process that creates this margin, because I already know the full population data
+
+this simulation instead asks whether the relationship between Hispanic share and swing is stronger than what we would see if swings were assigned to counties at random, using the correlation between the two variables.
+
+Key Variables: 
+ * A county's margine is [Democratic votes - Republican votes] / total votes
+ * Its swing is the 2026 Senate margin minus the 2024 presidential margin
 
 ## Exploring the Data
-We can first calculate the swing toward Democrats from the 2024 Presidential election to the 2026 Senate election. A positive swing means more Democratic votes.
+We can first calculate the swing toward Democrats from the 2024 presidential election to the 2026 Senate election. A positive swing means the county moved toward Democrats.
 ```{r}
 full_data |> 
     group_by(majority_hisp) |> 
@@ -96,7 +106,8 @@ full_data |>
     arrange(desc(majority_hisp))
 ```
 
-While both majority-hispanic and other counties swung towards the Democrats in the 2026 Senate race, the 64 majority hispanic counties swung more extremely, at almost double the rate than non-majority counties in both a median and average swing. 
+The table above compares the two groups of counties. The `majority_hisp` column is TRUE for majority-Hispanic counties and FALSE for all others, `median_swing` and `avg_swing` are each group's median and mean swing, and `n` is the number of counties in each group. Swing is shown as a proportion, so 0.29 means a 29 percentage point shift toward Democrats. While both majority-Hispanic and other counties swung toward Democrats in the 2026 Senate election, the 64 majority-Hispanic counties swung nearly twice as much as the 190 other counties, in both median and average swing.
+
 
 ```{r}
 full_data |> 
@@ -105,7 +116,8 @@ full_data |>
     head(10)
 ```
 
-Arranging the data by counties with the greatest swings, we can see that among the top 10 counties, all are majority hispanic and all are either on or near the southern border. Starr County's swing, about 72 percentage points, is the largest.
+This table lists the ten counties with the largest swings. For each county, `margin_24` and `margin_26` are the Democratic margins in the 2024 presidential race and the 2026 Senate race (positive when Democrats won, negative when Republicans won), and `swing` is the difference between them. Among the top 10 counties, all are majority Hispanic and most are on or near the southern border. Starr County's swing, about 72 percentage points, is the largest.
+
 
 ```{r}
 full_data |> 
@@ -118,58 +130,84 @@ full_data |>
         geom_jitter(width = 0.15, alpha = 0.5) +
         scale_y_continuous(labels = scales::label_percent()) +
         labs(title = "Democratic Swing in Texas Counties", 
-            subtitle = "between 2024 presidential and 2026 senate races",
-            x = "County Type", y = "% Change in Democratic Margin") +
+            subtitle = "between 2024 presidential and 2026 Senate races",
+            x = "County Type", y = "% Change in Democratic Margin",
+            y = "Change in Democratic Margin (percentage points)") + 
         guides(fill = "none") 
 ```
 
-The boxplot shows that the each group's centers differ substantially: the median swing is almost 30 percentage points for majority-Hispanic counties and only around 15 percentage points for non-majority-Hispanic counties. The spread differs as well, with majority-Hispanic counties having almost twice as great of a spread as non-Hispanic-majority counties. The plot also makes it clear that each of the 254 counties swung towards Democrats from the 2024 to 2026 election, so the difference lies in *how much* the counties changed, not the direction.
+The boxplot shows that the two group's centers differ substantially: the median swing is almost 30 percentage points for majority-Hispanic counties and only around 15 percentage points for non-majority-Hispanic counties. The spread differs as well, with majority-Hispanic counties spanning almost twice as many percentage points as non-Hispanic-majority counties. The plot also makes it clear that each of the 254 counties swung towards Democrats from the 2024 to 2026 election, so the difference lies in *how much* the counties changed, not the direction.
+
+
+
+Splitting counties at 50% hides how Hispanic share varies within each group, so the next plot uses Hispanic share directly.
+
+```{r}
+full_data |> 
+    ggplot(aes(x = hisp_share, y = swing)) + 
+        geom_point(alpha = 0.6, color = "cadetblue4") +
+        geom_smooth(method = "lm", formula = y ~ x, se = FALSE, color = "red") +
+        scale_x_continuous(labels = scales::label_percent()) +
+        scale_y_continuous(labels = scales::label_percent()) +
+        labs(title = "Democratic Swing and Hispanic Share in Texas Counties", 
+            subtitle = "Each point is one county; the line shows the overall linear trend",
+            x = "Hispanic Share of County Population", 
+            y = "Change in Democratic Margin (percentage points)")
+```
+
+In this scatterplot, each point is one of the 254 counties, with its Hispanic share on the x-axis and its swing on the y-axis. The points trend upward: counties with a larger Hispanic share tended to swing more toward Democrats. Across all 254 counties, the correlation between Hispanic share and swing is about `r round(cor(full_data$hisp_share, full_data$swing), 2)`, where 1 would be a perfect upward line and 0 would mean no linear relationship.
+
+
 
 ## Hypothesis and Simulation
-**Null Hypothesis** A county's label of majority Hispanic or not is unrelated to its swing between the 2024 presidential race and the 2026 Senate race, and any diffrence in median swing is due to random chance.
+Because my data include every Texas county, there is no unknown population to estimate. The hypotheses instead concern the process that generates each county's swing.
 
-**Alternative Hypothesis** The median swing from 2024 to 2026 differs between majority-Hispanic and non-majority-Hispanic counties.
+**Null hypothesis:** In the random process that produces each Texas county's swing between the 2024 presidential race and the 2026 Senate race, Hispanic share plays no role. The relationship between Hispanic share and swing that we see across the 254 counties is no stronger than what we would see if swings were assigned to counties at random.
 
-**Test Statistic** The median swing of majority-Hispanic counties minus the median swing of other counties.
+**Alternative hypothesis:** The process that produces county swings includes a component associated with Hispanic share, so Hispanic share and swing are correlated.
 
+**Test statistic:** The correlation between Hispanic share and swing across the 254 counties.
 
 ```{r}
 set.seed(47)
 
-obs_diff <- full_data |> 
-    summarize(diff = median(swing[majority_hisp]) -
-              median(swing[!majority_hisp])) |> 
+obs_cor <- full_data |> 
+    summarize(r = cor(hisp_share, swing)) |> 
     pull()
-obs_diff
+obs_cor
 ```
 
-The observed difference (obs_diff) is the difference in median swing between majority-Hispanic counties and all other counties in the *real data*, about 0.13, or 13 percentage points. This percentage serves as the benchmark for comparison against the differences produced when shuffling the county labels to see whether a gap this large could plausibly happen by chance.
+The observed correlation (`obs_cor`) between Hispanic share and swing in the real data is `r round(obs_cor, 2)`. This value is the benchmark for comparison against the correlations produced when the swings are shuffled, to see whether a relationship this strong could plausibly arise by chance.
 
 ```{r}
-random_diff <- function(rep, data) {
-    shuffled <- sample(data$majority_hisp)
-    median(data$swing[shuffled]) - median(data$swing[!shuffled])
+random_cor <- function(rep, data) {
+    shuffled <- sample(data$swing)
+    cor(data$hisp_share, shuffled)
 }
 
-null_dist <- map_dbl(1:5000, random_diff, data = full_data)
-p_val <- sum(abs(null_dist) >= abs(obs_diff)) / 5000
-p_val
+null_dist <- map_dbl(1:5000, random_cor, data = full_data)
+n_extreme <- sum(abs(null_dist) >= abs(obs_cor)) 
+p_value <- n_extreme / 5000
 ```
 
-My function `random_diff()` simulates a world where the null is true. The function maintains each county's real swing and the original number of majority Hispanic and other counties, then randomly reassigns the "majority Hispanic" label across the 254 counties. It then recomputes the test statistic. Using `map_dbl()`, this process is repeated 5,000 times, giving a distribution of differences we would see by chance alone.
+My function `random_cor()` simulates a world where the null is true. It keeps each county's Hispanic share fixed and randomly reassigns the swings across the 254 counties, which breaks any link between the two variables. It then recomputes the correlation. Using `map_dbl()`, this process is repeated 5,000 times, giving a distribution of correlations we would see by chance alone.
 
 ```{r}
 null_dist |> 
     data.frame() |> 
     ggplot(aes(x = null_dist)) +
-    geom_histogram(binwidth = 0.004, fill = "antiquewhite4", color = "white") +
-    geom_vline(xintercept = obs_diff, color = "red") +
-    labs(x = "Difference in Median Swing (maj. Hisp. - non-maj. Hisp.)", 
+    geom_histogram(binwidth = 0.01, fill = "antiquewhite4", color = "white") +
+    geom_vline(xintercept = obs_cor, color = "red") +
+    labs(x = "Correlation Between Hispanic Share and Swing (After Shuffling)",
         y = "Number of Simulated Shuffles",
-        title = "Sampling distribution when null hypothesis is true")
+        title = "Sampling Distribution When Null Hypothesis Is True",
+        subtitle = "Red line marks the observed correlation in the real data")
 ```
 
-This histogram shows the distribution of the 5,000 shuffled differences in median swing under the null hypothesis. The distribution is centered around 0.00 and nearly all values fall between roughly -0.05 and 0.05. The red line demarcates the real observed difference under the alternative hypothesis at about 0.13, which lies far beyond every shuffled difference. The p-value is the proportion of simulated differences whos absolute value is at least as large as the observed difference, therefore telling us how often chance alone would produce the observed value. The p-value computed here is close to 0, therefore p-value < 0.05.
+This histogram shows the distribution of the 5,000 shuffled correlations under the null hypothesis. The distribution is centered around 0.00 and nearly all values fall between roughly [read the range off your plot]. The red line marks the observed correlation in the real data, about `r round(obs_cor, 2)`, which lies far beyond every shuffled correlation. The p-value is the proportion of shuffled correlations whose absolute value is at least as large as the observed correlation, so it tells us how often chance alone would produce a relationship this strong. Of the 5,000 shuffles, `r n_extreme` produced a correlation as far from zero as the observed one, so the p-value is smaller than 1 in 5,000 (p < 0.0002), well below 0.05.
+
+
+The p-value computed here is close to 0, therefore p-value < 0.05.
 
 ## Conclusion
 The observed difference in median swing, about 13 percentage points, is much larger than any difference produced by shuffling the county labels. The p-value at near-zero is far below 0.05, meaning we can reject the null hypothesis and conclude that there is strong evidence that majority-Hispanic Texas counties swung toward Democrats by more than other counties between the 2024 presidential race and the 2026 Senate race.
@@ -177,4 +215,4 @@ The observed difference in median swing, about 13 percentage points, is much lar
 While this test produces significant results, there are a few limits to this simulation. There could be other differences between majority-Hispanic and other counties apart from ethnicity that played a role in their votes and the data is county-level rather than individual-level, so we don't know how each Hispanic voter voted. In addition, votes in the *presidential* race in 2024 is being compared to votes in the 2026 *senate* race, so there may be some variation based on differences in candidates. Also, the 50% cutoff to decide "majority Hispanic" is somewhat of an arbitrary choice and could impact the results. 
 
 ## Summary
-I compared the 2024-to-2026 Democratic swing in majority-Hispanic and other Texas counties using county-level election and Census data. In the original data, majority-Hispanic counties had a median swing about 13 percentage points larger. In the simulation, a function shuffled the county labels 5,000 times, finding that no shuffle produced a difference as large as the observed difference from the original data.
+I examined whether a Texas county's Hispanic share is associated with its swing toward Democrats between the 2024 presidential race and the 2026 Senate race, using county-level election and Census data. In the original data, the two variables have a strong positive correlation of about [value]. I wrote a function that shuffles the swings among counties, ran it 5,000 times with `map_dbl()`, and found that no shuffle produced a correlation as far from zero as the observed one.

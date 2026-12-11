@@ -143,24 +143,32 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     </a>
     <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="nav-menu-data-viz">    
         <li>
-    <a class="dropdown-item" href="./nsf.html">
- <span class="dropdown-text">NSF Grants</span></a>
+    <a class="dropdown-item" href="./tx2026.html">
+ <span class="dropdown-text">Texas 2026 Midterms</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="./gas.html">
- <span class="dropdown-text">U.S. Gas Prices</span></a>
+    <a class="dropdown-item" href="./traffic.html">
+ <span class="dropdown-text">Traffic Stop Analysis</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./nsf.html">
+ <span class="dropdown-text">NSF Grants</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="./obama.html">
  <span class="dropdown-text">Obama Tweets</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="./tx2026.html">
- <span class="dropdown-text">Texas 2026 Midterms</span></a>
+    <a class="dropdown-item" href="./gas.html">
+ <span class="dropdown-text">U.S. Gas Prices</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="./ethics.html">
  <span class="dropdown-text">Ethics: Data and Power</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./ds002.html">
+ <span class="dropdown-text">DS 002 Final Presentation</span></a>
   </li>  
     </ul>
   </li>
@@ -182,6 +190,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
    
   <ul>
   <li><a href="#the-data" id="toc-the-data" class="nav-link active" data-scroll-target="#the-data">The Data</a></li>
+  <li><a href="#introduction" id="toc-introduction" class="nav-link" data-scroll-target="#introduction">Introduction</a></li>
   </ul>
 </nav>
     </div>
@@ -216,6 +225,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     </div>
   </div>
   
+    <div>
+    <div class="quarto-title-meta-heading">Modified</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date-modified">December 11, 2026</p>
+    </div>
+  </div>
     
   </div>
   
@@ -229,6 +244,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>Retrieved from TidyTuesday:<br>
 <a href="https://github.com/rfordatascience/tidytuesday/blob/main/data/2025/2025-05-06/readme.md">https://github.com/rfordatascience/tidytuesday/blob/main/data/2025/2025-05-06/readme.md</a></p>
 <p>The dataset includes information on grants for scientific research and education projects from the U.S. National Science Foundation (NSF) that have been terminated by the Trump administration in 2025. The data was collected by Grant Watch through crowdsourcing from researchers and program administrators, as the administration has not released information on these terminations.</p>
+</section>
+<section id="introduction" class="level2">
+<h2 class="anchored" data-anchor-id="introduction">Introduction</h2>
+<p>This is one of two first exploratory attempts at using R to visualize data. I chose weekly National Science Foundation grant terminations because of its relevance to the current presidential administration and its invovlement in a greater __ of research grant terminations. I thought this would be timely topic to analyze and relevant to my majors in public policy and economics.</p>
+<p>I begin by exploring the number of grant terminations per day. The data includes two waves of grant terminatinos, with almost 400 terminations mid-April, and almost 700 terminations at the end of April, for a total of around 1,100 terminations.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
@@ -275,6 +295,7 @@ nsf |>
 :::
 
 -->
+<p>To see if there are specific areas in which these grant terminations were targeting, I looked into what divisions these grant terminations occurred in. Here are the top 3 divisions with grants terminated, each with over 100 terminations. It seems funding toward “research on learning in formal and informal settings” was disproportionately targeted, with around 230 terminations. “Social and economics sciences,” followed by “equity for excellence in STEM” were both divisions also largely impacted.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
@@ -301,6 +322,7 @@ nsf |>
 </div>
 </div>
 </div>
+<p>With these divisions in mind, I then looked at grant terminations by directorate, or the NSF organization that adminsitered the grant. The bar chart shows that over 400 grants were cut from the STEM Education directorate, followed by “Social, Behavioral, and Economic sciences” with over 250 cuts. Enginerring and Computer and Information Sicenece and Engineering each received around 100 terminations.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
@@ -328,6 +350,7 @@ nsf |>
 </div>
 </div>
 </div>
+<p>Looking at the award type of NSF terminations, we can see that around two-thirds of terminations involved standard grants, and almost a third of terminaitions were of continuing grants.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
@@ -382,6 +405,7 @@ nsf |>
 </div>
 </div>
 </div>
+<p>Looking more specifically at each organization that had grants terminated. We can see that a majority had 1 grant terminted, worth $10,000 to $5 million. A few organizations had ___ grants terminated, adding up to over $__ million of funding, likely causing massive impacts on these organzations’ research work.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
@@ -410,6 +434,7 @@ nsf |>
 </div>
 </div>
 </div>
+<p>To see which of these organizations were impacted the most, I sorted the organization names by those with the most NSF funding termindated. The data shows that University of Colorado Boulder, Arizona State University, and University of California-Irvine were among the top 3 organziations that lost the most funding. These top 15 organizations are all large research universities ?</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
@@ -436,6 +461,7 @@ nsf |>
 </div>
 </div>
 </div>
+<p>However, examining the terminations by state, we can see that California was disrporotionately impacted, with over 110 terminations, much gretaer than the next two states. Texas and New York both have around 70 terminatinos.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
@@ -444,49 +470,55 @@ nsf |>
 <span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(org_state) <span class="sc">|&gt;</span> </span>
 <span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarize</span>(<span class="at">total =</span> <span class="fu">n</span>()) <span class="sc">|&gt;</span> </span>
 <span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(total)) <span class="sc">|&gt;</span> </span>
-<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">slice_head</span>(<span class="at">n=</span><span class="dv">16</span>)</span>
-<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>cruz_states <span class="ot">&lt;-</span> nsf <span class="sc">|&gt;</span></span>
-<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(org_state)) <span class="sc">|&gt;</span></span>
-<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(org_state, in_cruz_list) <span class="sc">|&gt;</span></span>
-<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarize</span>(<span class="at">n_terminations =</span> <span class="fu">n</span>(), <span class="at">.groups =</span> <span class="st">"drop"</span>) <span class="sc">|&gt;</span> </span>
-<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">inner_join</span>(top_states, <span class="at">by =</span> <span class="st">"org_state"</span>)</span>
-<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(cruz_states, <span class="fu">aes</span>(<span class="at">x =</span> n_terminations,</span>
-<span id="cb8-15"><a href="#cb8-15" aria-hidden="true" tabindex="-1"></a>                       <span class="at">y =</span> <span class="fu">fct_reorder</span>(org_state, total),</span>
-<span id="cb8-16"><a href="#cb8-16" aria-hidden="true" tabindex="-1"></a>                       <span class="at">fill =</span> in_cruz_list))<span class="sc">+</span></span>
-<span id="cb8-17"><a href="#cb8-17" aria-hidden="true" tabindex="-1"></a>        <span class="fu">geom_col</span>() <span class="sc">+</span></span>
-<span id="cb8-18"><a href="#cb8-18" aria-hidden="true" tabindex="-1"></a>        <span class="fu">labs</span>(</span>
-<span id="cb8-19"><a href="#cb8-19" aria-hidden="true" tabindex="-1"></a>            <span class="at">title =</span> <span class="st">"NSF Terminations by State Against Cruz's List"</span>,</span>
-<span id="cb8-20"><a href="#cb8-20" aria-hidden="true" tabindex="-1"></a>            <span class="at">subtitle =</span> <span class="st">"Top 16 States"</span>,</span>
-<span id="cb8-21"><a href="#cb8-21" aria-hidden="true" tabindex="-1"></a>            <span class="at">x =</span> <span class="st">"Number of Grants Terminated"</span>,</span>
-<span id="cb8-22"><a href="#cb8-22" aria-hidden="true" tabindex="-1"></a>            <span class="at">y =</span> <span class="cn">NULL</span>, <span class="at">fill =</span> <span class="st">"On Cruz's List"</span></span>
-<span id="cb8-23"><a href="#cb8-23" aria-hidden="true" tabindex="-1"></a>        ) <span class="sc">+</span></span>
-<span id="cb8-24"><a href="#cb8-24" aria-hidden="true" tabindex="-1"></a>        <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">slice_head</span>(<span class="at">n=</span><span class="dv">16</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
-<div class="cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="nsf_files/figure-html/unnamed-chunk-10-1.png" class="img-fluid figure-img" width="672"></p>
-</figure>
 </div>
-</div>
-</div>
+<p>The fact that California was the state with the leading number of terminiations seems to possibly be connected to political reasons of the current presidential adminstration being unaligned with their political ideology..? One interesting variable in this data set was the Cruz List, meaning whether or not __ was on Republic Senator Ted Cruz’s __ list. I thought this factor would make for an interesting way to examine the termination data, and see if there are any possible conjectures. Looking at the terminations by state again, we can see that most states had only half of their actual terminations appear on Cruz’s list.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>nsf <span class="sc">|&gt;</span> </span>
-<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>    <span class="fu">group_by</span>(in_cruz_list) <span class="sc">|&gt;</span> </span>
-<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>    <span class="fu">summarize</span>(<span class="at">num =</span> <span class="fu">n</span>()) <span class="sc">|&gt;</span> </span>
-<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>    <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x=</span>in_cruz_list, <span class="at">y=</span>num, <span class="at">fill =</span> in_cruz_list)) <span class="sc">+</span></span>
-<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>        <span class="fu">geom_col</span>() <span class="sc">+</span></span>
-<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>        <span class="fu">geom_text</span>(<span class="fu">aes</span>(<span class="at">label=</span>num), <span class="at">vjust =</span> <span class="sc">-</span><span class="fl">0.2</span>) <span class="sc">+</span></span>
-<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>        <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Grant Terminations on Cruz's List"</span>, <span class="at">x =</span> <span class="st">"On Cruz's List"</span>, <span class="at">y =</span> <span class="st">"Number of Grants Terminated"</span>, <span class="at">fill =</span> <span class="st">"Cruz's List"</span>) <span class="sc">+</span> <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>cruz_states <span class="ot">&lt;-</span> nsf <span class="sc">|&gt;</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(org_state)) <span class="sc">|&gt;</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(org_state, in_cruz_list) <span class="sc">|&gt;</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarize</span>(<span class="at">n_terminations =</span> <span class="fu">n</span>(), <span class="at">.groups =</span> <span class="st">"drop"</span>) <span class="sc">|&gt;</span> </span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">inner_join</span>(top_states, <span class="at">by =</span> <span class="st">"org_state"</span>)</span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(cruz_states, <span class="fu">aes</span>(<span class="at">x =</span> n_terminations,</span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>                       <span class="at">y =</span> <span class="fu">fct_reorder</span>(org_state, total),</span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>                       <span class="at">fill =</span> in_cruz_list))<span class="sc">+</span></span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>        <span class="fu">geom_col</span>() <span class="sc">+</span></span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>        <span class="fu">labs</span>(</span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a>            <span class="at">title =</span> <span class="st">"NSF Terminations by State Against Cruz's List"</span>,</span>
+<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a>            <span class="at">subtitle =</span> <span class="st">"Top 16 States"</span>,</span>
+<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a>            <span class="at">x =</span> <span class="st">"Number of Grants Terminated"</span>,</span>
+<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a>            <span class="at">y =</span> <span class="cn">NULL</span>, <span class="at">fill =</span> <span class="st">"On Cruz's List"</span></span>
+<span id="cb9-16"><a href="#cb9-16" aria-hidden="true" tabindex="-1"></a>        ) <span class="sc">+</span></span>
+<span id="cb9-17"><a href="#cb9-17" aria-hidden="true" tabindex="-1"></a>        <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
 <p><img src="nsf_files/figure-html/unnamed-chunk-11-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Looking at these terminations altogether in aggregate, we can see that in fact a little less than half of actual terminations appeared on Cruz’s List. This could mean <strong><em>, but also it is not a clear indication that </em></strong>.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>nsf <span class="sc">|&gt;</span> </span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>    <span class="fu">group_by</span>(in_cruz_list) <span class="sc">|&gt;</span> </span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>    <span class="fu">summarize</span>(<span class="at">num =</span> <span class="fu">n</span>()) <span class="sc">|&gt;</span> </span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>    <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x=</span>in_cruz_list, <span class="at">y=</span>num, <span class="at">fill =</span> in_cruz_list)) <span class="sc">+</span></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>        <span class="fu">geom_col</span>() <span class="sc">+</span></span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>        <span class="fu">geom_text</span>(<span class="fu">aes</span>(<span class="at">label=</span>num), <span class="at">vjust =</span> <span class="sc">-</span><span class="fl">0.2</span>) <span class="sc">+</span></span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>        <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Grant Terminations on Cruz's List"</span>, <span class="at">x =</span> <span class="st">"On Cruz's List"</span>, <span class="at">y =</span> <span class="st">"Number of Grants Terminated"</span>, <span class="at">fill =</span> <span class="st">"Cruz's List"</span>) <span class="sc">+</span> <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="nsf_files/figure-html/unnamed-chunk-12-1.png" class="img-fluid figure-img" width="672"></p>
 </figure>
 </div>
 </div>
@@ -513,7 +545,7 @@ nsf |>
 ```
 
 ::: {.cell-output-display}
-![](nsf_files/figure-html/unnamed-chunk-12-1.png){width=672}
+![](nsf_files/figure-html/unnamed-chunk-13-1.png){width=672}
 :::
 :::
 
@@ -539,7 +571,7 @@ nsf |>
 ```
 
 ::: {.cell-output-display}
-![](nsf_files/figure-html/unnamed-chunk-13-1.png){width=672}
+![](nsf_files/figure-html/unnamed-chunk-14-1.png){width=672}
 :::
 :::
 
@@ -577,7 +609,7 @@ nsf |>
 :::
 
 ::: {.cell-output-display}
-![](nsf_files/figure-html/unnamed-chunk-14-1.png){width=672}
+![](nsf_files/figure-html/unnamed-chunk-15-1.png){width=672}
 :::
 :::
 
