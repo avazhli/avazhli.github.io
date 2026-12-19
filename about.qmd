@@ -1,0 +1,220 @@
+---
+title: "Ava Li"
+image: ava_headshot_ds2.jpg
+toc: false
+about:
+    id: hero-heading
+    template: solana
+    image-shape: round
+    image-width: 15em
+    links:
+        - icon: linkedin
+          text: LinkedIn
+          href: https://www.linkedin.com/in/avazli/
+          target: _blank
+        - icon: github
+          text: GitHub
+          href: https://github.com/avazhli/avaliweb
+          target: _blank
+        - icon: envelope
+          text: Email
+          href: mailto:avalischools@gmail.com
+---
+
+:::{#hero-heading}
+
+Hello! I'm Ava Li, a sophomore at Scripps College studying Public Policy, Economics, and Data Science. I enjoy exploring the outdoors, drawing, trying out new baking recipes, and a variety of dance styles. I recently picked up Latin Ballroom dance!
+
+### Education
+Scripps College | Claremont, CA | Aug. 2025 - May 2029 \
+B.A. in Public Policy and Economics; Minor in Data Science \
+GPA: 3.84; Dean’s List: FA 25, SP 26
+
+:::
+
+<!--
+  Each entry = left column (dates + organization) and right column (position + bullets).
+  To add one, copy a whole ::: {.resume-entry} ... ::: block and edit it.
+-->
+
+## Research
+
+::: {.resume-entry}
+::: {.resume-meta}
+**Oct 2025 – Present** \
+METRICS Lab, Claremont McKenna College Keck Center
+:::
+::: {.resume-detail}
+**Research Assistant**
+
+- Conduct literature reviews, develop a research study proposal, and identify predictors.
+- Adapt a research model to measure belongingness related to culture and identity for undergraduates studying abroad.
+- Conduct interviews to understand students' experiences abroad.
+:::
+:::
+
+::: {.resume-entry}
+::: {.resume-meta}
+**Jun 2024 – Aug 2024** \
+ASSIST Lab, UC Santa Cruz
+:::
+::: {.resume-detail}
+**Research Intern**
+
+- Created a virtual reality game for socioemotional learning for adults with autism.
+- Conducted literature reviews, thematic analysis, and storyboarding, culminating in a final presentation.
+:::
+:::
+
+## Experience
+
+::: {.resume-entry}
+::: {.resume-meta}
+**Sep 2026 – Present** \
+Scripps Associated Students, Scripps College
+:::
+::: {.resume-detail}
+**Faculty Staff Relations Chair**
+
+- Foster student-faculty engagement by organizing community-building events.
+- Facilitate communication between students and college administration, and advocate for greater accessibility to academic and campus resources.
+:::
+:::
+
+::: {.resume-entry}
+::: {.resume-meta}
+**May 2026 – Present** \
+Scripps College Economics Society
+:::
+::: {.resume-detail}
+**Co-Vice President**
+
+- Co-lead events and initiatives connecting students with alumni, faculty, career resources, and opportunities to explore fields within economics.
+:::
+:::
+
+::: {.resume-entry}
+::: {.resume-meta}
+**Sep 2025 – Present** \
+The Scripps Voice, Scripps College
+:::
+::: {.resume-detail}
+**Design Editor**
+
+- Design page layouts, edit photos, and create graphics for the Scripps College newspaper on a biweekly deadline, using Adobe InDesign, Adobe Lightroom, and Procreate.
+:::
+:::
+
+::: {.resume-entry}
+::: {.resume-meta}
+**Sep 2025 – Present** \
+On The Loose Outdoors Club, Claremont Colleges
+:::
+::: {.resume-detail}
+**Trip Leader**
+
+- Coordinate logistics, risk management, and participant communication for outdoor trips and events.
+:::
+:::
+
+::: {.resume-entry}
+::: {.resume-meta}
+**Aug 2026** \
+New Student Programs and Orientation, Scripps College
+:::
+::: {.resume-detail}
+**Ambassador**
+
+- Welcomed and supported incoming students and families, facilitating activities and providing guidance throughout their transition to Scripps College.
+:::
+:::
+
+::: {.resume-entry}
+::: {.resume-meta}
+**Sep 2025 – May 2026** \
+Scripps Associated Students Senate, Scripps College
+:::
+::: {.resume-detail}
+**Senate Member**
+
+- Worked with other senate members to identify problems within the student body, ideate user-centered solutions, and meet with administrators to implement change.
+- Led the restructuring of the week-long New Student Orientation Program, coordinating with administrators to strengthen student engagement and belonging.
+:::
+:::
+
+::: {.resume-entry}
+::: {.resume-meta}
+**Jun 2024 – Aug 2026** \
+LatinxTech, Los Altos
+:::
+::: {.resume-detail}
+**Founding Board of Directors, Public Relations Officer**
+
+- Helped found a student-run nonprofit bringing STEM education to underserved students.
+- Established and supported 14 chapters across 9 states.
+- Led coding workshops, mentored younger students, designed and maintained the website, created social media posts, and collaborated on fundraising for educational resources.
+:::
+:::
+
+::: {.resume-entry}
+::: {.resume-meta}
+**Dec 2025 – Jan 2026; May 2026 – Aug 2026** \
+Alamo Drafthouse, Mountain View
+:::
+::: {.resume-detail}
+**Guest Attendant and Guest Services**
+
+- Delivered attentive, positive customer service in a fast-paced theater environment by greeting guests, assisting with orders, and addressing requests and concerns.
+:::
+:::
+
+::: {.resume-entry}
+::: {.resume-meta}
+**Sep 2021 – Jun 2025** \
+League of Women Voters, Southwest Santa Clara Valley
+:::
+::: {.resume-detail}
+**Intern**
+
+- Organized and co-facilitated public candidate forums with over 1,500 views.
+- Edited, designed, and distributed the monthly newsletter; compiled and presented data on redistricting.
+:::
+:::
+
+## Skills & Interests
+
+::: {.resume-entry}
+::: {.resume-meta}
+**Skills**
+:::
+::: {.resume-detail}
+Python, R, SQL, Social-Behavioral Research Design, Research Methods, Statistical Analysis, Data Visualization, Policy Analysis, Writing, Marketing
+:::
+:::
+
+::: {.resume-entry}
+::: {.resume-meta}
+**Academic Interests**
+:::
+::: {.resume-detail}
+Behavioral economics, economic inequality, development economics, criminal justice policy, and the intersection of economic institutions and public policy
+:::
+:::
+
+::: {.resume-entry}
+::: {.resume-meta}
+**Languages**
+:::
+::: {.resume-detail}
+English (Fluent), Mandarin (Fluent), Spanish (Basic), French (Basic)
+:::
+:::
+
+::: {.resume-entry}
+::: {.resume-meta}
+**Hobbies**
+:::
+::: {.resume-detail}
+Art (displayed in local museums), Dance, Photography, Exploring the outdoors
+:::
+:::

@@ -108,3 +108,100 @@ $headings-color:         $charcoal;
   color: $charcoal !important;
   border-color: $sage !important;
 }
+
+// ---- Home page: project cards ----
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1.25rem;
+  margin-top: 1rem;
+}
+.project-card {
+  display: flex;
+  flex-direction: column;
+  background-color: $travertine;
+  border-radius: 10px;
+  overflow: hidden;
+  text-decoration: none;
+  color: $charcoal;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+.project-card img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  margin: 0;
+}
+.project-card span {
+  padding: 0.75rem 0.9rem;
+  font-family: $headings-font-family;
+  font-weight: 600;
+  font-size: 1.15rem;
+}
+.project-card:hover {
+  background-color: $sage;
+  color: $charcoal;
+  transform: translateY(-3px);
+}
+
+// ---- About page: resume entries (dates/org left, position/bullets right) ----
+.resume-entry {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 1.5rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid $beige;
+}
+
+// Right column: job title
+.resume-detail > p:first-child {
+  margin-top: -0.3rem;       // NEW: moves the title up (more negative = higher)
+  margin-bottom: 0.25rem;    // NEW: less space between title and bullets
+  line-height: 1.15;         // NEW: tighter line height also lifts the title
+}
+.resume-detail > p:first-child strong {
+  font-family: $headings-font-family;
+  font-size: 1.6rem;         // CHANGED: was 1.4rem
+  font-weight: 600;
+  color: $headings-color;
+}
+
+.resume-meta {
+  color: $coffee;
+  font-size: 0.95rem;
+}
+.resume-meta p { margin-bottom: 0; }
+.resume-detail ul { margin-bottom: 0; }
+@media (max-width: 700px) {
+  .resume-entry { grid-template-columns: 1fr; gap: 0.3rem; }
+}
+
+// ...date small, gray and monospaced above it
+.resume-meta strong {
+  display: block;
+  font-family: "SFMono-Regular", Menlo, Consolas, monospace;
+  font-weight: 400;
+  font-size: 0.85rem;
+  opacity: 0.8;
+  margin-bottom: 0.3rem;
+}
+
+// Skills / Interests / Languages / Hobbies labels look like the organizations
+.resume-meta p:not(:has(br)) strong {
+  font-family: $font-family-sans-serif;
+  font-size: 0.95rem;
+  opacity: 1;
+  margin-bottom: 0;
+}
+
+// Remove the doubled line break after the date
+.resume-meta br {
+  display: none;
+}
+
+// Lines under section headings (Research, Experience, Skills, etc.)
+#quarto-document-content h2,
+main h2 {
+  border-bottom: 1px solid $sage !important;
+  padding-bottom: 0.3rem;
+}

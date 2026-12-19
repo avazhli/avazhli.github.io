@@ -4,14 +4,14 @@
     "href": "index.html",
     "title": "Ava Li",
     "section": "",
-    "text": "Hello! I’m Ava Li, a sophomore at Scripps College studying Public Policy, Economics, and Data Science. I enjoy exploring the outdoors, drawing, trying out new baking recipes, and a variety of dance styles. I recently picked up Latin Ballroom dance!\n\nEducation\nScripps College | Claremont, CA | Aug. 2025 - May 2029\nB.A. in Public Policy and Economics; Minor in Data Science"
+    "text": "LinkedIn\n  \n  \n    \n     GitHub\n  \n  \n    \n     Email\n  \n\n      \nHello! I’m Ava Li, a sophomore at Scripps College studying Public Policy, Economics, and Data Science. I enjoy exploring the outdoors, drawing, trying out new baking recipes, and a variety of dance styles. I recently picked up Latin Ballroom dance!\n\n\nScripps College | Claremont, CA | Aug. 2025 - May 2029\nB.A. in Public Policy and Economics; Minor in Data Science"
   },
   {
     "objectID": "about.html",
     "href": "about.html",
-    "title": "About",
+    "title": "Ava Li",
     "section": "",
-    "text": "Hello! I’m Ava Li, a sophomore at Scripps College studying Public Policy, Economics, and Data Science. I enjoy exploring the outdoors, drawing, trying out new baking recipes, and a variety of dance styles. I recently picked up Latin Ballroom dance!\n\n\nScripps College | Claremont, CA | Aug. 2025 - May 2029\nB.A. in Public Policy and Economics; Minor in Data Science\n::"
+    "text": "LinkedIn\n  \n  \n    \n     GitHub\n  \n  \n    \n     Email\n  \n\n      \nHello! I’m Ava Li, a sophomore at Scripps College studying Public Policy, Economics, and Data Science. I enjoy exploring the outdoors, drawing, trying out new baking recipes, and a variety of dance styles. I recently picked up Latin Ballroom dance!\n\n\nScripps College | Claremont, CA | Aug. 2025 - May 2029\nB.A. in Public Policy and Economics; Minor in Data Science\nGPA: 3.84; Dean’s List: FA 25, SP 26"
   },
   {
     "objectID": "about.html#education",
@@ -409,8 +409,8 @@
     "objectID": "ds002final.html#the-question",
     "href": "ds002final.html#the-question",
     "title": "The 2026 Texas Senate Race",
-    "section": "",
-    "text": "On November 3rd, Democrats flipped the Texas Senate seat (James Talarico)\nMany of the biggest shifts were in the Hispanic-majority border region\nDo counties with a higher Hispanic share swing more toward Democrats?"
+    "section": "The Question",
+    "text": "The Question\n\nOn November 3rd, Democrats flipped the Texas Senate seat (James Talarico)\nMany of the biggest shifts were in the Hispanic-majority border region\nDo counties with a higher Hispanic share swing more toward Democrats?"
   },
   {
     "objectID": "ds002final.html#the-data",
@@ -424,7 +424,7 @@
     "href": "ds002final.html#texas-county-by-county",
     "title": "The 2026 Texas Senate Race",
     "section": "Texas, county by county",
-    "text": "Texas, county by county\n\n\n\n\n\n2024 presidential election\n\n\n\n\n\n\n2026 Senate election\n\n\n\n\nMaps from Wikipedia, “2024 United States presidential election in Texas” and “2026 United States Senate election in Texas”"
+    "text": "Texas, county by county\n\n\n\n\n\n2024 presidential election\n\n\n\n\n\n\n2026 Senate election\n\n\n\nMaps from Wikipedia, “2024 United States presidential election in Texas” and “2026 United States Senate election in Texas”"
   },
   {
     "objectID": "ds002final.html#what-the-data-show",
@@ -452,7 +452,7 @@
     "href": "ds002final.html#the-result",
     "title": "The 2026 Texas Senate Race",
     "section": "The Result",
-    "text": "The Result\n\nnull_dist |&gt; \n    data.frame() |&gt; \n    ggplot(aes(x = null_dist)) +\n    geom_histogram(binwidth = 0.01, fill = \"antiquewhite4\", color = \"white\") +\n    geom_vline(xintercept = obs_cor, color = \"red\") +\n    labs(x = \"Correlation Between Hispanic Share and Swing (After Shuffling)\",\n        y = \"Number of Simulated Shuffles\",\n        title = \"Sampling Distribution When Null Hypothesis Is True\",\n        subtitle = \"Red line marks the observed correlation in the real data\")\n\n\n\n\n\n\n\n\nShuffled correlations ranged from -0.21 to 0.22. 0 of 5,000 shuffles were as far from zero as the observed 0.81 (p &lt; 0.0002)."
+    "text": "The Result\n\nnull_dist |&gt; \n    data.frame() |&gt; \n    ggplot(aes(x = null_dist)) +\n    geom_histogram(binwidth = 0.01, fill = \"antiquewhite4\", color = \"white\") +\n    geom_vline(xintercept = obs_cor, color = \"red\") +\n    labs(x = \"Correlation Between Hispanic Share and Swing (After Shuffling)\",\n        y = \"Number of Simulated Shuffles\",\n        title = \"Sampling Distribution When Null Hypothesis Is True\",\n        subtitle = \"Red line marks the observed correlation in the real data\")\n\n\nShuffled correlations ranged from -0.21 to 0.22. 0 of 5,000 shuffles were as far from zero as the observed 0.81 (p &lt; 0.0002)."
   },
   {
     "objectID": "ds002final.html#takeaways-and-limits",
@@ -494,14 +494,14 @@
     "href": "ds002final.html#margin-shift-2026-senate-vs.-2024-presidential",
     "title": "The 2026 Texas Senate Race",
     "section": "Margin shift: 2026 Senate vs. 2024 presidential",
-    "text": "Margin shift: 2026 Senate vs. 2024 presidential\n\n\n\nMap of the 2026 Senate election margin shift by county\n\n\nSource: The New York Times"
+    "text": "Margin shift: 2026 Senate vs. 2024 presidential\n\nMap of the 2026 Senate election margin shift by countySource: The New York Times"
   },
   {
     "objectID": "ds002final.html#correlation",
     "href": "ds002final.html#correlation",
     "title": "The 2026 Texas Senate Race",
     "section": "Correlation",
-    "text": "Correlation\n\nggplot(full_data, aes(x = hisp_share, y = swing)) +\n  geom_point(alpha = 0.6, color = \"cadetblue4\", size = 2) +\n  geom_smooth(method = \"lm\", formula = y ~ x, se = FALSE, color = \"red\") +\n  scale_x_continuous(labels = scales::label_percent()) +\n  scale_y_continuous(labels = scales::label_percent()) +\n  labs(title = \"Swing toward Democrats rises with Hispanic share\",\n       subtitle = \"Each point is one Texas county\",\n       x = \"Hispanic share of county population\",\n       y = \"Change in Democratic margin (percentage points)\") +\n  theme_minimal(base_size = 16)\n\n\n\n\n\n\n\n\n\nCorrelation: 0.81\nMajority-Hispanic counties (64): median swing about 29 points; other counties: about 16 points"
+    "text": "Correlation\n\nggplot(full_data, aes(x = hisp_share, y = swing)) +\n  geom_point(alpha = 0.6, color = \"cadetblue4\", size = 2) +\n  geom_smooth(method = \"lm\", formula = y ~ x, se = FALSE, color = \"red\") +\n  scale_x_continuous(labels = scales::label_percent()) +\n  scale_y_continuous(labels = scales::label_percent()) +\n  labs(title = \"Swing toward Democrats rises with Hispanic share\",\n       subtitle = \"Each point is one Texas county\",\n       x = \"Hispanic share of county population\",\n       y = \"Change in Democratic margin (percentage points)\") +\n  theme_minimal(base_size = 16)\n\n\n\nCorrelation: 0.81\nMajority-Hispanic counties (64): median swing about 29 points; other counties: about 16 points"
   },
   {
     "objectID": "ds002.html",
@@ -544,5 +544,33 @@
     "title": "Ava [Last Name]",
     "section": "Education",
     "text": "Education\nScripps College, Claremont, CA B.A. candidate, Economics (update with your major, minor and graduation year)"
+  },
+  {
+    "objectID": "index.html#projects",
+    "href": "index.html#projects",
+    "title": "Ava Li",
+    "section": "Projects",
+    "text": "Projects\n\n\n  Texas County Swing, 2024–2026 \n  Policing Disparities in California Cities \n  NSF Grant Terminations \n  Text Analysis of Obama’s Tweets \n  US Gas Prices \n  Facial Recognition and Data Ethics \n  Final Presentation"
+  },
+  {
+    "objectID": "about.html#research",
+    "href": "about.html#research",
+    "title": "Ava Li",
+    "section": "Research",
+    "text": "Research\n\n\nOct 2025 – Present\nMETRICS Lab, Claremont McKenna College Keck Center\n\n\nResearch Assistant\n\nConduct literature reviews, develop a research study proposal, and identify predictors.\nAdapt a research model to measure belongingness related to culture and identity for undergraduates studying abroad.\nConduct interviews to understand students’ experiences abroad.\n\n\n\n\n\nJun 2024 – Aug 2024\nASSIST Lab, UC Santa Cruz\n\n\nResearch Intern\n\nCreated a virtual reality game for socioemotional learning for adults with autism.\nConducted literature reviews, thematic analysis, and storyboarding, culminating in a final presentation."
+  },
+  {
+    "objectID": "about.html#experience",
+    "href": "about.html#experience",
+    "title": "Ava Li",
+    "section": "Experience",
+    "text": "Experience\n\n\nSep 2026 – Present\nScripps Associated Students, Scripps College\n\n\nFaculty Staff Relations Chair\n\nFoster student-faculty engagement by organizing community-building events.\nFacilitate communication between students and college administration, and advocate for greater accessibility to academic and campus resources.\n\n\n\n\n\nMay 2026 – Present\nScripps College Economics Society\n\n\nCo-Vice President\n\nCo-lead events and initiatives connecting students with alumni, faculty, career resources, and opportunities to explore fields within economics.\n\n\n\n\n\nSep 2025 – Present\nThe Scripps Voice, Scripps College\n\n\nDesign Editor\n\nDesign page layouts, edit photos, and create graphics for the Scripps College newspaper on a biweekly deadline, using Adobe InDesign, Adobe Lightroom, and Procreate.\n\n\n\n\n\nSep 2025 – Present\nOn The Loose Outdoors Club, Claremont Colleges\n\n\nTrip Leader\n\nCoordinate logistics, risk management, and participant communication for outdoor trips and events.\n\n\n\n\n\nAug 2026\nNew Student Programs and Orientation, Scripps College\n\n\nAmbassador\n\nWelcomed and supported incoming students and families, facilitating activities and providing guidance throughout their transition to Scripps College.\n\n\n\n\n\nSep 2025 – May 2026\nScripps Associated Students Senate, Scripps College\n\n\nSenate Member\n\nWorked with other senate members to identify problems within the student body, ideate user-centered solutions, and meet with administrators to implement change.\nLed the restructuring of the week-long New Student Orientation Program, coordinating with administrators to strengthen student engagement and belonging.\n\n\n\n\n\nJun 2024 – Aug 2026\nLatinxTech, Los Altos\n\n\nFounding Board of Directors, Public Relations Officer\n\nHelped found a student-run nonprofit bringing STEM education to underserved students.\nEstablished and supported 14 chapters across 9 states.\nLed coding workshops, mentored younger students, designed and maintained the website, created social media posts, and collaborated on fundraising for educational resources.\n\n\n\n\n\nDec 2025 – Jan 2026; May 2026 – Aug 2026\nAlamo Drafthouse, Mountain View\n\n\nGuest Attendant and Guest Services\n\nDelivered attentive, positive customer service in a fast-paced theater environment by greeting guests, assisting with orders, and addressing requests and concerns.\n\n\n\n\n\nSep 2021 – Jun 2025\nLeague of Women Voters, Southwest Santa Clara Valley\n\n\nIntern\n\nOrganized and co-facilitated public candidate forums with over 1,500 views.\nEdited, designed, and distributed the monthly newsletter; compiled and presented data on redistricting."
+  },
+  {
+    "objectID": "about.html#skills-interests",
+    "href": "about.html#skills-interests",
+    "title": "Ava Li",
+    "section": "Skills & Interests",
+    "text": "Skills & Interests\n\n\nSkills\n\n\nPython, R, SQL, Social-Behavioral Research Design, Research Methods, Statistical Analysis, Data Visualization, Policy Analysis, Writing, Marketing\n\n\n\n\nAcademic Interests\n\n\nBehavioral economics, economic inequality, development economics, criminal justice policy, and the intersection of economic institutions and public policy\n\n\n\n\nLanguages\n\n\nEnglish (Fluent), Mandarin (Fluent), Spanish (Basic), French (Basic)\n\n\n\n\nHobbies\n\n\nArt (displayed in local museums), Dance, Photography, Exploring the outdoors"
   }
 ]
