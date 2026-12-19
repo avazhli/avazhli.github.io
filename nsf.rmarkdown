@@ -1,0 +1,265 @@
+---
+title: "NSF Grant Terminations"
+description: Analysis of NSF grants terminated by the Trump Administration from TidyTuesday
+author: Ava Li
+date: September 30, 2026
+date-modified: today
+format: html
+code-fold: true
+---
+
+```{r,message=FALSE,warning=FALSE}
+#| echo: false
+library(tidyverse)
+library(openintro)
+source("theme_japandi.R")
+
+nsf_terminations <- readr::read_csv('https://raw.githubusercontent.com/rfordatascience/tidytuesday/main/data/2025/2025-05-06/nsf_terminations.csv')
+
+nsf <- nsf_terminations
+```
+
+## The Data
+Retrieved from TidyTuesday:   
+[https://github.com/rfordatascience/tidytuesday/blob/main/data/2025/2025-05-06/readme.md](https://github.com/rfordatascience/tidytuesday/blob/main/data/2025/2025-05-06/readme.md)
+
+The dataset includes information on grants for scientific research and education projects from the U.S. National Science Foundation (NSF) that have been terminated by the Trump administration in 2025. The data was collected by Grant Watch through crowdsourcing from researchers and program administrators, as the administration has not released information on these terminations. 
+
+## Introduction
+This is one of two first exploratory attempts at using R to visualize data. I chose weekly National Science Foundation grant terminations because of its relevance to the current presidential administration and its invovlement in a greater __ of research grant terminations. I thought this would be timely topic to analyze and relevant to my majors in public policy and economics.
+
+I begin by exploring the number of grant terminations per day. The data includes two waves of grant terminatinos, with almost 400 terminations mid-April, and almost 700 terminations at the end of April, for a total of around 1,100 terminations.
+```{r}
+nsf |> 
+    group_by(termination_letter_date) |> 
+    summarize(num_perday = n()) |> 
+    ggplot(aes(x=termination_letter_date,
+        y=num_perday)) +
+        geom_line() +
+        geom_point() +
+        labs(
+            title = "NSF Grant Terminations Per Day",
+            x = "Termination date",
+            y = "Number of terminated grants")
+```
+
+<!--
+```{r}
+nsf |> 
+    group_by(termination_letter_date) |> 
+    summarize(num_perday = n()) |> 
+    ggplot(aes(x=termination_letter_date,
+        y=num_perday)) +
+        geom_col() +
+        labs(
+            title = "NSF Grant Terminations Per Day",
+            x = "Termination date",
+            y = "Number of terminated grants")
+```
+-->
+
+To see if there are specific areas in which these grant terminations were targeting, I looked into what divisions these grant terminations occurred in. Here are the top 3 divisions with grants terminated, each with over 100 terminations. It seems funding toward "research on learning in formal and informal settings" was disproportionately targeted, with around 230 terminations. "Social and economics sciences," followed by "equity for excellence in STEM" were both divisions also largely impacted. 
+```{r}
+nsf |> 
+    filter(!is.na(division)) |> 
+    group_by(division) |>
+    summarize(num = n()) |> 
+    filter(num > 100) |> 
+    ggplot(aes(x=num,y = fct_reorder(division, num)))+
+        geom_col(fill = "#c84545") +
+        labs(
+            title = "NSF Grant Terminations by Division",
+            subtitle = "Divisions with over 100 terminations",
+            x = "Number of Grants Terminated",
+            y = NULL
+        ) +
+        theme_minimal()
+```
+
+With these divisions in mind, I then looked at grant terminations by directorate, or the NSF organization that adminsitered the grant. The bar chart shows that over 400 grants were cut from the STEM Education directorate, followed by "Social, Behavioral, and Economic sciences" with over 250 cuts. Enginerring and Computer and Information Sicenece and Engineering each received around 100 terminations. 
+```{r}
+nsf |> 
+    filter(!is.na(directorate)) |> 
+    group_by(directorate) |>
+    summarize(num = n()) |> 
+    arrange(desc(num)) |> 
+    slice_head(n = 4) |> 
+    ggplot(aes(x=num,y = fct_reorder(directorate, num)))+
+        geom_col(fill = "#c84545") +
+        labs(
+            title = "NSF Grant Terminations by Directorate",
+            subtitle = "the NSF organization that administered the grant ",
+            x = "Number of Grants Terminated",
+            y = NULL
+        ) +
+        theme_minimal()
+```
+
+Looking at the award type of NSF terminations, we can see that around two-thirds of terminations involved standard grants, and almost a third of terminaitions were of continuing grants.
+```{r}
+nsf |> 
+    group_by(award_type) |> 
+    summarize(num_term = n()) |> 
+    mutate(perc = num_term/sum(num_term)) |> 
+    ggplot(aes(x="",y = num_term, fill = award_type)) +
+        geom_col() +
+        coord_polar(theta = "y") +
+        labs(
+            title = "NSF Terminations by Award Type",
+            fill = "Award Type"
+        ) +
+    theme_void()
+```
+
+```{r}
+org_dollar <- nsf |>
+  filter(!is.na(org_name), !is.na(usaspending_obligated)) |>
+  group_by(org_name) |>
+  summarize(
+    n_terminations = n(),
+    total_dollars = sum(usaspending_obligated)
+  )
+
+ggplot(org_dollar, aes(x = n_terminations, y = total_dollars)) +
+  geom_point(alpha = 0.6, color = "#2c7fb8") +
+  scale_x_log10() +
+  scale_y_log10(labels = scales::label_dollar(scale = 1e-6, suffix = "M")) +
+  labs(
+    title = "Terminated Grants vs. Dollars, by Organization",
+    x = "Number of terminated grants (log scale)",
+    y = "Total obligated dollars (log scale)"
+  ) +
+  theme_minimal()
+```
+
+Looking more specifically at each organization that had grants terminated. We can see that a majority had 1 grant terminted, worth $10,000 to $5 million. A few organizations had ___ grants terminated, adding up to over $__ million of funding, likely causing massive impacts on these organzations' research work.
+```{r}
+top_orgs <- nsf |>
+  filter(!is.na(org_name), !is.na(usaspending_obligated)) |>
+  group_by(org_name) |>
+  summarize(total_dollars = sum(usaspending_obligated)) |>
+  arrange(desc(total_dollars)) |>
+  slice_head(n = 15)
+
+ggplot(top_orgs, aes(x = total_dollars, y = fct_reorder(org_name, total_dollars))) +
+  geom_col(fill = "#d95f0e") +
+  scale_x_continuous(labels = scales::label_dollar(scale = 1e-6, suffix = "M")) +
+  labs(
+    title = "Organizations with the most NSF funding terminated",
+    x = "Total obligated dollars",
+    y = NULL
+  ) +
+  theme_minimal()
+```
+
+To see which of these organizations were impacted the most, I sorted the organization names by those with the most NSF funding termindated. The data shows that University of Colorado Boulder, Arizona State University, and University of California-Irvine were among the top 3 organziations that lost the most funding. These top 15 organizations are all large research universities ?
+```{r}
+nsf |> 
+    group_by(org_state) |> 
+    summarize(num = n()) |> 
+    arrange(desc(num)) |> 
+    slice_head(n = 16) |> 
+    ggplot(aes(x=num,y = fct_reorder(org_state, num)))+
+        geom_col(fill = "#2c7fb8") +
+        labs(
+            title = "NSF Grant Terminations by State",
+            subtitle = "Top 16 States",
+            x = "Number of Grants Terminated",
+            y = NULL
+        ) +
+        theme_minimal()
+```
+
+However, examining the terminations by state, we can see that California was disrporotionately impacted, with over 110 terminations, much gretaer than the next two states. Texas and New York both have around 70 terminatinos. 
+```{r}
+top_states <- nsf |> 
+  filter(!is.na(org_state)) |> 
+  group_by(org_state) |> 
+  summarize(total = n()) |> 
+  arrange(desc(total)) |> 
+  slice_head(n=16)
+```
+
+The fact that California was the state with the leading number of terminiations seems to possibly be connected to political reasons of the current presidential adminstration being unaligned with their political ideology..? 
+One interesting variable in this data set was the Cruz List, meaning whether or not __ was on Republic Senator Ted Cruz's __ list. I thought this factor would make for an interesting way to examine the termination data, and see if there are any possible conjectures. Looking at the terminations by state again, we can see that most states had only half of their actual terminations appear on Cruz's list. 
+```{r}
+cruz_states <- nsf |>
+  filter(!is.na(org_state)) |>
+  group_by(org_state, in_cruz_list) |>
+  summarize(n_terminations = n(), .groups = "drop") |> 
+  inner_join(top_states, by = "org_state")
+
+ggplot(cruz_states, aes(x = n_terminations,
+                       y = fct_reorder(org_state, total),
+                       fill = in_cruz_list))+
+        geom_col() +
+        labs(
+            title = "NSF Terminations by State Against Cruz's List",
+            subtitle = "Top 16 States",
+            x = "Number of Grants Terminated",
+            y = NULL, fill = "On Cruz's List"
+        ) +
+        theme_minimal()
+```
+
+Looking at these terminations altogether in aggregate, we can see that in fact a little less than half of actual terminations appeared on Cruz's List. This could mean ___, but also it is not a clear indication that ___. 
+```{r}
+nsf |> 
+    group_by(in_cruz_list) |> 
+    summarize(num = n()) |> 
+    ggplot(aes(x=in_cruz_list, y=num, fill = in_cruz_list)) +
+        geom_col() +
+        geom_text(aes(label=num), vjust = -0.2) +
+        labs(title = "Grant Terminations on Cruz's List", x = "On Cruz's List", y = "Number of Grants Terminated", fill = "Cruz's List") + theme_minimal()
+```
+<!--
+```{r}
+nsf |> 
+    group_by(org_district) |> 
+    summarize(num = n()) |> 
+    arrange(desc(num)) |> 
+    slice_head(n = 20) |> 
+    ggplot(aes(x=num,y = fct_reorder(org_district, num)))+
+        geom_col(fill = "#b8622c") +
+        labs(
+            title = "NSF Grant Terminations by District",
+            subtitle = "Top 20 Districts",
+            x = "Number of Grants Terminated",
+            y = NULL
+        ) +
+        theme_minimal()
+```
+-->
+<!--
+```{r}
+nsf |> 
+    group_by(org_name) |> 
+    summarize(num = n()) |> 
+    filter(num>9) |> 
+    ggplot(aes(x=num,y = fct_reorder(org_name, num)))+
+        geom_col(fill = "#2c7fb8") +
+        labs(
+            title = "NSF Grant Terminations by Organization",
+            subtitle = "10 or more terminations",
+            x = "Number of Grants Terminated",
+            y = NULL
+        ) +
+        theme_minimal()
+```
+--> 
+<!--
+```{r}
+nsf |> 
+    group_by(termination_letter_date, in_cruz_list) |> 
+    summarize(num_perday = n()) |> 
+    ggplot(aes(x=termination_letter_date,
+        y=num_perday, color = in_cruz_list)) +
+        geom_line() +
+        geom_point() +
+        labs(
+            title = "NSF Grant Terminations Per Day",
+            x = "Termination date",
+            y = "Number of terminated grants")
+```
+ --> 
+
