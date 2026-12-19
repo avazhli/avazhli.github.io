@@ -573,9 +573,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a>        <span class="fu">guides</span>(<span class="at">fill =</span> <span class="st">"none"</span>) </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="tx2026_files/figure-html/unnamed-chunk-7-1.png" class="img-fluid figure-img" width="672"></p>
+<div id="fig-boxplot" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Two boxplots with individual counties shown as dots, comparing the swing toward Democrats in majority-Hispanic counties and all other Texas counties. The majority-Hispanic counties have a higher median swing, about 30 percentage points, compared with about 15 for other counties, and their values are more spread out. Every county is above zero, meaning each moved toward Democrats.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-boxplot-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="tx2026_files/figure-html/fig-boxplot-1.png" class="img-fluid figure-img" alt="Two boxplots with individual counties shown as dots, comparing the swing toward Democrats in majority-Hispanic counties and all other Texas counties. The majority-Hispanic counties have a higher median swing, about 30 percentage points, compared with about 15 for other counties, and their values are more spread out. Every county is above zero, meaning each moved toward Democrats." width="672">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-boxplot-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: Change in Democratic margin from the 2024 presidential race to the 2026 Senate race, majority-Hispanic vs.&nbsp;other Texas counties.
+</figcaption>
 </figure>
 </div>
 </div>
@@ -597,9 +602,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a>            <span class="at">y =</span> <span class="st">"Change in Democratic Margin (percentage points)"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="tx2026_files/figure-html/unnamed-chunk-8-1.png" class="img-fluid figure-img" width="672"></p>
+<div id="fig-scatter" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Scatterplot with Hispanic share of county population on the horizontal axis and change in Democratic margin on the vertical axis, with one point per county and a straight trend line. The points trend upward: counties with a larger Hispanic share tend to have a bigger swing toward Democrats, though the points are scattered around the line.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-scatter-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="tx2026_files/figure-html/fig-scatter-1.png" class="img-fluid figure-img" alt="Scatterplot with Hispanic share of county population on the horizontal axis and change in Democratic margin on the vertical axis, with one point per county and a straight trend line. The points trend upward: counties with a larger Hispanic share tend to have a bigger swing toward Democrats, though the points are scattered around the line." width="672">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-scatter-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2: Democratic swing against Hispanic share of population for each of the 254 Texas counties.
+</figcaption>
 </figure>
 </div>
 </div>
@@ -656,9 +666,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a>        <span class="at">subtitle =</span> <span class="st">"Red line marks the observed correlation in the real data"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="tx2026_files/figure-html/unnamed-chunk-11-1.png" class="img-fluid figure-img" width="672"></p>
+<div id="fig-null" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Histogram of correlations from 5,000 random shuffles of county swings, forming a bell shape centered near zero. A vertical line marks the observed correlation from the real data, which sits far to the right of the entire histogram, beyond every shuffled value.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-null-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="tx2026_files/figure-html/fig-null-1.png" class="img-fluid figure-img" alt="Histogram of correlations from 5,000 random shuffles of county swings, forming a bell shape centered near zero. A vertical line marks the observed correlation from the real data, which sits far to the right of the entire histogram, beyond every shuffled value." width="672">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-null-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3: Distribution of 5,000 shuffled correlations between Hispanic share and swing, with the observed correlation marked.
+</figcaption>
 </figure>
 </div>
 </div>

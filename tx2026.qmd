@@ -116,6 +116,9 @@ This table lists the ten counties with the largest swings. For each county, `mar
 
 
 ```{r}
+#| label: fig-boxplot
+#| fig-cap: "Change in Democratic margin from the 2024 presidential race to the 2026 Senate race, majority-Hispanic vs. other Texas counties."
+#| fig-alt: "Two boxplots with individual counties shown as dots, comparing the swing toward Democrats in majority-Hispanic counties and all other Texas counties. The majority-Hispanic counties have a higher median swing, about 30 percentage points, compared with about 15 for other counties, and their values are more spread out. Every county is above zero, meaning each moved toward Democrats."
 full_data |> 
     mutate(county_type = if_else(majority_hisp, 
             "Majority Hispanic", "Not Majority Hispanic")) |> 
@@ -139,6 +142,9 @@ The boxplot shows that the two group's centers differ substantially: the median 
 Splitting counties at 50% hides how Hispanic share varies within each group, so the next plot uses Hispanic share directly.
 
 ```{r}
+#| label: fig-scatter
+#| fig-cap: "Democratic swing against Hispanic share of population for each of the 254 Texas counties."
+#| fig-alt: "Scatterplot with Hispanic share of county population on the horizontal axis and change in Democratic margin on the vertical axis, with one point per county and a straight trend line. The points trend upward: counties with a larger Hispanic share tend to have a bigger swing toward Democrats, though the points are scattered around the line."
 full_data |> 
     ggplot(aes(x = hisp_share, y = swing)) + 
         geom_point(alpha = 0.6, color = japandi_colors[["wood"]]) +
@@ -190,6 +196,9 @@ p_value <- n_extreme / 5000
 My function `random_cor()` simulates a world where the null is true. It keeps each county's Hispanic share fixed and randomly reassigns the swings across the 254 counties, which breaks any link between the two variables. It then recomputes the correlation. Using `map_dbl()`, this process is repeated 5,000 times, giving a distribution of correlations we would see by chance alone.
 
 ```{r}
+#| label: fig-null
+#| fig-cap: "Distribution of 5,000 shuffled correlations between Hispanic share and swing, with the observed correlation marked."
+#| fig-alt: "Histogram of correlations from 5,000 random shuffles of county swings, forming a bell shape centered near zero. A vertical line marks the observed correlation from the real data, which sits far to the right of the entire histogram, beyond every shuffled value."
 null_dist |> 
     data.frame() |> 
     ggplot(aes(x = null_dist)) +
