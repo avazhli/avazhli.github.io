@@ -1,6 +1,6 @@
 ---
 title: "Ava Li"
-image: ava_headshot_ds2.jpg
+image: images/ava_headshot_ds2.jpg
 toc: false
 about:
     id: hero-heading
@@ -36,7 +36,7 @@ B.A. in Public Policy and Economics; Minor in Data Science
 <!--
   HOW TO EDIT A CARD
   href = the project's page, ending in .html (NOT .qmd), e.g. obama-tweets.html
-  src  = the photo for the card, e.g. images/projects/obama.jpg
+  src  = the photo for the card, e.g. images/obama.jpg
   alt  = a short description of the photo (needed for accessibility)
   span = the title shown under the photo
 -->
@@ -44,37 +44,37 @@ B.A. in Public Policy and Economics; Minor in Data Science
 ::: {.project-grid}
 
 <a class="project-card" href="tx2026.html">
-  <img src="images/projects/texas.jpg" alt="Boxplot of Democratic swing in Texas counties">
+  <img src="images/texas.jpg" alt="Boxplot of Democratic swing in Texas counties">
   <span>Texas County Swing, 2024–2026</span>
 </a>
 
 <a class="project-card" href="traffic.html">
-  <img src="images/projects/policing.jpg" alt="Chart of search hit rates by race in four California cities">
+  <img src="images/policing.jpg" alt="Chart of search hit rates by race in four California cities">
   <span>Policing Disparities in California Cities</span>
 </a>
 
 <a class="project-card" href="nsf.html">
-  <img src="images/projects/nsf.jpg" alt="Line chart of NSF grant terminations per day">
+  <img src="images/nsf.jpg" alt="Line chart of NSF grant terminations per day">
   <span>NSF Grant Terminations</span>
 </a>
 
 <a class="project-card" href="obama.html">
-  <img src="images/projects/obama.jpg" alt="Word frequency chart from Obama's tweets">
+  <img src="images/obama.jpg" alt="Word frequency chart from Obama's tweets">
   <span>Text Analysis of Obama's Tweets</span>
 </a>
 
 <a class="project-card" href="gas.html">
-  <img src="images/projects/gas.jpg" alt="Chart of average US gas prices over time">
+  <img src="images/gas.jpg" alt="Chart of average US gas prices over time">
   <span>US Gas Prices</span>
 </a>
 
 <a class="project-card" href="ethics.html">
-  <img src="images/projects/facial.jpg" alt="Illustration of facial recognition technology">
+  <img src="images/facial.jpg" alt="Illustration of facial recognition technology">
   <span>Facial Recognition and Data Ethics</span>
 </a>
 
 <a class="project-card" href="ds002final.html">
-  <img src="images/projects/presentation.jpg" alt="Title slide of final presentation">
+  <img src="images/resentation.jpg" alt="Title slide of final presentation">
   <span>Final Presentation</span>
 </a>
 

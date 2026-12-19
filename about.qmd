@@ -1,6 +1,6 @@
 ---
 title: "Ava Li"
-image: ava_headshot_ds2.jpg
+image: images/ava_headshot_ds2.jpg
 toc: false
 about:
     id: hero-heading
