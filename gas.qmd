@@ -11,6 +11,7 @@ code-fold: true
 #| echo: false
 library(tidyverse)
 library(openintro)
+source("theme_japandi.R")
 
 weekly_gas_prices <- readr::read_csv('https://raw.githubusercontent.com/rfordatascience/tidytuesday/main/data/2025/2025-07-01/weekly_gas_prices.csv')
 

@@ -115,11 +115,11 @@ n_extreme <- sum(abs(null_dist) >= abs(obs_cor))
 
 ::: {.columns}
 ::: {.column width="50%"}
-![2024 presidential election](2024_United_States_presidential_election_in_Texas_results_map_by_county.png){width="100%"}
+![2024 presidential election](images/2024_United_States_presidential_election_in_Texas_results_map_by_county.png){width="100%"}
 :::
 
 ::: {.column width="50%"}
-![2026 Senate election](2026_United_States_Senate_election_in_Texas_results_map_by_county.png){width="100%"}
+![2026 Senate election](images/2026_United_States_Senate_election_in_Texas_results_map_by_county.png){width="100%"}
 :::
 :::
 
@@ -127,15 +127,19 @@ n_extreme <- sum(abs(null_dist) >= abs(obs_cor))
 
 ## Margin shift: 2026 Senate vs. 2024 presidential
 
-![Map of the 2026 Senate election margin shift by county](2026_senate_shift.png){fig-align="center" width="80%"}
+![Map of the 2026 Senate election margin shift by county](images/2026_senate_shift.png){fig-align="center" width="80%"}
 
 *Source: The New York Times*
 
 ## Correlation
+
+::: {.panel-tabset}
+### Graph
 ```{r}
 #| fig-width: 9
 #| fig-height: 4.8
 #| fig-align: center
+#| echo: false
 ggplot(full_data, aes(x = hisp_share, y = swing)) +
   geom_point(alpha = 0.6, color = "cadetblue4", size = 2) +
   geom_smooth(method = "lm", formula = y ~ x, se = FALSE, color = "red") +
@@ -150,6 +154,27 @@ ggplot(full_data, aes(x = hisp_share, y = swing)) +
 
 - Correlation: **`r round(obs_cor, 2)`**
 - Majority-Hispanic counties (`r n_maj`): median swing about **`r round(med_maj)` points**; other counties: about **`r round(med_oth)` points**
+
+### Code
+
+```{r}
+#| echo: true
+#| eval: false
+ggplot(full_data, aes(x = hisp_share, y = swing)) +
+  geom_point(alpha = 0.6, color = "cadetblue4", size = 2) +
+  geom_smooth(method = "lm", formula = y ~ x, se = FALSE, color = "red") +
+  scale_x_continuous(labels = scales::label_percent()) +
+  scale_y_continuous(labels = scales::label_percent()) +
+  labs(title = "Swing toward Democrats rises with Hispanic share",
+       subtitle = "Each point is one Texas county",
+       x = "Hispanic share of county population",
+       y = "Change in Democratic margin (percentage points)") +
+  theme_minimal(base_size = 18)
+
+cor(full_data$hisp_share, full_data$swing)
+```
+
+:::
 
 ## Hypothesis
 
@@ -187,8 +212,11 @@ p_value <- n_extreme / 5000
 
 ## The Result
 
+::: {.panel-tabset}
+### Figure
 ```{r}
 #| fig-align: center
+#| echo: false
 null_dist |> 
     data.frame() |> 
     ggplot(aes(x = null_dist)) +
@@ -201,6 +229,24 @@ null_dist |>
 ```
 
 Shuffled correlations ranged from `r round(min(null_dist), 2)` to `r round(max(null_dist), 2)`. **`r n_extreme` of 5,000** shuffles were as far from zero as the observed `r round(obs_cor, 2)` (p < 0.0002).
+
+### Code
+```{r}
+#| fig-align: center
+#| echo: true
+#| eval: false
+null_dist |> 
+    data.frame() |> 
+    ggplot(aes(x = null_dist)) +
+    geom_histogram(binwidth = 0.01, fill = "antiquewhite4", color = "white") +
+    geom_vline(xintercept = obs_cor, color = "red") +
+    labs(x = "Correlation Between Hispanic Share and Swing (After Shuffling)",
+        y = "Number of Simulated Shuffles",
+        title = "Sampling Distribution When Null Hypothesis Is True",
+        subtitle = "Red line marks the observed correlation in the real data")
+```
+
+:::
 
 ## Takeaways and Limits
 

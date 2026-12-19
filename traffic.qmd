@@ -24,6 +24,7 @@ First I connected to the remote SQL database.
 ```{r}
 library(DBI)
 library(tidyverse)
+source("theme_japandi.R")
 
 Sys.setenv(MARIADB_TLS_DISABLE_PEER_VERIFICATION = 1)
 con_traffic <- DBI::dbConnect(

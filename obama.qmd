@@ -10,6 +10,7 @@ code-fold: true
 ```{r,message=FALSE,warning=FALSE}
 #| echo: false
 library(tidyverse)
+source("theme_japandi.R")
 
 tweets <- read_csv("data/tweets.csv")
 ```
@@ -66,8 +67,7 @@ tweets1 |>
     ggplot(aes(x=timestamp, y=length)) + 
     geom_point(alpha = 0.15,size=0.8, color = "#1DA1F2") +
     labs(title = "Length of Obama's Tweets Over Time", 
-            x = "Date Posted", y = "Tweet Length (characters)") +
-    theme_minimal()
+            x = "Date Posted", y = "Tweet Length (characters)")
 ```
 
 Obama's tweets averaged around 130 characters from 2009 to 2011. From 2011 to 2016, the tweets averaged at around 140 characters---the character limit of tweets at the time. However, toward the end of 2016, we see a jump in character count to a new level. This could be due to Twitter changing what counts toward the 140 character limit in September of 2016. This change meant that media attachments and quoted elements no longer counted towards the limit, allowing the total characters to go above 140.
