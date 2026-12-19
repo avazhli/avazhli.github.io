@@ -13,19 +13,19 @@ website:
       - text: "Data Viz"
         menu:
           - text: "Texas 2026 Midterms"
-            href: projects/tx2026.qmd
+            href: tx2026.qmd
           - text: "Traffic Stop Analysis"
-            href: projects/traffic.qmd
+            href: traffic.qmd
           - text: "NSF Grants"
-            href: projects/nsf.qmd
+            href: nsf.qmd
           - text: "Obama Tweets"
-            href: projects/obama.qmd
+            href: obama.qmd
           - text: "U.S. Gas Prices"
-            href: projects/gas.qmd
+            href: gas.qmd
           - text: "Ethics: Data and Power"
-            href: projects/ethics.qmd
+            href: ethics.qmd
           - text: "DS 002 Final Presentation"
-            href: projectsds002final.qmd
+            href: ds002final.qmd
 
 
 format:

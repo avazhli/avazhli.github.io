@@ -42,10 +42,9 @@ Then, I viewed the tables that are in the database.
 SHOW TABLES;
 ```
 
-Next, I  checked what variables were recorded in the San Francscio table and checked that the three other city tables had the same variables and names.
+Next, I checked what variables were recorded in the San Francisco table and checked that the three other city tables had the same variables and names.
 ```{sql}
 --| connection: con_traffic
--- --| max.print: -1
 DESCRIBE ca_san_francisco_2020_04_01;
 ```
 
@@ -54,7 +53,7 @@ I decided to focus on search rate and contraband-found rate by subject race. As 
 --| connection: con_traffic
 SELECT subject_race AS race, COUNT(1) AS n_stops,
        SUM(search_conducted) AS n_searches,
-       SUM(contraband_found) AS n_contrband
+       SUM(contraband_found) AS n_contraband
 FROM ca_san_francisco_2020_04_01
 GROUP BY subject_race
 ORDER BY n_stops DESC;
@@ -65,52 +64,32 @@ To explore my research question, I first selected the variables I wanted to exam
 ```{sql}
 --| connection: con_traffic
 --| output.var: hit_table
-SELECT "San Francisco" AS dataset,
-       subject_race AS race, COUNT(1) AS n_stops,
-       SUM(search_conducted) AS n_searches,
-       SUM(contraband_found) AS n_contraband,
-       SUM(CASE WHEN search_conducted = 1 AND contraband_found = 1 THEN 1 ELSE 0 END) AS n_hits
-FROM ca_san_francisco_2020_04_01 AS sf
-WHERE subject_race IN ("black", "hispanic", "white", "asian/pacific islander", "other")
-GROUP BY subject_race
 
-UNION ALL
-
-SELECT "San Diego" AS dataset,
-       subject_race AS race, COUNT(1) AS n_stops,
-       SUM(search_conducted) AS n_searches,
-       SUM(contraband_found) AS n_contraband,
-       SUM(CASE WHEN search_conducted = 1 AND contraband_found = 1 THEN 1 ELSE 0 END) AS n_hits
-FROM ca_san_diego_2020_04_01 AS sd
-WHERE subject_race IN ("black", "hispanic", "white", "asian/pacific islander", "other")
-GROUP BY subject_race
-
-UNION ALL
-
-SELECT "Oakland" AS dataset,
-       subject_race AS race, COUNT(1) AS n_stops,
-       SUM(search_conducted) AS n_searches,
-       SUM(contraband_found) AS n_contraband,
-       SUM(CASE WHEN search_conducted = 1 AND contraband_found = 1 THEN 1 ELSE 0 END) AS n_hits
-FROM ca_oakland_2020_04_01 AS oak
-WHERE subject_race IN ("black", "hispanic", "white", "asian/pacific islander", "other")
-GROUP BY subject_race
-
-UNION ALL
-
-SELECT "San Jose" AS dataset,
-       subject_race AS race, COUNT(1) AS n_stops,
-       SUM(search_conducted) AS n_searches,
-       SUM(contraband_found) AS n_contraband,
-       SUM(CASE WHEN search_conducted = 1 AND contraband_found = 1 THEN 1 ELSE 0 END) AS n_hits
-FROM ca_san_jose_2020_04_01 AS sj
-WHERE subject_race IN ("black", "hispanic", "white", "asian/pacific islander", "other")
-GROUP BY subject_race
-
+SELECT dataset, 
+       subject_race AS race, 
+       COUNT(1) AS n_stops, 
+       SUM(search_conducted) AS n_searches, 
+       SUM(contraband_found) AS n_contraband, 
+       SUM(CASE WHEN search_conducted = 1 AND contraband_found = 1 THEN 1 ELSE 0 END) AS n_hits 
+FROM ( 
+  SELECT 'San Francisco' AS dataset, subject_race, search_conducted, contraband_found
+  FROM ca_san_francisco_2020_04_01 
+  UNION ALL 
+  SELECT 'San Diego' AS dataset, subject_race, search_conducted, contraband_found 
+  FROM ca_san_diego_2020_04_01 
+  UNION ALL 
+  SELECT 'Oakland' AS dataset, subject_race, search_conducted, contraband_found
+  FROM ca_oakland_2020_04_01 
+  UNION ALL 
+  SELECT 'San Jose' AS dataset, subject_race, search_conducted, contraband_found
+  FROM ca_san_jose_2020_04_01 
+) AS combined 
+WHERE subject_race IN ( 'black', 'hispanic', 'white', 'asian/pacific islander', 'other' ) 
+GROUP BY dataset, subject_race 
 ORDER BY dataset, race;
 ```
 
-After creating the table consisting of all four cities, I calculated the search rate (searches/stops) and hit rate (hits/searches) for each race in each city. In exploring the relationship between race and search rate, this figure shows the share of stops that involved searches by driver race, with one panel per city. We can see that across all cities, Black and Hispanic individuals are subject to searches during traffic stops more often than other races. This gap is largest in Oakland, with almost 40% of Black drivers being searched, compared to about 15% for white individuals. In San Jose, Black and Hispanic drivers are searched at a high rate, with searches performed during one in three traffic stops. Overall, search rates are much lower in San Francisco and San Jose, though the same search patterns hold.
+After creating the table consisting of all four cities, I calculated the search rate (searches/stops) and hit rate (hits/searches) for each race in each city. In exploring the relationship between race and search rate, this figure shows the share of stops that involved searches by driver race, with one panel per city. We can see that across all cities, Black and Hispanic individuals are subject to searches during traffic stops more often than other races. This gap is largest in Oakland, with almost 40% of Black drivers being searched, compared to about 15% for white individuals. In San Jose, Black and Hispanic drivers are searched at a high rate, with searches performed during one in three traffic stops. Overall, search rates are much lower in San Francisco and San Diego, though the same search patterns hold.
 ```{r}
 hit_table <- hit_table |>
   mutate(search_rate = n_searches/n_stops, 
@@ -153,7 +132,7 @@ ggplot(hit_table, aes(x = race, y = hit_rate, fill = race)) +
     theme(axis.text.x = element_text(angle = 45, hjust = 1))
 ```
 
-Putting these findings together, this figure plots each group's search rate against its hit rate, with one panel per city. Points farther right are groups searched more often, and points higher up mean higher hit rates. In Oakland, San Diego, and San Jose, Black and Hispanic drivers sit to the right of other groups, but at similar or slightly lower heights, meaning they are searched more often, but often without searches being more productive. In San Francisco, Black and Hispanic groups are searched at higher rates, however, they have the lowest hit rates, with white and Asian/Pacific Islanders having almost no searches while having the high hit rates. 
+Putting these findings together, this figure plots each group's search rate against its hit rate, with one panel per city. Points farther right are groups searched more often, and points higher up mean higher hit rates. In Oakland, San Diego, and San Jose, Black and Hispanic drivers sit to the right of other groups, but at similar or slightly lower heights, meaning they are searched more often, but often without searches being more productive. In San Francisco, Black and Hispanic groups are searched at higher rates, however, they have the lowest hit rates, with white and Asian/Pacific Islanders having almost no searches while having high hit rates. 
 ```{r}
 ggplot(hit_table, aes(x = search_rate, y = hit_rate, color = race)) +
     geom_point(size = 4) +
@@ -167,11 +146,11 @@ ggplot(hit_table, aes(x = search_rate, y = hit_rate, color = race)) +
                       "other" = "#957a7a") ) +
     labs(title = "Search rate vs. contraband hit rate by driver race",
          x = "Search rate (share of stops with searches)", 
-         y = "Hit rate (share of searches finding contraband",
+         y = "Hit rate (share of searches finding contraband)",
          color = "Driver race")
 ```
 
-This figure places each group's search rate next to its hit rate. In Oakland and San Jose, it is clear that the search rate for Black and Hispanic drivers exceeds their hit rate, while for other groups, the rates are more similar. In San Diego and San Francisco, Black and Hispanic individuals are searched at similar rates to their hit rates, while white and Asian/Pacific Islander drivers seem to be under-searched, with their hit rates being exponentionally greater that their search rates. Overall, hit rates are relatively equal across all racial groups in most cities, while search rates are disproportionately higher for Black and Hispanic individuals. 
+This figure places each group's search rate next to its hit rate. In Oakland and San Jose, it is clear that the search rate for Black and Hispanic drivers exceeds their hit rate, while for other groups, the rates are more similar. In San Diego and San Francisco, Black and Hispanic individuals are searched at similar rates to their hit rates, while white and Asian/Pacific Islander drivers seem to be under-searched, with their hit rates being substantially greater than their search rates. Overall, hit rates are relatively equal across all racial groups in most cities, while search rates are disproportionately higher for Black and Hispanic individuals. 
 ```{r}
 hit_table |>
   pivot_longer(c(search_rate, hit_rate), 
@@ -196,7 +175,7 @@ hit_table |>
 ## Summary
 In this project, I explored the Stanford Open Policing Project database, which contains traffic and pedestrian stop records from across the U.S. I compared search rates and contraband "hit" rates by subject race in four California cities: San Francisco, San Diego, Oakland, and San Jose. 
 
-I found that Black and Hispanic individuals were disproportionately searched compared to other groups in every city, reaching as high as 30-40% of traffic stops. Fewer than half of searches across all four cities found contraband for any group, with hit rates fairly similar across groups in three of the four cities. San Francisco was the excpetion, with Black and Hispanic drivers having higher search rates but the lowest hit rates, while white and Asian/Pacific Islander drivers had high hit rates with almost non-existent search rates. These results show disparities in who gets searched, which could be associated with a lower threshold for searching applied to Black and Hispanic individuals. This could reflect prejudice or bias against certain groups, however the data can show these disparities but not their cause.
+I found that Black and Hispanic individuals were disproportionately searched compared to other groups in every city, reaching as high as 30-40% of traffic stops. Fewer than half of searches across all four cities found contraband for any group, with hit rates fairly similar across groups in three of the four cities. San Francisco was the exception, with Black and Hispanic drivers having higher search rates but the lowest hit rates, while white and Asian/Pacific Islander drivers had high hit rates with almost non-existent search rates. These results show disparities in who gets searched, which could be associated with a lower threshold for searching applied to Black and Hispanic individuals. This could reflect prejudice or bias against certain groups, however the data can show these disparities but not their cause.
 
 ```{r}
 dbDisconnect(con_traffic)

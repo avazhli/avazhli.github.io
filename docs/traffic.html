@@ -494,12 +494,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </table>
 </div>
 </div>
-<p>Next, I checked what variables were recorded in the San Francscio table and checked that the three other city tables had the same variables and names.</p>
+<p>Next, I checked what variables were recorded in the San Francisco table and checked that the three other city tables had the same variables and names.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co">-- --| max.print: -1</span></span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>DESCRIBE ca_san_francisco_2020_04_01;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>DESCRIBE ca_san_francisco_2020_04_01;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <table class="caption-top table table-sm table-striped small">
@@ -605,7 +604,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> subject_race <span class="kw">AS</span> race, <span class="fu">COUNT</span>(<span class="dv">1</span>) <span class="kw">AS</span> n_stops,</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>       <span class="fu">SUM</span>(search_conducted) <span class="kw">AS</span> n_searches,</span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>       <span class="fu">SUM</span>(contraband_found) <span class="kw">AS</span> n_contrband</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>       <span class="fu">SUM</span>(contraband_found) <span class="kw">AS</span> n_contraband</span>
 <span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> ca_san_francisco_2020_04_01</span>
 <span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="kw">GROUP</span> <span class="kw">BY</span> subject_race</span>
 <span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a><span class="kw">ORDER</span> <span class="kw">BY</span> n_stops <span class="kw">DESC</span>;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -618,7 +617,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <th style="text-align: left;">race</th>
 <th style="text-align: right;">n_stops</th>
 <th style="text-align: right;">n_searches</th>
-<th style="text-align: right;">n_contrband</th>
+<th style="text-align: right;">n_contraband</th>
 </tr>
 </thead>
 <tbody>
@@ -663,52 +662,31 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="cell" data-output.var="hit_table">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> <span class="ot">"San Francisco"</span> <span class="kw">AS</span> dataset,</span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>       subject_race <span class="kw">AS</span> race, <span class="fu">COUNT</span>(<span class="dv">1</span>) <span class="kw">AS</span> n_stops,</span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>       <span class="fu">SUM</span>(search_conducted) <span class="kw">AS</span> n_searches,</span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>       <span class="fu">SUM</span>(contraband_found) <span class="kw">AS</span> n_contraband,</span>
-<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>       <span class="fu">SUM</span>(<span class="cf">CASE</span> <span class="cf">WHEN</span> search_conducted <span class="op">=</span> <span class="dv">1</span> <span class="kw">AND</span> contraband_found <span class="op">=</span> <span class="dv">1</span> <span class="cf">THEN</span> <span class="dv">1</span> <span class="cf">ELSE</span> <span class="dv">0</span> <span class="cf">END</span>) <span class="kw">AS</span> n_hits</span>
-<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> ca_san_francisco_2020_04_01 <span class="kw">AS</span> sf</span>
-<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> subject_race <span class="kw">IN</span> (<span class="ot">"black"</span>, <span class="ot">"hispanic"</span>, <span class="ot">"white"</span>, <span class="ot">"asian/pacific islander"</span>, <span class="ot">"other"</span>)</span>
-<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a><span class="kw">GROUP</span> <span class="kw">BY</span> subject_race</span>
-<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a><span class="kw">UNION</span> <span class="kw">ALL</span></span>
-<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> <span class="ot">"San Diego"</span> <span class="kw">AS</span> dataset,</span>
-<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>       subject_race <span class="kw">AS</span> race, <span class="fu">COUNT</span>(<span class="dv">1</span>) <span class="kw">AS</span> n_stops,</span>
-<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>       <span class="fu">SUM</span>(search_conducted) <span class="kw">AS</span> n_searches,</span>
-<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>       <span class="fu">SUM</span>(contraband_found) <span class="kw">AS</span> n_contraband,</span>
-<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a>       <span class="fu">SUM</span>(<span class="cf">CASE</span> <span class="cf">WHEN</span> search_conducted <span class="op">=</span> <span class="dv">1</span> <span class="kw">AND</span> contraband_found <span class="op">=</span> <span class="dv">1</span> <span class="cf">THEN</span> <span class="dv">1</span> <span class="cf">ELSE</span> <span class="dv">0</span> <span class="cf">END</span>) <span class="kw">AS</span> n_hits</span>
-<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> ca_san_diego_2020_04_01 <span class="kw">AS</span> sd</span>
-<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> subject_race <span class="kw">IN</span> (<span class="ot">"black"</span>, <span class="ot">"hispanic"</span>, <span class="ot">"white"</span>, <span class="ot">"asian/pacific islander"</span>, <span class="ot">"other"</span>)</span>
-<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a><span class="kw">GROUP</span> <span class="kw">BY</span> subject_race</span>
-<span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-21"><a href="#cb5-21" aria-hidden="true" tabindex="-1"></a><span class="kw">UNION</span> <span class="kw">ALL</span></span>
-<span id="cb5-22"><a href="#cb5-22" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-23"><a href="#cb5-23" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> <span class="ot">"Oakland"</span> <span class="kw">AS</span> dataset,</span>
-<span id="cb5-24"><a href="#cb5-24" aria-hidden="true" tabindex="-1"></a>       subject_race <span class="kw">AS</span> race, <span class="fu">COUNT</span>(<span class="dv">1</span>) <span class="kw">AS</span> n_stops,</span>
-<span id="cb5-25"><a href="#cb5-25" aria-hidden="true" tabindex="-1"></a>       <span class="fu">SUM</span>(search_conducted) <span class="kw">AS</span> n_searches,</span>
-<span id="cb5-26"><a href="#cb5-26" aria-hidden="true" tabindex="-1"></a>       <span class="fu">SUM</span>(contraband_found) <span class="kw">AS</span> n_contraband,</span>
-<span id="cb5-27"><a href="#cb5-27" aria-hidden="true" tabindex="-1"></a>       <span class="fu">SUM</span>(<span class="cf">CASE</span> <span class="cf">WHEN</span> search_conducted <span class="op">=</span> <span class="dv">1</span> <span class="kw">AND</span> contraband_found <span class="op">=</span> <span class="dv">1</span> <span class="cf">THEN</span> <span class="dv">1</span> <span class="cf">ELSE</span> <span class="dv">0</span> <span class="cf">END</span>) <span class="kw">AS</span> n_hits</span>
-<span id="cb5-28"><a href="#cb5-28" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> ca_oakland_2020_04_01 <span class="kw">AS</span> oak</span>
-<span id="cb5-29"><a href="#cb5-29" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> subject_race <span class="kw">IN</span> (<span class="ot">"black"</span>, <span class="ot">"hispanic"</span>, <span class="ot">"white"</span>, <span class="ot">"asian/pacific islander"</span>, <span class="ot">"other"</span>)</span>
-<span id="cb5-30"><a href="#cb5-30" aria-hidden="true" tabindex="-1"></a><span class="kw">GROUP</span> <span class="kw">BY</span> subject_race</span>
-<span id="cb5-31"><a href="#cb5-31" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-32"><a href="#cb5-32" aria-hidden="true" tabindex="-1"></a><span class="kw">UNION</span> <span class="kw">ALL</span></span>
-<span id="cb5-33"><a href="#cb5-33" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-34"><a href="#cb5-34" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> <span class="ot">"San Jose"</span> <span class="kw">AS</span> dataset,</span>
-<span id="cb5-35"><a href="#cb5-35" aria-hidden="true" tabindex="-1"></a>       subject_race <span class="kw">AS</span> race, <span class="fu">COUNT</span>(<span class="dv">1</span>) <span class="kw">AS</span> n_stops,</span>
-<span id="cb5-36"><a href="#cb5-36" aria-hidden="true" tabindex="-1"></a>       <span class="fu">SUM</span>(search_conducted) <span class="kw">AS</span> n_searches,</span>
-<span id="cb5-37"><a href="#cb5-37" aria-hidden="true" tabindex="-1"></a>       <span class="fu">SUM</span>(contraband_found) <span class="kw">AS</span> n_contraband,</span>
-<span id="cb5-38"><a href="#cb5-38" aria-hidden="true" tabindex="-1"></a>       <span class="fu">SUM</span>(<span class="cf">CASE</span> <span class="cf">WHEN</span> search_conducted <span class="op">=</span> <span class="dv">1</span> <span class="kw">AND</span> contraband_found <span class="op">=</span> <span class="dv">1</span> <span class="cf">THEN</span> <span class="dv">1</span> <span class="cf">ELSE</span> <span class="dv">0</span> <span class="cf">END</span>) <span class="kw">AS</span> n_hits</span>
-<span id="cb5-39"><a href="#cb5-39" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> ca_san_jose_2020_04_01 <span class="kw">AS</span> sj</span>
-<span id="cb5-40"><a href="#cb5-40" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> subject_race <span class="kw">IN</span> (<span class="ot">"black"</span>, <span class="ot">"hispanic"</span>, <span class="ot">"white"</span>, <span class="ot">"asian/pacific islander"</span>, <span class="ot">"other"</span>)</span>
-<span id="cb5-41"><a href="#cb5-41" aria-hidden="true" tabindex="-1"></a><span class="kw">GROUP</span> <span class="kw">BY</span> subject_race</span>
-<span id="cb5-42"><a href="#cb5-42" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-43"><a href="#cb5-43" aria-hidden="true" tabindex="-1"></a><span class="kw">ORDER</span> <span class="kw">BY</span> dataset, race;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> dataset, </span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>       subject_race <span class="kw">AS</span> race, </span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>       <span class="fu">COUNT</span>(<span class="dv">1</span>) <span class="kw">AS</span> n_stops, </span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>       <span class="fu">SUM</span>(search_conducted) <span class="kw">AS</span> n_searches, </span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>       <span class="fu">SUM</span>(contraband_found) <span class="kw">AS</span> n_contraband, </span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>       <span class="fu">SUM</span>(<span class="cf">CASE</span> <span class="cf">WHEN</span> search_conducted <span class="op">=</span> <span class="dv">1</span> <span class="kw">AND</span> contraband_found <span class="op">=</span> <span class="dv">1</span> <span class="cf">THEN</span> <span class="dv">1</span> <span class="cf">ELSE</span> <span class="dv">0</span> <span class="cf">END</span>) <span class="kw">AS</span> n_hits </span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> ( </span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>  <span class="kw">SELECT</span> <span class="st">'San Francisco'</span> <span class="kw">AS</span> dataset, subject_race, search_conducted, contraband_found</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>  <span class="kw">FROM</span> ca_san_francisco_2020_04_01 </span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>  <span class="kw">UNION</span> <span class="kw">ALL</span> </span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>  <span class="kw">SELECT</span> <span class="st">'San Diego'</span> <span class="kw">AS</span> dataset, subject_race, search_conducted, contraband_found </span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>  <span class="kw">FROM</span> ca_san_diego_2020_04_01 </span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>  <span class="kw">UNION</span> <span class="kw">ALL</span> </span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>  <span class="kw">SELECT</span> <span class="st">'Oakland'</span> <span class="kw">AS</span> dataset, subject_race, search_conducted, contraband_found</span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>  <span class="kw">FROM</span> ca_oakland_2020_04_01 </span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a>  <span class="kw">UNION</span> <span class="kw">ALL</span> </span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a>  <span class="kw">SELECT</span> <span class="st">'San Jose'</span> <span class="kw">AS</span> dataset, subject_race, search_conducted, contraband_found</span>
+<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a>  <span class="kw">FROM</span> ca_san_jose_2020_04_01 </span>
+<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a>) <span class="kw">AS</span> combined </span>
+<span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> subject_race <span class="kw">IN</span> ( <span class="st">'black'</span>, <span class="st">'hispanic'</span>, <span class="st">'white'</span>, <span class="st">'asian/pacific islander'</span>, <span class="st">'other'</span> ) </span>
+<span id="cb5-21"><a href="#cb5-21" aria-hidden="true" tabindex="-1"></a><span class="kw">GROUP</span> <span class="kw">BY</span> dataset, subject_race </span>
+<span id="cb5-22"><a href="#cb5-22" aria-hidden="true" tabindex="-1"></a><span class="kw">ORDER</span> <span class="kw">BY</span> dataset, race;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<p>After creating the table consisting of all four cities, I calculated the search rate (searches/stops) and hit rate (hits/searches) for each race in each city. In exploring the relationship between race and search rate, this figure shows the share of stops that involved searches by driver race, with one panel per city. We can see that across all cities, Black and Hispanic individuals are subject to searches during traffic stops more often than other races. This gap is largest in Oakland, with almost 40% of Black drivers being searched, compared to about 15% for white individuals. In San Jose, Black and Hispanic drivers are searched at a high rate, with searches performed during one in three traffic stops. Overall, search rates are much lower in San Francisco and San Jose, though the same search patterns hold.</p>
+<p>After creating the table consisting of all four cities, I calculated the search rate (searches/stops) and hit rate (hits/searches) for each race in each city. In exploring the relationship between race and search rate, this figure shows the share of stops that involved searches by driver race, with one panel per city. We can see that across all cities, Black and Hispanic individuals are subject to searches during traffic stops more often than other races. This gap is largest in Oakland, with almost 40% of Black drivers being searched, compared to about 15% for white individuals. In San Jose, Black and Hispanic drivers are searched at a high rate, with searches performed during one in three traffic stops. Overall, search rates are much lower in San Francisco and San Diego, though the same search patterns hold.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
@@ -787,7 +765,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </div>
-<p>Putting these findings together, this figure plots each group’s search rate against its hit rate, with one panel per city. Points farther right are groups searched more often, and points higher up mean higher hit rates. In Oakland, San Diego, and San Jose, Black and Hispanic drivers sit to the right of other groups, but at similar or slightly lower heights, meaning they are searched more often, but often without searches being more productive. In San Francisco, Black and Hispanic groups are searched at higher rates, however, they have the lowest hit rates, with white and Asian/Pacific Islanders having almost no searches while having the high hit rates.</p>
+<p>Putting these findings together, this figure plots each group’s search rate against its hit rate, with one panel per city. Points farther right are groups searched more often, and points higher up mean higher hit rates. In Oakland, San Diego, and San Jose, Black and Hispanic drivers sit to the right of other groups, but at similar or slightly lower heights, meaning they are searched more often, but often without searches being more productive. In San Francisco, Black and Hispanic groups are searched at higher rates, however, they have the lowest hit rates, with white and Asian/Pacific Islanders having almost no searches while having high hit rates.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
@@ -803,7 +781,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a>                      <span class="st">"other"</span> <span class="ot">=</span> <span class="st">"#957a7a"</span>) ) <span class="sc">+</span></span>
 <span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a>    <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Search rate vs. contraband hit rate by driver race"</span>,</span>
 <span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a>         <span class="at">x =</span> <span class="st">"Search rate (share of stops with searches)"</span>, </span>
-<span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1"></a>         <span class="at">y =</span> <span class="st">"Hit rate (share of searches finding contraband"</span>,</span>
+<span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1"></a>         <span class="at">y =</span> <span class="st">"Hit rate (share of searches finding contraband)"</span>,</span>
 <span id="cb10-14"><a href="#cb10-14" aria-hidden="true" tabindex="-1"></a>         <span class="at">color =</span> <span class="st">"Driver race"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
@@ -814,7 +792,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </div>
-<p>This figure places each group’s search rate next to its hit rate. In Oakland and San Jose, it is clear that the search rate for Black and Hispanic drivers exceeds their hit rate, while for other groups, the rates are more similar. In San Diego and San Francisco, Black and Hispanic individuals are searched at similar rates to their hit rates, while white and Asian/Pacific Islander drivers seem to be under-searched, with their hit rates being exponentionally greater that their search rates. Overall, hit rates are relatively equal across all racial groups in most cities, while search rates are disproportionately higher for Black and Hispanic individuals.</p>
+<p>This figure places each group’s search rate next to its hit rate. In Oakland and San Jose, it is clear that the search rate for Black and Hispanic drivers exceeds their hit rate, while for other groups, the rates are more similar. In San Diego and San Francisco, Black and Hispanic individuals are searched at similar rates to their hit rates, while white and Asian/Pacific Islander drivers seem to be under-searched, with their hit rates being substantially greater than their search rates. Overall, hit rates are relatively equal across all racial groups in most cities, while search rates are disproportionately higher for Black and Hispanic individuals.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
@@ -848,7 +826,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="summary" class="level2">
 <h2 class="anchored" data-anchor-id="summary">Summary</h2>
 <p>In this project, I explored the Stanford Open Policing Project database, which contains traffic and pedestrian stop records from across the U.S. I compared search rates and contraband “hit” rates by subject race in four California cities: San Francisco, San Diego, Oakland, and San Jose.</p>
-<p>I found that Black and Hispanic individuals were disproportionately searched compared to other groups in every city, reaching as high as 30-40% of traffic stops. Fewer than half of searches across all four cities found contraband for any group, with hit rates fairly similar across groups in three of the four cities. San Francisco was the excpetion, with Black and Hispanic drivers having higher search rates but the lowest hit rates, while white and Asian/Pacific Islander drivers had high hit rates with almost non-existent search rates. These results show disparities in who gets searched, which could be associated with a lower threshold for searching applied to Black and Hispanic individuals. This could reflect prejudice or bias against certain groups, however the data can show these disparities but not their cause.</p>
+<p>I found that Black and Hispanic individuals were disproportionately searched compared to other groups in every city, reaching as high as 30-40% of traffic stops. Fewer than half of searches across all four cities found contraband for any group, with hit rates fairly similar across groups in three of the four cities. San Francisco was the exception, with Black and Hispanic drivers having higher search rates but the lowest hit rates, while white and Asian/Pacific Islander drivers had high hit rates with almost non-existent search rates. These results show disparities in who gets searched, which could be associated with a lower threshold for searching applied to Black and Hispanic individuals. This could reflect prejudice or bias against certain groups, however the data can show these disparities but not their cause.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>

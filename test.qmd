@@ -1,3 +1,54 @@
+
+OG UNION ALL
+```{sql}
+--| connection: con_traffic
+--| output.var: hit_table
+SELECT "San Francisco" AS dataset,
+       subject_race AS race, COUNT(1) AS n_stops,
+       SUM(search_conducted) AS n_searches,
+       SUM(contraband_found) AS n_contraband,
+       SUM(CASE WHEN search_conducted = 1 AND contraband_found = 1 THEN 1 ELSE 0 END) AS n_hits
+FROM ca_san_francisco_2020_04_01 AS sf
+WHERE subject_race IN ("black", "hispanic", "white", "asian/pacific islander", "other")
+GROUP BY subject_race
+
+UNION ALL
+
+SELECT "San Diego" AS dataset,
+       subject_race AS race, COUNT(1) AS n_stops,
+       SUM(search_conducted) AS n_searches,
+       SUM(contraband_found) AS n_contraband,
+       SUM(CASE WHEN search_conducted = 1 AND contraband_found = 1 THEN 1 ELSE 0 END) AS n_hits
+FROM ca_san_diego_2020_04_01 AS sd
+WHERE subject_race IN ("black", "hispanic", "white", "asian/pacific islander", "other")
+GROUP BY subject_race
+
+UNION ALL
+
+SELECT "Oakland" AS dataset,
+       subject_race AS race, COUNT(1) AS n_stops,
+       SUM(search_conducted) AS n_searches,
+       SUM(contraband_found) AS n_contraband,
+       SUM(CASE WHEN search_conducted = 1 AND contraband_found = 1 THEN 1 ELSE 0 END) AS n_hits
+FROM ca_oakland_2020_04_01 AS oak
+WHERE subject_race IN ("black", "hispanic", "white", "asian/pacific islander", "other")
+GROUP BY subject_race
+
+UNION ALL
+
+SELECT "San Jose" AS dataset,
+       subject_race AS race, COUNT(1) AS n_stops,
+       SUM(search_conducted) AS n_searches,
+       SUM(contraband_found) AS n_contraband,
+       SUM(CASE WHEN search_conducted = 1 AND contraband_found = 1 THEN 1 ELSE 0 END) AS n_hits
+FROM ca_san_jose_2020_04_01 AS sj
+WHERE subject_race IN ("black", "hispanic", "white", "asian/pacific islander", "other")
+GROUP BY subject_race
+
+ORDER BY dataset, race;
+```
+
+
 CALIFORNA
 ```{sql}
 --| connection: con_traffic

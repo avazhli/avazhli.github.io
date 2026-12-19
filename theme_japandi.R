@@ -1,11 +1,8 @@
-# theme_japandi.R
-# A ggplot2 theme and color palette that match the website's Japandi style.
-# Use it in each project's setup chunk with:  source("theme_japandi.R")
-# (adjust the path, e.g. "../theme_japandi.R", if the .qmd is in a subfolder)
+# theme_japandi.R -- ggplot2 theme and color palette to match my website's style
 
 library(ggplot2)
 
-# Palette taken from the site's colors
+# Palette
 japandi_colors <- c(
   sage       = "#A4A291",
   wood       = "#8B6F4E",
@@ -15,7 +12,7 @@ japandi_colors <- c(
   coffee     = "#734E30"
 )
 
-# Custom theme: ivory "card" background, so plots read well in light AND dark mode
+# Custom theme: ivory "card" background
 theme_japandi <- function(base_size = 12) {
   theme_minimal(base_size = base_size) +
     theme(
@@ -32,7 +29,7 @@ theme_japandi <- function(base_size = 12) {
     )
 }
 
-# Make it the default for every plot in the document
+
 theme_set(theme_japandi())
 
 # Shortcuts for discrete color / fill scales
