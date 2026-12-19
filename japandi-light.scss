@@ -1,0 +1,110 @@
+/*-- scss:defaults --*/
+// Japandi light theme: warm neutrals, sage and wood accents
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Lato:wght@400;700&display=swap');
+
+// ---- Palette ----
+$ivory:     #F2EFE9;  // page background
+$beige:     #D7C9B6;  // navbar / panels
+$travertine:#E0D5C2;  // code + callout backgrounds
+$sage:      #8F9E8B;  // borders, accents, dropdown hover
+$wood:      #8B6F4E;  // secondary accent
+$coffee:    #734E30;  // links (passes contrast on ivory)
+$charcoal:  #3A3A3A;  // body text
+
+
+// ---- Core colors ----
+$body-bg:    $ivory;
+$body-color: $charcoal;
+$primary:    $coffee;
+$secondary:  $sage;
+$link-color: $coffee;
+$link-hover-color: $wood;
+
+// ---- Navbar & footer (Quarto variables) ----
+$navbar-bg: $beige;
+$navbar-fg: $charcoal;
+$navbar-hl: $coffee;
+$footer-bg: $beige;
+$footer-fg: $charcoal;
+
+// ---- Dropdown menus ----
+$dropdown-bg:               $ivory;
+$dropdown-link-color:       $charcoal;
+$dropdown-link-hover-bg:    $sage;
+$dropdown-link-hover-color: $charcoal;
+$dropdown-link-active-bg:   $sage;
+$dropdown-link-active-color:$charcoal;
+
+// ---- Code ----
+$code-block-bg: $travertine;
+$code-color:    $coffee;
+
+// ---- Fonts ----
+$font-family-sans-serif: "Lato", sans-serif;
+$headings-font-family:   "Cormorant Garamond", serif;
+$headings-font-weight:   600;
+$headings-color:         $charcoal;
+
+/*-- scss:rules --*/
+
+// Spaced-out uppercase nav links, like the palette cards
+.navbar .nav-link,
+.navbar-title {
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.9rem;
+}
+
+// Sage green on hover in dropdown menus (backup in case Quarto overrides the variables)
+.navbar .dropdown-menu .dropdown-item:hover,
+.navbar .dropdown-menu .dropdown-item:focus,
+.navbar .dropdown-menu .dropdown-item.active {
+  background-color: $sage !important;
+  color: $charcoal !important;
+}
+
+// Thin sage divider under page titles
+.quarto-title-block .title {
+  border-bottom: 1px solid $sage;
+  padding-bottom: 0.4rem;
+}
+
+// Soft, rounded figures and callouts
+.figure img, .cell-output-display img {
+  border-radius: 6px;
+}
+.callout {
+  border-left-color: $sage !important;
+  background-color: $travertine;
+}
+
+// Captions in muted wood tone
+.figure-caption, figcaption {
+  color: $wood;
+  font-style: italic;
+}
+
+// Name / home button in the top left, in deep sage green
+.navbar-brand,
+.navbar-brand .navbar-title,
+.navbar-brand:hover .navbar-title {
+  color: #5F6F52 !important;
+  font-weight: 700;
+}
+
+// LinkedIn / GitHub / email links: sage fill on hover
+// (covers icons in the navbar AND link buttons on an About page)
+.navbar .nav-link:has(i.bi),
+.about-links .about-link {
+  border-radius: 6px;
+  padding-left: 0.6rem !important;
+  padding-right: 0.6rem !important;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+.navbar .nav-link:has(i.bi):hover,
+.about-links .about-link:hover {
+  background-color: $sage !important;
+  color: $charcoal !important;
+  border-color: $sage !important;
+}

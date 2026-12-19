@@ -22,6 +22,7 @@ The following three data sets used for this project were obtained from The Texas
 
 ```{r}
 library(tidyverse)
+source("theme_japandi.R")
 ```
 ```{r}
 #| eval: false

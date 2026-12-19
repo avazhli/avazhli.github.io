@@ -131,7 +131,7 @@ n_extreme <- sum(abs(null_dist) >= abs(obs_cor))
 
 *Source: The New York Times*
 
-## What the Data Shows
+## Correlation
 ```{r}
 #| fig-width: 9
 #| fig-height: 4.8

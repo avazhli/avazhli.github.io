@@ -1,0 +1,126 @@
+/*-- scss:defaults --*/
+// Japandi dark theme: olive leaf background, noir header, light-oak accents
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Lato:wght@400;700&display=swap');
+
+// ---- Palette ----
+$olive-leaf: #464831;  // page background
+$noir:       #2E2F23;  // navbar / footer
+$raisin:     #2E2F23;  // code + callout backgrounds
+$sage:       #A4A291;  // borders, dropdown hover
+$oak:        #D4B896;  // links (lightened so it reads clearly on olive)
+$beige:      #D7C9B6;  // captions
+$ivory:      #F2EFE9;  // body text
+
+// ---- Core colors ----
+$body-bg:    $olive-leaf;
+$body-color: $ivory;
+$primary:    $oak;
+$secondary:  $sage;
+$link-color: $oak;
+$link-hover-color: $ivory;
+
+// ---- Navbar & footer ----
+$navbar-bg: $noir;
+$navbar-fg: $ivory;
+$navbar-hl: $oak;
+$footer-bg: $noir;
+$footer-fg: $ivory;
+
+// ---- Dropdown menus ----
+$dropdown-bg:               $noir;
+$dropdown-link-color:       $ivory;
+$dropdown-link-hover-bg:    $sage;
+$dropdown-link-hover-color: $noir;
+$dropdown-link-active-bg:   $sage;
+$dropdown-link-active-color:$noir;
+
+// ---- Code ----
+$code-block-bg: $raisin;
+$code-color:    $oak;
+
+// ---- Fonts ----
+$font-family-sans-serif: "Lato", sans-serif;
+$headings-font-family:   "Cormorant Garamond", serif;
+$headings-font-weight:   600;
+$headings-color:         $ivory;
+
+/*-- scss:rules --*/
+
+.navbar .nav-link,
+.navbar-title {
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.9rem;
+}
+
+// Sage green on hover in dropdown menus (matches light mode)
+.navbar .dropdown-menu .dropdown-item:hover,
+.navbar .dropdown-menu .dropdown-item:focus,
+.navbar .dropdown-menu .dropdown-item.active {
+  background-color: $sage !important;
+  color: $noir !important;
+}
+
+.quarto-title-block .title {
+  border-bottom: 1px solid $sage;
+  padding-bottom: 0.4rem;
+}
+
+.figure img, .cell-output-display img {
+  border-radius: 6px;
+}
+.callout {
+  border-left-color: $sage !important;
+  background-color: $raisin;
+}
+
+.figure-caption, figcaption {
+  color: $beige;
+  font-style: italic;
+}
+
+// Printed R output (tibbles, summaries, test results): dark box, light text
+.cell-output pre,
+.cell-output-stdout pre,
+.cell-output code {
+  background-color: $raisin !important;
+  color: $ivory !important;
+  border-radius: 6px;
+  padding: 0.75rem;
+}
+
+// Inline code (like `margin_24` in your text)
+p code:not(.sourceCode), li code:not(.sourceCode) {
+  background-color: $raisin !important;
+  color: $oak !important;
+}
+
+// "Code" fold toggle
+details.code-fold summary {
+  color: $beige !important;
+}
+
+// Name / home button in the top left, in a soft sage green
+.navbar-brand,
+.navbar-brand .navbar-title,
+.navbar-brand:hover .navbar-title {
+  color: #8F9E8B !important;
+  font-weight: 700;
+}
+
+// LinkedIn / GitHub / email links: sage fill on hover
+// (covers icons in the navbar AND link buttons on an About page)
+.navbar .nav-link:has(i.bi),
+.about-links .about-link {
+  border-radius: 6px;
+  padding-left: 0.6rem !important;
+  padding-right: 0.6rem !important;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+.navbar .nav-link:has(i.bi):hover,
+.about-links .about-link:hover {
+  background-color: $sage !important;
+  color: $noir !important;
+  border-color: $sage !important;
+}
