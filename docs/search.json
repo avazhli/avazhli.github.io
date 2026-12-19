@@ -410,7 +410,7 @@
     "href": "ds002final.html#the-question",
     "title": "The 2026 Texas Senate Race",
     "section": "The Question",
-    "text": "The Question\n\nOn November 3rd, Democrats flipped the Texas Senate seat (James Talarico)\nMany of the biggest shifts were in the Hispanic-majority border region\nDo counties with a higher Hispanic share swing more toward Democrats?"
+    "text": "The Question\n\nOn November 3rd, Democrats flipped the Texas Senate seat (James Talarico)\nMany of the biggest shifts were in the majority-Hispanic border region\nDo counties with a higher Hispanic share swing more toward Democrats?"
   },
   {
     "objectID": "ds002final.html#the-data",
@@ -445,21 +445,21 @@
     "href": "ds002final.html#the-simulation",
     "title": "The 2026 Texas Senate Race",
     "section": "The Simulation",
-    "text": "The Simulation\n\n\n\nKeep each county’s Hispanic share fixed\nShuffle the swings among the counties\nRecompute the correlation\nRepeat 5,000 times\n\n\n\nrandom_cor &lt;- function(rep, data) {\n    shuffled &lt;- sample(data$swing)\n    cor(data$hisp_share, shuffled)\n}\n\nnull_dist &lt;- map_dbl(1:5000, random_cor, data = full_data)\nn_extreme &lt;- sum(abs(null_dist) &gt;= abs(obs_cor)) \np_value &lt;- n_extreme / 5000"
+    "text": "The Simulation\n\n\n\nKeep each county’s Hispanic share fixed\nShuffle the swings among the counties\nRecompute the correlation\nRepeat 5,000 times\n\n\n\nset.seed(47)\nrandom_cor &lt;- function(rep, data) {\n    shuffled &lt;- sample(data$swing)\n    cor(data$hisp_share, shuffled)\n}\n\nnull_dist &lt;- map_dbl(1:5000, random_cor, data = full_data)\nn_extreme &lt;- sum(abs(null_dist) &gt;= abs(obs_cor)) \np_value &lt;- n_extreme / 5000"
   },
   {
     "objectID": "ds002final.html#the-result",
     "href": "ds002final.html#the-result",
     "title": "The 2026 Texas Senate Race",
     "section": "The Result",
-    "text": "The Result\n\nFigureCode\n\n\n\n\n\n\n\n\n\n\n\nShuffled correlations ranged from -0.21 to 0.22. 0 of 5,000 shuffles were as far from zero as the observed 0.81 (p &lt; 0.0002).\n\n\n\nnull_dist |&gt; \n    data.frame() |&gt; \n    ggplot(aes(x = null_dist)) +\n    geom_histogram(binwidth = 0.01, fill = \"antiquewhite4\", color = \"white\") +\n    geom_vline(xintercept = obs_cor, color = \"red\") +\n    labs(x = \"Correlation Between Hispanic Share and Swing (After Shuffling)\",\n        y = \"Number of Simulated Shuffles\",\n        title = \"Sampling Distribution When Null Hypothesis Is True\",\n        subtitle = \"Red line marks the observed correlation in the real data\")"
+    "text": "The Result\n\nFigureCode\n\n\n\n\n\n\n\n\n\n\n\nShuffled correlations ranged from -0.26 to 0.26. 0 of 5,000 shuffles were as far from zero as the observed 0.81 (p &lt; 0.0002).\n\n\n\nnull_dist |&gt; \n    data.frame() |&gt; \n    ggplot(aes(x = null_dist)) +\n    geom_histogram(binwidth = 0.01, fill = \"antiquewhite4\", color = \"white\") +\n    geom_vline(xintercept = obs_cor, color = \"red\") +\n    labs(x = \"Correlation Between Hispanic Share and Swing (After Shuffling)\",\n        y = \"Number of Simulated Shuffles\",\n        title = \"Sampling Distribution When Null Hypothesis Is True\",\n        subtitle = \"Red line marks the observed correlation in the real data\")"
   },
   {
     "objectID": "ds002final.html#takeaways-and-limits",
     "href": "ds002final.html#takeaways-and-limits",
     "title": "The 2026 Texas Senate Race",
     "section": "Takeaways and Limits",
-    "text": "Takeaways and Limits\n\nHispanic share and swing are strongly linked\nBut: this is an association, could be impacted by other factors (income, education, rural)\nCounty-level data cannot show how individual Hispanic voters voted\nA presidential race is compared with a Senate race, and the 2026 results were unofficial"
+    "text": "Takeaways and Limits\n\nHispanic share and swing are positively correlated (r = 0.81), and no shuffle matched it, so I reject the null\nBut: this is an association, could be impacted by other factors (e.g., income, education, rural, etc.)\nCounty-level data cannot show how individual Hispanic voters voted\nA presidential race is compared with a Senate race, and the 2026 results were unofficial"
   },
   {
     "objectID": "ds002final.html#what-the-data-shows",
