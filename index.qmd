@@ -44,38 +44,38 @@ B.A. in Public Policy and Economics; Minor in Data Science
 ::: {.project-grid}
 
 <a class="project-card" href="tx2026.html">
-  <img src="images/texas.jpg" alt="Boxplot of Democratic swing in Texas counties">
-  <span>Texas County Swing, 2024–2026</span>
+  <img src="images/texascard.png" alt="Boxplot of Democratic swing in Texas counties">
+  <span>Texas County Vote Margin Swing, 2024–2026</span>
 </a>
 
 <a class="project-card" href="traffic.html">
-  <img src="images/policing.jpg" alt="Chart of search hit rates by race in four California cities">
+  <img src="images/trafficcard.png" alt="Chart of search hit rates by race in four California cities">
   <span>Policing Disparities in California Cities</span>
 </a>
 
 <a class="project-card" href="nsf.html">
-  <img src="images/nsf.jpg" alt="Line chart of NSF grant terminations per day">
+  <img src="images/nsfcard.png" alt="Line chart of NSF grant terminations per day">
   <span>NSF Grant Terminations</span>
 </a>
 
 <a class="project-card" href="obama.html">
-  <img src="images/obama.jpg" alt="Word frequency chart from Obama's tweets">
+  <img src="images/obamacard.png" alt="Word frequency chart from Obama's tweets">
   <span>Text Analysis of Obama's Tweets</span>
 </a>
 
 <a class="project-card" href="gas.html">
-  <img src="images/gas.jpg" alt="Chart of average US gas prices over time">
+  <img src="images/gascard.png" alt="Chart of average US gas prices over time">
   <span>US Gas Prices</span>
 </a>
 
 <a class="project-card" href="ethics.html">
-  <img src="images/facial.jpg" alt="Illustration of facial recognition technology">
+  <img src="images/facial.png" alt="Illustration of facial recognition technology">
   <span>Facial Recognition and Data Ethics</span>
 </a>
 
 <a class="project-card" href="ds002final.html">
-  <img src="images/resentation.jpg" alt="Title slide of final presentation">
-  <span>Final Presentation</span>
+  <img src="images/ds002finalcard.png" alt="Title slide of final presentation">
+  <span>Final DS 002 Presentation</span>
 </a>
 
 :::
