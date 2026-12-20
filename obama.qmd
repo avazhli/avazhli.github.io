@@ -1,80 +1,109 @@
 ---
 title: "Barack Obama's Tweets"
-description: A text analysis of former president Barack Obama's Twitter account
+description: A text analysis of tweets from Barack Obama's presidency.
 author: Ava Li
 date: October 14, 2026
 date-modified: today
 format: html
 code-fold: true
+execute:
+    warning: false
+    message: false
 ---
-```{r,message=FALSE,warning=FALSE}
-#| echo: false
+```{r}
+#| label: setup
+#| include: false
 library(tidyverse)
 source("theme_japandi.R")
 
 tweets <- read_csv("data/tweets.csv")
 ```
 
+## Introduction
+Social media has allowed public figures to communicate directly with the public, and Twitter served as one of the platforms facilitating this interaction. As a Public Policy major, I thought it would be interesting to analyze Barack Obama's tweets during his two presidential terms to see what insights we can gain from his social media presence. In this project, I use text analysis and regular expressions to study tweet length, hashtags, mentions, and tweeting activity over time. 
+
+
 ## The Data
-This data was taken from the Barack Obama Presidential Library created by the National Archives. The data set contains information about every tweet and retweet made by Obama through the @POTUS44 Twitter handle. 
+This data comes from the Barack Obama Presidential Library run by the National Archives, which preserves the administration's archived websites and social media accounts. The data set contains information about every tweet and retweet made by Obama through the @POTUS44 Twitter handle. 
 
 You can access the data for yourself here: [National Archives - Obama Tweets](https://www.obamalibrary.gov/digital-research-room/archived-white-house-websites-and-social-media)
 
-## Introduction
-In this project, I intend to conduct text analysis and find different ways to visualize my findings. As a Public Policy major, I thought it would be interesting to analyze former president Barack Obama's tweets during his two presidential terms to see what insights we can gain from his social media presence.
-
-I first start by seeing what variables this data set contains.
 ```{r}
-glimpse(tweets)
+#| label: tbl-preview
+#| tbl-cap: "The first five rows of the tweet data (selected columns)."
+tweets |>
+  select(timestamp, text, source, retweeted_status_id) |>
+  head(5) |>
+  knitr::kable()
 ```
 
-Then I preliminarily clean the data by converting the timestamp on each tweet to year, month, day, hours, minutes, second format, making all text lowercase, and replacing text that shows up as "&amp" to just "&."
+Before analyzing the text, I preliminarily cleaned the data by converting the timestamp on each tweet to date-time format, created a lowercase copy of each tweet so that searches are not case-sensitive, and replaced text that shows up as "&amp" with "&."
 ```{r}
 ##Data Cleaning 
 tweets2 <- tweets |> 
     mutate(
-        timestamp = ymd_hms(timestamp),
-        text_lower = str_to_lower(text),
-        text = str_replace_all(text, "&amp;", "&")
+        timestamp = ymd_hms(timestamp),               # text -> date-time
+        text = str_replace_all(text, "&amp;", "&"),   # fix HTML ampersands
+        text_lower = str_to_lower(text)               # lowercase copy
     )
 ```
 
 ## Text Analysis
 ### Tweet Length
-The first analysis I conducted was on the length of Obama's tweets. To start, I filtered out ___ and all retweets, leaving only his original tweets. I then found the length that his tweets averaged 126 characters, with the longest post being 171 characters long, and the shortest tweet containing only 17 characters.
+The first analysis I conducted was on the length of Obama's tweets. To start, I removed tweets with missing text and all retweets, leaving only his original tweets. 
 ```{r}
 tweets1 <- tweets2 |> 
-    filter(!is.na(text)) |> 
-    filter(is.na(retweeted_status_id), !str_detect(text, "^RT @")) |> 
+    filter(!is.na(text)) |>          #filter out tweets with no text
+    filter(is.na(retweeted_status_id), !str_detect(text, "^RT @")) |>     #keep original tweets only
     mutate(length = str_length(text_lower)) |> 
     mutate(mean = mean(length)) |> 
-    mutate(length_ratio = length/mean) |> 
+    mutate(length_ratio = length/mean) |>     #length relative to the average
     select(length_ratio, length, tweet_id, timestamp, text, source) |> 
     arrange(desc(length))
 ```
 
-I also display the length of each post in descending order. Further, it takes the relative length of each post to the mean. 
 ```{r}
-tweets1 |> 
-    summarize(mean = mean(length), max = max(length), min = min(length))
-
-print(tweets1)
+#| label: tbl-length
+#| tbl-cap: "Summary of tweet length in characters (original tweets only)."
+tweets1 |>
+  summarize(`Mean length` = round(mean(length), 1),
+            `Longest` = max(length),
+            `Shortest` = min(length)) |>
+  knitr::kable()
 ```
 
-Futher, I thought it would be interesting to see if there are any trends in the length of Obama's tweets overtime.
+I found that the original tweets averaged 126 characters, with the longest post being 171 characters long, and the shortest tweet containing only 17 characters. The five longest tweets are listed below, along with how long each was relative to the average.
+
 ```{r}
+#| label: tbl-longest
+#| tbl-cap: "The five longest original tweets. Length ratio is each tweet's length divided by the average length."
+tweets1 |>
+  head(5) |>
+  transmute(Date = as_date(timestamp), Text = text,
+            Length = length, `Length ratio` = round(length_ratio, 2)) |>
+  knitr::kable()
+```
+
+To further my analysis, I thought it would be interesting to see if there are any trends in the length of Obama's tweets overtime.
+```{r}
+#| label: fig-length
+#| fig-cap: "Length of each original tweet over time, 2009–2017. Each point is one tweet."
+#| fig-alt: "Scatter plot of tweet length in characters against the date posted, from 2009 to early 2017, with thousands of faint points. From 2009 to 2011 most tweets cluster around 130 characters. From 2011 to 2016 they pile up just under the 140-character limit. In late 2016 a new band of longer tweets appears above 140 characters, reaching up to about 171."
 tweets1 |> 
     ggplot(aes(x=timestamp, y=length)) + 
-    geom_point(alpha = 0.15,size=0.8, color = "#1DA1F2") +
+    geom_point(alpha = 0.15,size=0.8, color = "#727763") +
     labs(title = "Length of Obama's Tweets Over Time", 
             x = "Date Posted", y = "Tweet Length (characters)")
 ```
 
-Obama's tweets averaged around 130 characters from 2009 to 2011. From 2011 to 2016, the tweets averaged at around 140 characters---the character limit of tweets at the time. However, toward the end of 2016, we see a jump in character count to a new level. This could be due to Twitter changing what counts toward the 140 character limit in September of 2016. This change meant that media attachments and quoted elements no longer counted towards the limit, allowing the total characters to go above 140.
+Obama's tweets averaged around 130 characters from 2009 to 2011. From 2011 to 2016, the tweets averaged at around 140 characters---the character limit of tweets at the time. However, toward the end of 2016, we see a jump in character count to a new level. I found that this could be due to Twitter changing what counts toward the 140 character limit in September of 2016. This change meant that media attachments and quoted elements no longer counted towards the limit, allowing the total characters to go above 140.
 
 ### Most common Hashtags
 Once establishing the lengths of his tweets, I began to analyze the content of those tweets. I start by finding the most common hashtags used, hopefully giving insight into the highlighted issues of his term. I filtered for his original tweets, excluding retweets, and used regular expressions to find the hashtags.
 ```{r}
+#| label: fig-hashtags
+#| fig-cap: "The 10 most-used hashtags in original tweets."
+#| fig-alt: "Horizontal bar chart of the 10 most-used hashtags in original tweets. The most common is #sotu with over 500 uses, followed by #actonclimate and #getcovered. Other hashtags in the top 10 include #obamacare and hashtags about health care and equal opportunity."
 tweets2 |> 
     filter(is.na(retweeted_status_id), !str_detect(text, "^RT @")) |> 
     mutate(hashtag = str_extract_all(text_lower, "#\\w+")) |> 
@@ -85,81 +114,98 @@ tweets2 |>
     arrange(desc(n)) |> 
     slice_head(n=10) |> 
     ggplot(aes(x=n, y = fct_reorder(hashtag,n))) +
-        geom_col(fill = "#1DA1F2") +
+        geom_col(fill = japandi_colors[["sage"]]) +
         labs(title = "Top 10 Most Used Hashtags", x = NULL, y = "Hashtag")
 ```
 
-This chart shows the 10 most highly used hashtags by former President Obama in his own tweets. From this data, we can see some of the issues he cared greatly about, including climate action, healthcare, and equal opportunity. 
+@fig-hashtags shows the 10 most highly used hashtags by former President Obama in his own tweets. From this aggregated data, we can infer that these were some of the issues he cared greatly about, including climate action, healthcare, and equal opportunity. 
 
 Since one of his most used hashtags was #actonclimate, I was curious as to if the hashtag was used more often during certain periods of time.
 
 ```{r}
+#| label: fig-climate
+#| fig-cap: "Number of tweets and retweets per month that used #ActOnClimate."
+#| fig-alt: "Line chart of monthly uses of #ActOnClimate. The hashtag first appears in mid-2013, rises to its highest point in mid-2014, stays in regular use through 2015, and declines toward the end of the second term."
 tweets2 |> 
     filter(str_detect(text_lower,"#actonclimate\\b")) |> 
     mutate(month = floor_date(timestamp, "month")) |> 
     group_by(month) |> 
     summarize(n=n()) |> 
     ggplot(aes(x=month, y = n)) +
-        geom_line(color = "#1DA1F2") +
+        geom_line(color = japandi_colors[["coffee"]]) +
         labs(title = "Uses of #ActOnClimate Overtime", x = "Year", y = "Number of Uses")
 ```
 
-This graph plots the usage of #ActOnClimate overtime in both Obama's own tweets and his retweets. The hashtag was introduced in the middle of 2013 and peaked in usage towards the middle of 2014. It was used constantly in 2015 and dropped in usage towards the end of his second term.
+@fig-climate plots the usage of #ActOnClimate overtime in both Obama's own tweets and his retweets. The hashtag was introduced in the middle of 2013 and peaked in usage towards the middle of 2014. It was used steadily in 2015 and declined in usage towards the end of his second term.
 
-### Most Mentioned 
-After exploring tweet length and hashtag content, I wwanted to see who was commonly mentioned or tagged by the former president in his original tweets.
+### Most-Mentioned Accounts
+After exploring tweet length and hashtag content, I wanted to see who was commonly mentioned or tagged by the former president in his original tweets.
 ```{r}
+#| label: tbl-mentions
+#| tbl-cap: "The 10 most-mentioned accounts in original tweets."
 tweets2 |> 
     filter(is.na(retweeted_status_id), !str_detect(text, "^RT @")) |> 
     mutate(mention = str_extract_all(text_lower, "(?<=@)\\w+")) |> 
-    unnest(mention) |> 
-    filter(!is.na(mention)) |> 
-    group_by(mention) |> 
-    summarize(n=n()) |> 
-    arrange(desc(n)) |> 
-    slice_head(n=10) 
+    unnest(mention) |>
+    count(mention, name = "times_mentioned") |>
+    slice_max(times_mentioned, n = 10) |>
+    rename(Account = mention, `Times mentioned` = times_mentioned) |>
+    knitr::kable()
 ```
 
-This table shows the top 10 most mentioned accounts by Barack Obama. @POTUS is the most used mention at 3643 uses because many of the tweets quote the president and end with a "-@POTUS." Another use of the POTUS mention is when tweeting about events the former president was speaking at, including uses like "at 6:50am ET, @POTUS speaks...". The next most used menion is @VP, @whitehouse, and @FLOTUS.
+As @tbl-mentions shows, @POTUS was the most mentioned at 3643 times, because many of the tweets quote the president and end with a "-@POTUS." Another use of the POTUS mention is when tweeting about events the former president was speaking at, including uses like "at 6:50am ET, @POTUS speaks...". The next most-mentioned accounts were @VP, @whitehouse, and @FLOTUS.
 
 ### Tweets Overtime
 Knowing the content make-up of Obama's tweets, I then plotted the number of tweets as a function of time, to see if the volume of tweets has changed overtime, especially as social media has become more prevalent. This analysis includes both his original tweets and retweets.
 ```{r}
+#| label: fig-peryear
+#| fig-cap: "Number of tweets and retweets per year, 2009–2016."
+#| fig-alt: "Line chart of total tweets and retweets per year from 2009 to 2016. Activity is lower in the first term, rises in the second term, and is highest in 2014 and 2015 before falling in 2016."
 tweets2 |> 
     mutate(year = year(timestamp)) |> 
     group_by(year) |> 
     summarize(n = n()) |> 
     ggplot(aes(x = year, y = n)) +
-        geom_line(color = "#1DA1F2") +
+        geom_line(color = japandi_colors[["coffee"]]) +
         scale_x_continuous(breaks = 2009:2016) +
         labs(title = "Obama's Tweets Over the Years", x = "Year", y = "Number of Tweets")
 ```
 
-This graph shows Obama's tweets over his years in office. It shows that his Twitter handle was used more in his second term from 2013-2017, and was used most in 2014 and 2015. This surge in usage in 2014 could be due to his decleration of the year as a "year of action," in which he enacted many executive orders and policy initiatives to address many issues of the time.
+@fig-peryear shows that his Twitter handle was used more in his second term (2013-2017), especially in 2014 and 2015. This surge in usage in 2014 could be due to his declaration of the year as a "year of action," in which he enacted many executive orders and policy initiatives to address many issues of the time.
 
 ### State of the Union
-In addition to a general increase in Obama's tweets, I wanted to see if there were specific days in which his Twitter account was particularly active. Here, I sorted days by volume of tweets, showing that his account had the most original tweets and retweets on January 29, 2014.
+In addition to a general increase in Obama's tweets, I wanted to see if there were specific days in which his Twitter account was particularly active. 
 ```{r}
+#| label: tbl-topdays
+#| tbl-cap: "The five days with the most tweets and retweets."
 tweets2 |> 
     mutate(date = as_date(timestamp)) |> 
-    group_by(date) |> 
-    summarize(n = n()) |> 
-    arrange(desc(n))
+    count(date, name = "tweets") |>
+    slice_max(tweets, n = 5) |>
+    rename(Date = date, `Tweets and retweets` = tweets) |>
+    knitr::kable()
 ```
 
-I then sorted the hashtags by usage on this day (Jan. 29, 2014), to see if the hashtag data could tell us anything about the content of these tweets. It seems the most used hashtag on this day was #sotu.
+In @tbl-topdays, I sorted days by volume of tweets, finding that his account had the most original tweets and retweets on January 29, 2014.
+
+I then sorted the hashtags by usage on this day (Jan. 29, 2014), to see if the hashtag data could tell us anything about the content of these tweets. 
 ```{r}
+#| label: tbl-sotu-hashtags
+#| tbl-cap: "The most-used hashtags on January 29, 2014."
 tweets2 |> 
-  mutate(date = as_date(timestamp)) |> 
-  filter(date == ymd("2014-01-29")) |> 
-  mutate(hashtag = str_extract_all(text_lower, "(?<=#)\\w+")) |> 
-  unnest(hashtag) |> 
-  group_by(hashtag) |> 
-  summarize(n = n()) |> 
-  arrange(desc(n))
+  mutate(date = as_date(timestamp)) |>
+  filter(date == ymd("2014-01-29")) |>
+  mutate(hashtag = str_extract_all(text_lower, "(?<=#)\\w+")) |>
+  unnest(hashtag) |>
+  count(hashtag, name = "uses") |>
+  slice_max(uses, n = 5) |>
+  rename(Hashtag = hashtag, Uses = uses) |>
+  knitr::kable()
 ```
 
-Further sorting by original tweets and retweets on Jan. 29, 2014, we can see that his accouont had 120 original posts. 
+As @tbl-sotu-hashtags shows, the most used hashtag on this day was #sotu.
+
+Finally, I sorted by original tweets and retweets on that day, Jan. 29, 2014.
 ```{r}
 tweets2 |> 
     mutate(date = as_date(timestamp)) |> 
@@ -169,5 +215,6 @@ tweets2 |>
     group_by(retweet) |> 
     summarize(n=n()) 
 ```
+, we can see that his account had 120 original posts. 
 
 Putting this information all together and through a few Google searches, we find that January 28, 2014 was former President Obama's State of the Union Address. The following day, Jan. 29, was the day with the highest number of tweets and retweets through Obama's Twitter account. His tweets reflect this, as almost 50 of the tweets include #SOTU. On that day, he wrote 170 original tweets, and 20 were retweets. 
