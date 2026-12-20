@@ -368,13 +368,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#the-data" id="toc-the-data" class="nav-link active" data-scroll-target="#the-data">The Data</a></li>
-  <li><a href="#introduction" id="toc-introduction" class="nav-link" data-scroll-target="#introduction">Introduction</a>
-  <ul class="collapse">
-  <li><a href="#basic-prices-overtime-comparison" id="toc-basic-prices-overtime-comparison" class="nav-link" data-scroll-target="#basic-prices-overtime-comparison">Basic Prices Overtime Comparison</a></li>
-  <li><a href="#prices-by-fuel-type-grade-and-formulation" id="toc-prices-by-fuel-type-grade-and-formulation" class="nav-link" data-scroll-target="#prices-by-fuel-type-grade-and-formulation">Prices by Fuel Type, Grade, and Formulation</a></li>
+  <li><a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction">Introduction</a></li>
+  <li><a href="#the-data" id="toc-the-data" class="nav-link" data-scroll-target="#the-data">The Data</a></li>
+  <li><a href="#prices-over-time" id="toc-prices-over-time" class="nav-link" data-scroll-target="#prices-over-time">Prices Over Time</a></li>
+  <li><a href="#prices-by-grade-and-formulation" id="toc-prices-by-grade-and-formulation" class="nav-link" data-scroll-target="#prices-by-grade-and-formulation">Prices by Grade and Formulation</a></li>
   <li><a href="#price-distribution" id="toc-price-distribution" class="nav-link" data-scroll-target="#price-distribution">Price Distribution</a></li>
-  </ul></li>
   </ul>
 </nav>
     </div>
@@ -413,7 +411,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <div>
     <div class="quarto-title-meta-heading">Modified</div>
     <div class="quarto-title-meta-contents">
-      <p class="date-modified">December 18, 2026</p>
+      <p class="date-modified">December 19, 2026</p>
     </div>
   </div>
     
@@ -424,36 +422,45 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
+<section id="introduction" class="level2">
+<h2 class="anchored" data-anchor-id="introduction">Introduction</h2>
+<p>Gas prices are a topic of recent conversation, especially since the COVID-19 pandemic, many people have felt that prices have remained at an all-time high. As a public policy and economics student, I thought this would be a timely topic to analyze and see whether the data supports this impression, comparing today’s prices to earlier price spikes. This is one of two exploratory attempts at using R to visualize data.</p>
+</section>
 <section id="the-data" class="level2">
 <h2 class="anchored" data-anchor-id="the-data">The Data</h2>
 <p>This data is retrieved from TidyTuesday:<br>
 <a href="https://github.com/rfordatascience/tidytuesday/tree/main/data/2025/2025-07-01">https://github.com/rfordatascience/tidytuesday/tree/main/data/2025/2025-07-01</a></p>
-<p>The data is originally from the U.S. Energy Information Administration (EIA), which publishes average retail gasoline and diesel prices weekly.</p>
+<p>The data is originally from the U.S. Energy Information Administration (EIA), which surveys about 1,000 gas stations and about 590 diesel outlets every Monday and publishes the average U.S. retail price per gallon, including taxes. Gasoline prices are broken down by grade (regular, midgrade, premium) and formulation (conventional, or reformulated gasoline, which is required in some areas to reduce air pollution). Diesel prices are broken down by sulfur content. All prices are in U.S. dollars per gallon and are not adjusted for inflation.</p>
 </section>
-<section id="introduction" class="level2">
-<h2 class="anchored" data-anchor-id="introduction">Introduction</h2>
-<p>This is one of two first attempts at using R to visualize data. I chose weekly gas prices because of the sentiment that gas prices have remained at an all-time high following the COVID-19 pandemic. I thought this would be timely topic to analyze and relevant to my majors in public policy and economics.</p>
-<section id="basic-prices-overtime-comparison" class="level3">
-<h3 class="anchored" data-anchor-id="basic-prices-overtime-comparison">Basic Prices Overtime Comparison</h3>
-<p>I begin by conducting a basic price overtime comparison, with the average U.S. retail price per gallon in U.S. dollars over the years. The prices for gasoline and diesel are also distinctly shown.</p>
+<section id="prices-over-time" class="level2">
+<h2 class="anchored" data-anchor-id="prices-over-time">Prices Over Time</h2>
+<p>I first started by getting the big picture, by plotting the average price per gallon of gasoline and diesel, across all grades, every week since the 1990s.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(weekly_gas, <span class="fu">aes</span>(<span class="at">x=</span>date, <span class="at">y=</span>price, <span class="at">color=</span><span class="fu">fct_relevel</span>(fuel, <span class="st">"gasoline"</span>, <span class="st">"diesel"</span>))) <span class="sc">+</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>() <span class="sc">+</span></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_color_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">"gasoline"</span> <span class="ot">=</span> <span class="st">"#438eff"</span>, <span class="st">"diesel"</span> <span class="ot">=</span> <span class="st">"#f6ba21"</span>)) <span class="sc">+</span></span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Fuel Price Overtime"</span>, <span class="at">color =</span> <span class="st">"Fuel"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_color_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">"gasoline"</span> <span class="ot">=</span> <span class="st">"#8F9E8B"</span>, <span class="st">"diesel"</span> <span class="ot">=</span> <span class="st">"#734E30"</span>),</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>                     <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">"Gasoline"</span>, <span class="st">"Diesel"</span>)) <span class="sc">+</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"U.S. Fuel Prices Over Time"</span>, <span class="at">x =</span> <span class="st">"Year"</span>,</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>       <span class="at">y =</span> <span class="st">"Average retail price (dollars per gallon)"</span>, <span class="at">color =</span> <span class="st">"Fuel"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="gas_files/figure-html/unnamed-chunk-2-1.png" class="img-fluid figure-img" width="672"></p>
+<div id="fig-overtime" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Line chart of average U.S. retail prices per gallon from 1993 to 2025, with one line for gasoline and one for diesel. Both stay mostly between about $1 and $1.75 until the early 2000s, rise to a peak in July 2008 (about $4.16 for gasoline and $4.76 for diesel), fall to about $2 or less in early 2009, and hover around $3.50 to $4 from 2011 to 2014. After falling to around $2 again in 2016 and 2020, both spike to their highest values in June 2022, about $5.11 for gasoline and $5.81 for diesel, then settle between about $3 and $4.50. Diesel is usually above gasoline after 2005.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-overtime-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="gas_files/figure-html/fig-overtime-1.png" class="img-fluid figure-img" alt="Line chart of average U.S. retail prices per gallon from 1993 to 2025, with one line for gasoline and one for diesel. Both stay mostly between about $1 and $1.75 until the early 2000s, rise to a peak in July 2008 (about $4.16 for gasoline and $4.76 for diesel), fall to about $2 or less in early 2009, and hover around $3.50 to $4 from 2011 to 2014. After falling to around $2 again in 2016 and 2020, both spike to their highest values in June 2022, about $5.11 for gasoline and $5.81 for diesel, then settle between about $3 and $4.50. Diesel is usually above gasoline after 2005." width="672">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-overtime-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: Average weekly U.S. retail price per gallon of gasoline and diesel (all grades), 1993–2025. Both fuels peaked in mid-2008 and again in June 2022.
+</figcaption>
 </figure>
 </div>
 </div>
 </div>
-<p>From this graph, we can see that average price per gallon seem to peak twice, once in 2008, during the __ crisis, and again shortly after 2020 following the COVID-19 pandemic, hitting an average $6 per gallo. After the 2008 recession, the prices seemed to have dropped drastically, before climbing back up to over $4 from 2011-2015. This could be due to ___. Since the outbreak of COVID-19, prices have slowly started to fall, but the average has failed to drop below $3 a gallon.</p>
-<p>Between gasoline and diesel, the prices seem to have followed similar trends, with diesel staying centered within gasoline prices but costing almsot half a dollar more during in 2008 than gasoline. <!--
+<p>From <a href="#fig-overtime" class="quarto-xref">Figure&nbsp;1</a>, we can see that average price per gallon peaks twice. The first peak occured in July 2008, when gasoline reached about $4.16 per gallon and diesel about $4.76, just before the 2008 financial crisis. Prices then collapsed to about $2 or less by early 2009 as demand fell during the recession. Prices climbed back to between about $3.50 and $4 from 2011 to 2014, before falling again.</p>
+<p>The second and highest peak occured in June 2022, when gasoline averaged about $5.11 per gallon and diesel about $5.81. This could be attributed to Russia’s invasion of Ukraine in February 2022, on top of demand recovering after the COVID-19 pandemic. Since 2023, prices have come down but have stayed above $3 per gallon for gasoline.</p>
+<p>Between gasoline and diesel, the prices have followed similar trends. However, before 2005, diesel was usually cheaper than gasoline, but since 2005, diesel has cost more in over 90% of weeks. <!--
 
 ::: {.cell}
 
@@ -465,7 +472,7 @@ ggplot(weekly_gas, aes(x=date, y=price, color=fuel)) +
 ```
 
 ::: {.cell-output-display}
-![](gas_files/figure-html/unnamed-chunk-3-1.png){width=672}
+![](gas_files/figure-html/unnamed-chunk-1-1.png){width=672}
 :::
 :::
 
@@ -482,7 +489,7 @@ ggplot(weekly_gas, aes(x=date, y=price, color=grade)) +
 ```
 
 ::: {.cell-output-display}
-![](gas_files/figure-html/unnamed-chunk-4-1.png){width=672}
+![](gas_files/figure-html/unnamed-chunk-2-1.png){width=672}
 :::
 :::
 
@@ -497,110 +504,148 @@ ggplot(weekly_gas, aes(x=date, y=price, color=grade)) +
 ```
 
 ::: {.cell-output-display}
-![](gas_files/figure-html/unnamed-chunk-5-1.png){width=672}
+![](gas_files/figure-html/unnamed-chunk-3-1.png){width=672}
 :::
 :::
 
 --></p>
 </section>
-<section id="prices-by-fuel-type-grade-and-formulation" class="level3">
-<h3 class="anchored" data-anchor-id="prices-by-fuel-type-grade-and-formulation">Prices by Fuel Type, Grade, and Formulation</h3>
-<p>To further analyze gas prices, I have broken down the average price by fuel type, grade, and formulation.</p>
-<p>Looking at average gasoline prices by grade, we can see that all grades followed a similar pattern, though midgrade and premium costed more on average.</p>
+<section id="prices-by-grade-and-formulation" class="level2">
+<h2 class="anchored" data-anchor-id="prices-by-grade-and-formulation">Prices by Grade and Formulation</h2>
+<p>To further analyze gas prices, I have broken down the average price by grade.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>weekly_gas <span class="sc">|&gt;</span> </span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(fuel <span class="sc">==</span> <span class="st">"gasoline"</span>) <span class="sc">|&gt;</span> </span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x=</span>date, <span class="at">y=</span>price, <span class="at">color=</span>grade)) <span class="sc">+</span></span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_line</span>() <span class="sc">+</span> </span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(fuel <span class="sc">==</span> <span class="st">"gasoline"</span>, formulation <span class="sc">==</span> <span class="st">"all"</span>) <span class="sc">|&gt;</span> </span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x=</span>date, <span class="at">y=</span>price)) <span class="sc">+</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_line</span>(<span class="at">color =</span> <span class="st">"#8F9E8B"</span>) <span class="sc">+</span> </span>
 <span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>    <span class="fu">facet_wrap</span>(<span class="sc">~</span>grade) <span class="sc">+</span> </span>
-<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>    <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Prices for Gasoline by Grade"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>    <span class="fu">scale_y_continuous</span>(<span class="at">labels =</span> scales<span class="sc">::</span>dollar) <span class="sc">+</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>    <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Prices for Gasoline by Grade"</span>,</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>         <span class="at">x =</span> <span class="st">"Year"</span>, <span class="at">y =</span> <span class="st">"Average retail price (dollars per gallon)"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="gas_files/figure-html/unnamed-chunk-6-1.png" class="img-fluid figure-img" width="672"></p>
+<div id="fig-grade" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Four small line charts of weekly U.S. gasoline prices from 1990 to 2025, one each for all grades, midgrade, premium and regular. All four follow the same shape, with peaks in 2008 and 2022. Premium is the most expensive, reaching about $5.76 in 2022, followed by midgrade, then regular, which peaked at about $5.01.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-grade-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="gas_files/figure-html/fig-grade-1.png" class="img-fluid figure-img" alt="Four small line charts of weekly U.S. gasoline prices from 1990 to 2025, one each for all grades, midgrade, premium and regular. All four follow the same shape, with peaks in 2008 and 2022. Premium is the most expensive, reaching about $5.76 in 2022, followed by midgrade, then regular, which peaked at about $5.01." width="672">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-grade-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2: Average weekly U.S. gasoline prices by grade (all formulations), 1990–2025.
+</figcaption>
 </figure>
 </div>
 </div>
 </div>
+<p>Looking at average gasoline prices by grade, we can see that all grades followed a similar pattern, though midgrade and premium costed more on average. Over the whole period, the median price was about $2.24 for regular, $2.66 for midgrade and $2.85 for premium.</p>
+<p>I then wanted to see if diesel grades had the same behavior.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>weekly_gas<span class="sc">|&gt;</span> </span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(fuel <span class="sc">==</span> <span class="st">"diesel"</span>) <span class="sc">|&gt;</span> </span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>( <span class="fu">aes</span>(<span class="at">x=</span>date, <span class="at">y=</span>price, <span class="at">color=</span>grade)) <span class="sc">+</span></span>
-<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_line</span>() <span class="sc">+</span> </span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>( <span class="fu">aes</span>(<span class="at">x=</span>date, <span class="at">y=</span>price)) <span class="sc">+</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_line</span>(<span class="at">color =</span> <span class="st">"#734E30"</span>) <span class="sc">+</span> </span>
 <span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>    <span class="fu">facet_wrap</span>(<span class="sc">~</span>grade) <span class="sc">+</span> </span>
-<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>    <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Prices for Diesel by Grade"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>    <span class="fu">scale_y_continuous</span>(<span class="at">labels =</span> scales<span class="sc">::</span>dollar) <span class="sc">+</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>    <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Prices for Diesel by Grade"</span>,</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>         <span class="at">x =</span> <span class="st">"Year"</span>, <span class="at">y =</span> <span class="st">"Average retail price (dollars per gallon)"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="gas_files/figure-html/unnamed-chunk-7-1.png" class="img-fluid figure-img" width="672"></p>
+<div id="fig-diesel" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Three small line charts of weekly U.S. diesel prices, one each for all grades (1994 to 2025), low sulfur (only 2007 to 2008, between about $2.38 and $4.71) and ultra-low sulfur (2007 to 2025). The all-grades and ultra-low-sulfur lines overlap after 2007 and peak at about $5.81 in June 2022.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-diesel-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="gas_files/figure-html/fig-diesel-1.png" class="img-fluid figure-img" alt="Three small line charts of weekly U.S. diesel prices, one each for all grades (1994 to 2025), low sulfur (only 2007 to 2008, between about $2.38 and $4.71) and ultra-low sulfur (2007 to 2025). The all-grades and ultra-low-sulfur lines overlap after 2007 and peak at about $5.81 in June 2022." width="672">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-diesel-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3: Average weekly U.S. diesel prices by grade. Low-sulfur diesel is only reported in 2007–2008; ultra-low-sulfur diesel from 2007 onward.
+</figcaption>
 </figure>
 </div>
 </div>
 </div>
-<div class="cell">
-<details class="code-fold">
-<summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>weekly_gas <span class="sc">|&gt;</span> </span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(fuel <span class="sc">==</span> <span class="st">"gasoline"</span>) <span class="sc">|&gt;</span> </span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x=</span>date, <span class="at">y=</span>price, <span class="at">color=</span>formulation)) <span class="sc">+</span></span>
-<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_line</span>() <span class="sc">+</span> </span>
-<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>    <span class="fu">facet_wrap</span>(<span class="sc">~</span>grade) <span class="sc">+</span> </span>
-<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>    <span class="fu">labs</span>(</span>
-<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Prices by Formulation"</span>, <span class="at">x =</span> <span class="st">"Date"</span>, <span class="at">y=</span> <span class="st">"Price"</span>,  <span class="at">color =</span> <span class="st">"Formulation"</span> )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details>
-<div class="cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="gas_files/figure-html/unnamed-chunk-8-1.png" class="img-fluid figure-img" width="672"></p>
-</figure>
-</div>
-</div>
-</div>
+<p><a href="#fig-diesel" class="quarto-xref">Figure&nbsp;3</a> shows that after 2007, the all-grades diesel price is nearly identical to ultra-low-sulfur diesel which is because it became the standard on-highway diesel fuel.</p>
+<!--
+
+::: {.cell}
+
+```{.r .cell-code}
+weekly_gas |> 
+  filter(fuel == "gasoline") |> 
+  ggplot(aes(x=date, y=price, color=formulation)) +
+    geom_line() + 
+    facet_wrap(~grade) + 
+    labs(
+    title = "Prices by Formulation", x = "Date", y= "Price",  color = "Formulation" )
+```
+
+::: {.cell-output-display}
+![](gas_files/figure-html/unnamed-chunk-4-1.png){width=672}
+:::
+:::
+
+-->
 </section>
-<section id="price-distribution" class="level3">
-<h3 class="anchored" data-anchor-id="price-distribution">Price Distribution</h3>
-<p>After establishing ___, I wanted to further explore average price distribution by fuel type. This histogram displays the price volatility, showing that gasoline was much more volatile than diesel. explain more</p>
+<section id="price-distribution" class="level2">
+<h2 class="anchored" data-anchor-id="price-distribution">Price Distribution</h2>
+<p>After seeing how prices changed over time, I wanted to compare how spread out weekly prices have been for each fuel, which shows how much prices have varied over the whole period.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(weekly_gas, <span class="fu">aes</span>(<span class="at">x=</span>price, <span class="at">fill =</span> <span class="fu">fct_relevel</span>(fuel, <span class="st">"gasoline"</span>, <span class="st">"diesel"</span>))) <span class="sc">+</span></span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_histogram</span>(<span class="at">binwidth =</span> <span class="fl">0.1</span>) <span class="sc">+</span> </span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>    <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Distribution of Price Changes by Fuel"</span>, <span class="at">fill =</span> <span class="st">"Fuel"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(weekly_gas, <span class="fu">aes</span>(<span class="at">x=</span>price, <span class="at">fill =</span> <span class="fu">fct_relevel</span>(fuel, <span class="st">"gasoline"</span>, <span class="st">"diesel"</span>))) <span class="sc">+</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_histogram</span>(<span class="at">binwidth =</span> <span class="fl">0.1</span>) <span class="sc">+</span> </span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>    <span class="fu">scale_fill_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">"gasoline"</span> <span class="ot">=</span> <span class="st">"#8F9E8B"</span>, <span class="st">"diesel"</span> <span class="ot">=</span> <span class="st">"#734E30"</span>),</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>                      <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">"Gasoline"</span>, <span class="st">"Diesel"</span>)) <span class="sc">+</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>    <span class="fu">scale_x_continuous</span>(<span class="at">labels =</span> scales<span class="sc">::</span>dollar) <span class="sc">+</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>    <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Distribution of Weekly Fuel Prices"</span>,</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>        <span class="at">x =</span> <span class="st">"Average retail price (dollars per gallon)"</span>,</span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>        <span class="at">y =</span> <span class="st">"Number of weeks"</span>, <span class="at">fill =</span> <span class="st">"Fuel"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="gas_files/figure-html/unnamed-chunk-9-1.png" class="img-fluid figure-img" width="672"></p>
+<div id="fig-hist" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Overlapping histograms of weekly average prices per gallon for gasoline and diesel. Both have a tall cluster between about $1 and $1.50 from the 1990s, and a wide spread from about $2 to $4.50. Diesel's distribution stretches further to the right, up to about $5.81, while gasoline's tops out around $5.11.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-hist-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="gas_files/figure-html/fig-hist-1.png" class="img-fluid figure-img" alt="Overlapping histograms of weekly average prices per gallon for gasoline and diesel. Both have a tall cluster between about $1 and $1.50 from the 1990s, and a wide spread from about $2 to $4.50. Diesel's distribution stretches further to the right, up to about $5.81, while gasoline's tops out around $5.11." width="672">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-hist-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;4: Distribution of average weekly U.S. prices for gasoline (1993–2025) and diesel (1994–2025), all grades.
+</figcaption>
 </figure>
 </div>
 </div>
 </div>
-<p>Looking more closely at distribution of price changes by grade, we can see that while diesel had a higher median price for both grades, its price spread/distribution was much smaller than the different gasoline grades. Every gasoline grade had large price distributions and ranges, with max prices reaching the levels of diesel, though the lowest prices being over a dollar less than diesel prices.</p>
+<p><a href="#fig-hist" class="quarto-xref">Figure&nbsp;4</a> shows that diesel prices were slightly more spread out than gasoline prices, with the standard deviation of weekly diesel prices being about $1.13, compared with about $0.95 for gasoline.</p>
+<p>I also compare each grade side by side, to see how similar the behavior of each grade is.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(weekly_gas, <span class="fu">aes</span>(<span class="at">x=</span>price, <span class="at">color =</span> grade)) <span class="sc">+</span></span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_boxplot</span>() <span class="sc">+</span> </span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>    <span class="fu">facet_wrap</span>(<span class="sc">~</span>fuel) <span class="sc">+</span></span>
-<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>    <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Distribution of Price Changes by Grade"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>weekly_gas <span class="sc">|&gt;</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(date <span class="sc">&gt;=</span> <span class="fu">as.Date</span>(<span class="st">"2007-02-05"</span>),               <span class="co"># same period for both fuels</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>         formulation <span class="sc">==</span> <span class="st">"all"</span> <span class="sc">|</span> <span class="fu">is.na</span>(formulation)) <span class="sc">|&gt;</span> <span class="co"># avoid counting weeks twice</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> price, <span class="at">y =</span> grade)) <span class="sc">+</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_boxplot</span>(<span class="at">fill =</span> <span class="st">"#D7C9B6"</span>, <span class="at">color =</span> <span class="st">"#734E30"</span>) <span class="sc">+</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>    <span class="fu">facet_wrap</span>(<span class="sc">~</span> fuel, <span class="at">scales =</span> <span class="st">"free_y"</span>) <span class="sc">+</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>    <span class="fu">scale_x_continuous</span>(<span class="at">labels =</span> scales<span class="sc">::</span>dollar) <span class="sc">+</span></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>    <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Distribution of Fuel Prices by Grade, 2007–2025"</span>,</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">"Average retail price (dollars per gallon)"</span>, <span class="at">y =</span> <span class="cn">NULL</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="gas_files/figure-html/unnamed-chunk-10-1.png" class="img-fluid figure-img" width="672"></p>
+<div id="fig-box" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Box plots of weekly prices per gallon from 2007 to 2025, split into a diesel panel and a gasoline panel, with one box per grade. Diesel grades have medians around $3.20 to $3.30. Gasoline medians range from about $2.99 for regular to about $3.41 for premium. Gasoline grades have lower minimums, around $1.60 to $1.80, compared with about $2 for diesel, and premium gasoline reaches the highest maximum at about $6.06.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-box-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="gas_files/figure-html/fig-box-1.png" class="img-fluid figure-img" alt="Box plots of weekly prices per gallon from 2007 to 2025, split into a diesel panel and a gasoline panel, with one box per grade. Diesel grades have medians around $3.20 to $3.30. Gasoline medians range from about $2.99 for regular to about $3.41 for premium. Gasoline grades have lower minimums, around $1.60 to $1.80, compared with about $2 for diesel, and premium gasoline reaches the highest maximum at about $6.06." width="672">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-box-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;5: Distribution of weekly U.S. fuel prices by grade, February 2007–June 2025 (the period when diesel grade data is available).
+</figcaption>
 </figure>
 </div>
 </div>
 </div>
+<p>To compare grades fairly, <a href="#fig-box" class="quarto-xref">Figure&nbsp;5</a> only uses weeks from February 2007 onward, when diesel grade data begins. Over this period, diesel’s median price (about $3.28) was higher than regular and midgrade gasoline but lower than premium. Gasoline grades had lower minimum prices than diesel, while premium gasoline reached the highest price of any grade, about $6.06.</p>
 
 
-</section>
 </section>
 
 </main> <!-- /main -->

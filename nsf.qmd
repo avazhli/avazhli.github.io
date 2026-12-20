@@ -171,7 +171,7 @@ ggplot(org_dollar, aes(x = n_terminations, y = total_dollars)) +
 ```
 
 @fig-orgscatter shows that just over half of the 371 organizations had only one grant
-terminated, worth between $10,000 and about $3.3 million. A few organizations lost
+terminated, worth between \$10,000 and about \$3.3 million. A few organizations lost
 multiple grants, such as Arizona State University losing 24 grants, and the University of Michigan and
 the University of Colorado Boulder each losing 22.
 
@@ -198,7 +198,7 @@ ggplot(top_orgs, aes(x = total_dollars, y = fct_reorder(org_name, total_dollars)
   ) 
 ```
 
-The data shows that University of Colorado Boulder (about $17.4 mil), Arizona State University (about $15.7 mil), and University of California-Irvine (about $13.6 mil) lost the most funding. Among the top 15, most are other large public research universities.
+The data shows that University of Colorado Boulder (about \$17.4 mil), Arizona State University (about \$15.7 mil), and University of California-Irvine (about \$13.6 mil) lost the most funding. Among the top 15, most are other large public research universities.
 
 ## Which States Were Affected?
 Finally, I counted terminations by the state of the receiving organization.
@@ -232,7 +232,7 @@ nsf |>
 Texas (73) and New York (69).
 
 ## Terminations and Senator Cruz's List
-One interesting variable in this data set was the Cruz List, meaning whether or not a terminated grant also appears on a list released by Senator Ted Cruz (R-Texas). In February 2025, Cruz, as chairman of the Senate Commerce Committee, released a database of more than 3,400 NSF grants awarded during the Biden administration, totaling over $2 billion, that his committee labeled as promoting diversity, equity and inclusion (DEI) or "neo-Marxist" ideas (U.S. Senate Committee on Commerce, Science, and Transportation, 2025) [1]. I thought this factor would make for an interesting way to examine the termination data, and see if there are any overlaps. 
+One interesting variable in this data set was the Cruz List, meaning whether or not a terminated grant also appears on a list released by Senator Ted Cruz (R-Texas). In February 2025, Cruz, as chairman of the Senate Commerce Committee, released a database of more than 3,400 NSF grants awarded during the Biden administration, totaling over \$2 billion, that his committee labeled as promoting diversity, equity and inclusion (DEI) or "neo-Marxist" ideas (U.S. Senate Committee on Commerce, Science, and Transportation, 2025) [1]. I thought this factor would make for an interesting way to examine the termination data, and see if there are any overlaps. 
 ```{r}
 #| label: fig-cruzstates
 #| fig-cap: "Terminated NSF grants in the top 16 states, split by whether each grant appears on Senator Cruz's list."

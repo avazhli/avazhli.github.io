@@ -6,9 +6,13 @@ date: September 27, 2026
 date-modified: today
 format: html
 code-fold: true
+execute:
+  warning: false
+  message: false
 ---
-```{r,message=FALSE,warning=FALSE}
-#| echo: false
+```{r}
+#| label: setup
+#| include: false
 library(tidyverse)
 library(openintro)
 source("theme_japandi.R")
@@ -18,26 +22,34 @@ weekly_gas_prices <- readr::read_csv('https://raw.githubusercontent.com/rfordata
 weekly_gas <- weekly_gas_prices
 ```
 
+## Introduction
+Gas prices are a topic of recent conversation, especially since the COVID-19 pandemic, many people have felt that prices have remained at an all-time high. As a public policy and economics student, I thought this would be a timely topic to analyze and see whether the data supports this impression, comparing today's prices to earlier price spikes. This is one of two exploratory attempts at using R to visualize data. 
+
 ## The Data
 This data is retrieved from TidyTuesday:   
 [https://github.com/rfordatascience/tidytuesday/tree/main/data/2025/2025-07-01](https://github.com/rfordatascience/tidytuesday/tree/main/data/2025/2025-07-01)
 
-The data is originally from the U.S. Energy Information Administration (EIA), which publishes average retail gasoline and diesel prices weekly.
+The data is originally from the U.S. Energy Information Administration (EIA), which surveys about 1,000 gas stations and about 590 diesel outlets every Monday and publishes the average U.S. retail price per gallon, including taxes. Gasoline prices are broken down by grade (regular, midgrade, premium) and formulation (conventional, or reformulated gasoline, which is required in some areas to reduce air pollution). Diesel prices are broken down by sulfur content. All prices are in U.S. dollars per gallon and are not adjusted for inflation.
 
-## Introduction
-This is one of two first attempts at using R to visualize data. I chose weekly gas prices because of the sentiment that gas prices have remained at an all-time high following the COVID-19 pandemic. I thought this would be timely topic to analyze and relevant to my majors in public policy and economics.
-
-### Basic Prices Overtime Comparison
-I begin by conducting a basic price overtime comparison, with the average U.S. retail price per gallon in U.S. dollars over the years. The prices for gasoline and diesel are also distinctly shown. 
+## Prices Over Time
+I first started by getting the big picture, by plotting the average price per gallon of gasoline and diesel, across all grades, every week since the 1990s.
 ```{r}
+#| label: fig-overtime
+#| fig-cap: "Average weekly U.S. retail price per gallon of gasoline and diesel (all grades), 1993–2025. Both fuels peaked in mid-2008 and again in June 2022."
+#| fig-alt: "Line chart of average U.S. retail prices per gallon from 1993 to 2025, with one line for gasoline and one for diesel. Both stay mostly between about $1 and $1.75 until the early 2000s, rise to a peak in July 2008 (about $4.16 for gasoline and $4.76 for diesel), fall to about $2 or less in early 2009, and hover around $3.50 to $4 from 2011 to 2014. After falling to around $2 again in 2016 and 2020, both spike to their highest values in June 2022, about $5.11 for gasoline and $5.81 for diesel, then settle between about $3 and $4.50. Diesel is usually above gasoline after 2005."
 ggplot(weekly_gas, aes(x=date, y=price, color=fct_relevel(fuel, "gasoline", "diesel"))) +
   geom_line() +
-  scale_color_manual(values = c("gasoline" = "#438eff", "diesel" = "#f6ba21")) +
-  labs(title = "Fuel Price Overtime", color = "Fuel")
+  scale_color_manual(values = c("gasoline" = "#8F9E8B", "diesel" = "#734E30"),
+                     labels = c("Gasoline", "Diesel")) +
+  labs(title = "U.S. Fuel Prices Over Time", x = "Year",
+       y = "Average retail price (dollars per gallon)", color = "Fuel")
 ```
-From this graph, we can see that average price per gallon seem to peak twice, once in 2008, during the __ crisis, and again shortly after 2020 following the COVID-19 pandemic, hitting an average $6 per gallo. After the 2008 recession, the prices seemed to have dropped drastically, before climbing back up to over $4 from 2011-2015. This could be due to ___. Since the outbreak of COVID-19, prices have slowly started to fall, but the average has failed to drop below $3 a gallon.
 
-Between gasoline and diesel, the prices seem to have followed similar trends, with diesel staying centered within gasoline prices but costing almsot half a dollar more during in 2008 than gasoline.
+From @fig-overtime, we can see that average price per gallon peaks twice. The first peak occured in July 2008, when gasoline reached about \$4.16 per gallon and diesel about \$4.76, just before the 2008 financial crisis. Prices then collapsed to about \$2 or less by early 2009 as demand fell during the recession. Prices climbed back to between about \$3.50 and \$4 from 2011 to 2014, before falling again.
+
+The second and highest peak occured in June 2022, when gasoline averaged about \$5.11 per gallon and diesel about \$5.81. This could be attributed to Russia's invasion of Ukraine in February 2022, on top of demand recovering after the COVID-19 pandemic. Since 2023, prices have come down but have stayed above \$3 per gallon for gasoline.
+
+Between gasoline and diesel, the prices have followed similar trends. However, before 2005, diesel was usually cheaper than gasoline, but since 2005, diesel has cost more in over 90% of weeks.
 <!--
 ```{r}
 ggplot(weekly_gas, aes(x=date, y=price, color=fuel)) +
@@ -62,30 +74,43 @@ ggplot(weekly_gas, aes(x=date, y=price, color=grade)) +
 ```
 -->
 
+## Prices by Grade and Formulation
+To further analyze gas prices, I have broken down the average price by grade. 
 
-### Prices by Fuel Type, Grade, and Formulation
-To further analyze gas prices, I have broken down the average price by fuel type, grade, and formulation. 
-
-Looking at average gasoline prices by grade, we can see that all grades followed a similar pattern, though midgrade and premium costed more on average.
 ```{r}
+#| label: fig-grade
+#| fig-cap: "Average weekly U.S. gasoline prices by grade (all formulations), 1990–2025."
+#| fig-alt: "Four small line charts of weekly U.S. gasoline prices from 1990 to 2025, one each for all grades, midgrade, premium and regular. All four follow the same shape, with peaks in 2008 and 2022. Premium is the most expensive, reaching about $5.76 in 2022, followed by midgrade, then regular, which peaked at about $5.01."
 weekly_gas |> 
-  filter(fuel == "gasoline") |> 
-  ggplot(aes(x=date, y=price, color=grade)) +
-    geom_line() + 
+  filter(fuel == "gasoline", formulation == "all") |> 
+  ggplot(aes(x=date, y=price)) +
+    geom_line(color = "#8F9E8B") + 
     facet_wrap(~grade) + 
-    labs(title = "Prices for Gasoline by Grade")
+    scale_y_continuous(labels = scales::dollar) +
+    labs(title = "Prices for Gasoline by Grade",
+         x = "Year", y = "Average retail price (dollars per gallon)")
 ```
 
+Looking at average gasoline prices by grade, we can see that all grades followed a similar pattern, though midgrade and premium costed more on average. Over the whole period, the median price was about \$2.24 for regular, \$2.66 for midgrade and \$2.85 for premium.
 
+I then wanted to see if diesel grades had the same behavior.
 ```{r}
+#| label: fig-diesel
+#| fig-cap: "Average weekly U.S. diesel prices by grade. Low-sulfur diesel is only reported in 2007–2008; ultra-low-sulfur diesel from 2007 onward."
+#| fig-alt: "Three small line charts of weekly U.S. diesel prices, one each for all grades (1994 to 2025), low sulfur (only 2007 to 2008, between about $2.38 and $4.71) and ultra-low sulfur (2007 to 2025). The all-grades and ultra-low-sulfur lines overlap after 2007 and peak at about $5.81 in June 2022."
 weekly_gas|> 
   filter(fuel == "diesel") |> 
-  ggplot( aes(x=date, y=price, color=grade)) +
-    geom_line() + 
+  ggplot( aes(x=date, y=price)) +
+    geom_line(color = "#734E30") + 
     facet_wrap(~grade) + 
-    labs(title = "Prices for Diesel by Grade")
+    scale_y_continuous(labels = scales::dollar) +
+    labs(title = "Prices for Diesel by Grade",
+         x = "Year", y = "Average retail price (dollars per gallon)")
 ```
 
+@fig-diesel shows that after 2007, the all-grades diesel price is nearly identical to ultra-low-sulfur diesel which is because it became the standard on-highway diesel fuel.
+
+<!--
 ```{r}
 weekly_gas |> 
   filter(fuel == "gasoline") |> 
@@ -95,20 +120,42 @@ weekly_gas |>
     labs(
     title = "Prices by Formulation", x = "Date", y= "Price",  color = "Formulation" )
 ```
+-->
 
+## Price Distribution
+After seeing how prices changed over time, I wanted to compare how spread out weekly prices have been for each fuel, which shows how much prices have varied over the whole period.
 
-### Price Distribution
-After establishing ___, I wanted to further explore average price distribution by fuel type. This histogram displays the price volatility, showing that gasoline was much more volatile than diesel. explain more
 ```{r}
+#| label: fig-hist
+#| fig-cap: "Distribution of average weekly U.S. prices for gasoline (1993–2025) and diesel (1994–2025), all grades."
+#| fig-alt: "Overlapping histograms of weekly average prices per gallon for gasoline and diesel. Both have a tall cluster between about $1 and $1.50 from the 1990s, and a wide spread from about $2 to $4.50. Diesel's distribution stretches further to the right, up to about $5.81, while gasoline's tops out around $5.11."
 ggplot(weekly_gas, aes(x=price, fill = fct_relevel(fuel, "gasoline", "diesel"))) +
     geom_histogram(binwidth = 0.1) + 
-    labs(title = "Distribution of Price Changes by Fuel", fill = "Fuel")
+    scale_fill_manual(values = c("gasoline" = "#8F9E8B", "diesel" = "#734E30"),
+                      labels = c("Gasoline", "Diesel")) +
+    scale_x_continuous(labels = scales::dollar) +
+    labs(title = "Distribution of Weekly Fuel Prices",
+        x = "Average retail price (dollars per gallon)",
+        y = "Number of weeks", fill = "Fuel")
 ```
 
-Looking more closely at distribution of price changes by grade, we can see that while diesel had a higher median price for both grades, its price spread/distribution was much smaller than the different gasoline grades. Every gasoline grade had large price distributions and ranges, with max prices reaching the levels of diesel, though the lowest prices being over a dollar less than diesel prices.
+@fig-hist shows that diesel prices were slightly more spread out than gasoline prices, with the standard deviation of weekly diesel prices being about \$1.13, compared with about \$0.95 for gasoline. 
+
+I also compare each grade side by side, to see how similar the behavior of each grade is.
+
 ```{r}
-ggplot(weekly_gas, aes(x=price, color = grade)) +
-    geom_boxplot() + 
-    facet_wrap(~fuel) +
-    labs(title = "Distribution of Price Changes by Grade")
+#| label: fig-box
+#| fig-cap: "Distribution of weekly U.S. fuel prices by grade, February 2007–June 2025 (the period when diesel grade data is available)."
+#| fig-alt: "Box plots of weekly prices per gallon from 2007 to 2025, split into a diesel panel and a gasoline panel, with one box per grade. Diesel grades have medians around $3.20 to $3.30. Gasoline medians range from about $2.99 for regular to about $3.41 for premium. Gasoline grades have lower minimums, around $1.60 to $1.80, compared with about $2 for diesel, and premium gasoline reaches the highest maximum at about $6.06."
+weekly_gas |>
+  filter(date >= as.Date("2007-02-05"),               # same period for both fuels
+         formulation == "all" | is.na(formulation)) |> # avoid counting weeks twice
+  ggplot(aes(x = price, y = grade)) +
+    geom_boxplot(fill = "#D7C9B6", color = "#734E30") +
+    facet_wrap(~ fuel, scales = "free_y") +
+    scale_x_continuous(labels = scales::dollar) +
+    labs(title = "Distribution of Fuel Prices by Grade, 2007–2025",
+       x = "Average retail price (dollars per gallon)", y = NULL)
 ```
+
+To compare grades fairly, @fig-box only uses weeks from February 2007 onward, when diesel grade data begins. Over this period, diesel's median price (about \$3.28) was higher than regular and midgrade gasoline but lower than premium. Gasoline grades had lower minimum prices than diesel, while premium gasoline reached the highest price of any grade, about \$6.06.
