@@ -29,9 +29,4 @@ theme_japandi <- function(base_size = 12) {
     )
 }
 
-
 theme_set(theme_japandi())
-
-# Shortcuts for discrete color / fill scales
-scale_fill_japandi  <- function(...) scale_fill_manual(values = unname(japandi_colors), ...)
-scale_color_japandi <- function(...) scale_color_manual(values = unname(japandi_colors), ...)

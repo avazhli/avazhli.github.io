@@ -46,10 +46,14 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-d31a0c91b01e363be7b7a36e602e2c70.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-d2b3f0e5d236ad8bd215bc499fbf5549.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-1532bdea07738e1c238258272b4a7954.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-d2b3f0e5d236ad8bd215bc499fbf5549.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -82,7 +86,177 @@ ul.task-list li input[type="checkbox"] {
 <link rel="stylesheet" href="styles.css">
 </head>
 
-<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -102,40 +276,49 @@ ul.task-list li input[type="checkbox"] {
     <a class="nav-link" href="./index.html"> 
 <span class="menu-text">Home</span></a>
   </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./about.html"> 
+<span class="menu-text">About</span></a>
+  </li>  
   <li class="nav-item dropdown ">
     <a class="nav-link dropdown-toggle" href="#" id="nav-menu-data-viz" role="link" data-bs-toggle="dropdown" aria-expanded="false">
  <span class="menu-text">Data Viz</span>
     </a>
     <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="nav-menu-data-viz">    
         <li>
-    <a class="dropdown-item" href="./nsf.html">
- <span class="dropdown-text">NSF Grants</span></a>
+    <a class="dropdown-item" href="./tx2026.html">
+ <span class="dropdown-text">Texas 2026 Midterms</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="./gas.html">
- <span class="dropdown-text">U.S. Gas Prices</span></a>
+    <a class="dropdown-item" href="./traffic.html">
+ <span class="dropdown-text">Traffic Stop Analysis</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./nsf.html">
+ <span class="dropdown-text">NSF Grants</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="./obama.html">
  <span class="dropdown-text">Obama Tweets</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="./tx2026.html">
- <span class="dropdown-text">Texas 2026 Midterms</span></a>
+    <a class="dropdown-item" href="./gas.html">
+ <span class="dropdown-text">U.S. Gas Prices</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="./ethics.html">
  <span class="dropdown-text">Ethics: Data and Power</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="./traffic.html">
- <span class="dropdown-text">Traffic Stop Analysis</span></a>
+    <a class="dropdown-item" href="./ds002final.html">
+ <span class="dropdown-text">DS 002 Final Presentation</span></a>
   </li>  
     </ul>
   </li>
 </ul>
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
 </div>
             <div id="quarto-search" class="" title="Search"></div>
       </div> <!-- /container-fluid -->
@@ -150,19 +333,18 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#convenience-and-control-in-facial-recognition-technology" id="toc-convenience-and-control-in-facial-recognition-technology" class="nav-link active" data-scroll-target="#convenience-and-control-in-facial-recognition-technology">Convenience and Control in Facial Recognition Technology</a>
-  <ul class="collapse">
+  <li><a href="#facial-recognition-technology-evaluation" id="toc-facial-recognition-technology-evaluation" class="nav-link active" data-scroll-target="#facial-recognition-technology-evaluation">Facial Recognition Technology Evaluation</a></li>
   <li><a href="#informed-consent-and-data-sourcing" id="toc-informed-consent-and-data-sourcing" class="nav-link" data-scroll-target="#informed-consent-and-data-sourcing">Informed Consent and Data Sourcing</a></li>
   <li><a href="#unintended-data-use" id="toc-unintended-data-use" class="nav-link" data-scroll-target="#unintended-data-use">Unintended Data Use</a></li>
   <li><a href="#representativeness-and-racial-categorization" id="toc-representativeness-and-racial-categorization" class="nav-link" data-scroll-target="#representativeness-and-racial-categorization">Representativeness and Racial Categorization</a></li>
-  <li><a href="#data-values-manifesto-recognizing-and-mitigating-bias-in-data" id="toc-data-values-manifesto-recognizing-and-mitigating-bias-in-data" class="nav-link" data-scroll-target="#data-values-manifesto-recognizing-and-mitigating-bias-in-data">Data Values Manifesto: Recognizing and Mitigating Bias in Data</a></li>
+  <li><a href="#data-values-manifesto" id="toc-data-values-manifesto" class="nav-link" data-scroll-target="#data-values-manifesto">Data Values Manifesto</a></li>
   <li><a href="#why-it-matters-benefits-harms-power" id="toc-why-it-matters-benefits-harms-power" class="nav-link" data-scroll-target="#why-it-matters-benefits-harms-power">Why It Matters: Benefits, Harms, Power</a></li>
-  </ul></li>
   </ul>
 </nav>
     </div>
 <!-- main -->
 <main class="content column-page-left" id="quarto-document-content" tabindex="-1">
+
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
@@ -200,40 +382,46 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
+<section id="facial-recognition-technology-evaluation" class="level2">
+<h2 class="anchored" data-anchor-id="facial-recognition-technology-evaluation">Facial Recognition Technology Evaluation</h2>
+<p>Facial recognition technology, initially restricted to military and law enforcement surveillance, has quickly expanded into everyday consumer applications (Toft Djanegara 2023, 46). From airport trusted traveler programs to simply unlocking your phone, these biometric systems often rely on machine learning models and neural networks trained on millions of facial images to map facial geometries, classify demographic traits, and recognize individuals across different environments (43, 45, 51-52). The need for massive image databases in both the development and testing of facial recognition systems raises ethical dilemmas about how facial images are sourced and how the resulting systems are deployed.</p>
+<p>The Department of Defense launched the FERET program in 1993 to evaluate facial recognition algorithms (Toft Djanegara 2023, 44), and by 2002 the responsibilities were transferred to the National Institute of Standards and Technology (NIST), where facial recognition became increasingly regarded as a commercial product rather than a defense technology (46). Models learn from millions of images (45), and the quality and diversity of those images shape how well they perform. This case study examines the Facial Recognition Technology Evaluation (FRTE), the “gold-standard” national benchmark test administered by the NIST to evaluate commercial facial recognition algorithms. Developers submit their algorithms; NIST tests them on images the developers never see; then the algorithms are ranked, and companies advertise their rankings (42, 46). Dr.&nbsp;Nina Toft Djanegara explains how the benchmark datasets were created using unconsented visa application photos and border detainee mugshots. Joy Buolamwini and Timnit Gebru (2018) and Simone Browne (2010) on bias in facial analysis and the racialization of biometric surveillance add a more theoretical and critical lens to analyze the case. The dilemma is that making the FRTE benchmark test fairer across groups relied on photos of people who never agreed to take part (50-51).</p>
+</section>
+<section id="informed-consent-and-data-sourcing" class="level2">
+<h2 class="anchored" data-anchor-id="informed-consent-and-data-sourcing">Informed Consent and Data Sourcing</h2>
+<p>Informed consent requires data subjects to fully understand how their personal information will be collected and used, and to have the autonomy to opt in or out. Toft Djanegara explains that the initial FERET dataset included 1,199 volunteers who explicitly consented to being photographed (45). However, as the technology rapidly developed and after NIST took over in 2002, new images were needed to better evaluate the programs. NIST replaced FERET with the HCInt dataset, composed of 121,589 Mexican visa application photos from the U.S. Department of State, submitted for visa obtainment purposes (46). These applicants never agreed to participate, and they had no real choice in the matter, since declining to submit a photo means not receiving a visa. Photos of applicants whose visas were denied also remain in government databases indefinitely (51). Toft Djanegara argues that because the border regime is coercive, ordinary privacy and consent conventions do not protect visa applicants (52). Even applicants who willingly submitted a photo could not consent to a use that did not yet exist. As facial recognition programs continue to improve and new images are needed, NIST continues to draw data from readily available, pre-existing government databases, disproportionately using the faces of immigrants (49). The FRTE now includes 6.2 million global visa photos and Central American border detainee mugshots (49). By 2019, three of the four datasets in its demographic evaluation were tied to immigration or borders (51).</p>
+<p>The nonconsensual process of capturing data is not limited to NIST. Toft Djanegara finds that commercial firms such as Clearview AI and Everalbum have also trained law enforcement and military models on billions of personal photos scraped from online platforms without users’ awareness. Clearview AI had scraped about 20 billion photographs by April 2022 (60), and Everalbum used photos from users of a “free” photo app to improve its recognition technology (55).</p>
+<p>Across these examples, the people whose faces the facial recognition systems rely on are rarely informed or given a choice. For non-citizens in particular, Toft Djanegara describes a tension in which their digitized “data body,” created through mandatory photographs and identification by the state, continues to circulate, even when their physical body is denied entry. Visa applicants could not have consented to the use of their photos by the FRTE, because this use did not even exist at the time.</p>
+</section>
+<section id="unintended-data-use" class="level2">
+<h2 class="anchored" data-anchor-id="unintended-data-use">Unintended Data Use</h2>
+<p>Beyond how the data was obtained, the ways data is extracted from its original context and put to new uses create further ethical concerns. “Function creep,” as Toft Djanegara explains, occurs when data gathered for a specific purpose is repurposed for broader applications (2023, 51). In the FRTE, photographs submitted strictly for visa verification and bureaucratic processing were repurposed by NIST to create evaluation benchmarks that rank commercial facial recognition algorithms. Companies then advertise those rankings to market their systems to government agencies and airports (2023, 42-43). NIST also used border detainee photos to fulfill a new need, testing whether recognition algorithms could work on poor-quality images, such as grainy surveillance footage (59). Evaluators found the result promising, with the best algorithm failing in only 11.3% of searches (59).</p>
+<p>The harm is specific. Applicants’ images stay in government databases even after a visa is denied, and the person never learns of it (51-52). Toft Djanegara describes the data as crossing borders while the person cannot (51), also noting that privacy rights are tied to citizenship, leaving non-citizens little recourse (forthcoming, 24). Toft Djanegara conceptualizes the reuse of visa photos as “imperial recycling,” in which state agencies extract value from data of marginalized non-citizens left over from earlier projects for new purposes (forthcoming, 24). Browne similarly describes an “identity-industrial complex,” in which body data and identification management are monetized while the people they belong to are denied ownership of their own data (Browne 2010, 133). The original purpose of the photos, verifying one applicant’s identity, has become a means of testing technologies that identify and sort others. Because developers tend to choose models that perform well on these benchmarks (61-62), the photos shape the technology even though they are used only for testing. The costs fall on non-citizens whose images were taken without their knowledge, while private companies and the state benefit.</p>
+</section>
+<section id="representativeness-and-racial-categorization" class="level2">
+<h2 class="anchored" data-anchor-id="representativeness-and-racial-categorization">Representativeness and Racial Categorization</h2>
+<p>Another question considers who was measured, and whether those individuals are representative of the people to whom the algorithm will be applied. Dataset representativeness requires data to reflect real-world populations accurately in order to prevent biased performance. Toft Djanegara explains that the early FRTE datasets lacked diversity, so to remedy this, NIST turned to more databases of “non-white” individuals. U.S. government immigrant photo databases were especially valuable because they were explicitly labeled with important details about the subjects. But the need for more “diverse” data does not have a simple solution, because the race and ethnicity labels themselves are unstable.</p>
+<p>Race is a social category that an algorithm cannot measure directly. Some visual traits vary across groups, but they do not define racial categories (Toft Djanegara forthcoming, 18). Few image datasets are labeled by race, so evaluators rely on stand-ins. Buolamwini and Gebru (2018), whose images also lacked race labels, used skin type. NIST’s visa photos were labeled with country of origin, so when NIST reported in 2019 that most models are less accurate for some demographic groups (Toft Djanegara 2023, 50), it used nationality as a stand-in for race (Toft Djanegara forthcoming, 19). These labels are used to report test results by group, not as an input to the recognition model itself.</p>
+<p>Nationality is a poor stand-in because the same skin type can appear in very different countries, and a single country contains people across the skin-type range (Toft Djanegara forthcoming, 19). Toft Djanegara argues that choosing racial proxies reifies or reconstructs racial categories, and that NIST’s use of nationality assumes racial homogeneity within national borders (19).</p>
+<p>More diverse data plausibly improves accuracy for underrepresented groups, so the goal itself is reasonable. The difficulties lie in how the images were obtained, without the subjects’ consent, and in the categories used to define “diversity,” which are imprecise and constructed.</p>
+</section>
+<section id="data-values-manifesto" class="level2">
+<h2 class="anchored" data-anchor-id="data-values-manifesto">Data Values Manifesto</h2>
+<p>The Data Values and Principles manifesto emphasizes the ability to “recognize and mitigate bias in ourselves and in the data we use” and to “protect the privacy and security of individuals represented in our data.” NIST’s 2019 approach to creating its evaluation datasets advanced the first value while conflicting with the second; the diverse images it relied on came from people who never agreed to take part (Toft Djanegara 2023, 49-51).</p>
+<p>Recognizing bias requires data teams to acknowledge that a model reflects the data it was built from. Browne describes a “white prototypicality” embedded in facial recognition software, in which whiteness is made normative (Browne 2010, 133). Camera sensors and software are often optimized for lighter skin, producing errors as algorithms struggle to parse darker skin, irises, or certain Asian features (Browne 2010, 136). Buolamwini and Gebru measure this effect by evaluating commercial classifiers on their Pilot Parliaments Benchmark (PPB), finding higher error rates for female subjects and darker-skinned subjects, with error rates up to almost 35% for darker-skinned females compared to 0.0% to 0.8% for lighter-skinned males. The cost of that bias is concrete. Faulty matches have contributed to the wrongful arrests of Black people (Toft Djanegara forthcoming, 18, citing the ACLU).</p>
+<p>The question then becomes: how do we attempt to mitigate these biases? The industry’s answer is to include more diverse datasets (Toft Djanegara 2023, 50); however, it is important to consider whose photos are being used and how they are collected. Toft Djanegara critiques NIST’s approach, describing a logic of accumulation in which adding more data is assumed to overcome inaccuracy and bias (51), and in which organizers regarded the State Department’s visa photos as raw data “ripe for extraction” (47). More diverse images plausibly improve how well bias can be measured, so NIST’s approach did advance the first value. The cost is that the people who supplied those images had no say in how they were used.</p>
+</section>
+<section id="why-it-matters-benefits-harms-power" class="level2">
+<h2 class="anchored" data-anchor-id="why-it-matters-benefits-harms-power">Why It Matters: Benefits, Harms, Power</h2>
+<p>In evaluating the FRTE, I think it is important to consider the manifesto’s value of “use data to improve life for our users, customers, organizations, and communities.” The incorporation of biometric technologies into everyday applications raises tensions between convenience, privacy, control, and power. These technologies may seem to make our lives more convenient, but at what cost, and at whose convenience?</p>
+<p>Commercial technology vendors and the state benefit both financially and operationally. Companies use government benchmark rankings like NIST’s FRTE to secure lucrative government contracts, converting captured and repurposed human data into profit and increased state power. NEC, which ranked first in 2019, performs facial recognition for U.S. Customs and Border Protection, and IDEMIA’s trade show booth advertised both its top ranking and its TSA contract (Toft Djanegara 2023, 42-43). NIST benefits as well, because it sets the standard that vendors worldwide must meet (Toft Djanegara forthcoming, 25).</p>
+<p>However, the burden falls on others. Visa applicants and border detainees have their images kept without their knowledge, and the photos of denied applicants remain in government databases indefinitely (Toft Djanegara 2023, 51-52). People with darker skin, especially women, bear the cost of biased systems (Buolamwini and Gebru, 2018). These ethical violations in the data used to train and test facial recognition programs are driven by a combination of commercial profit and state surveillance power. As we continue to incorporate these technologies into our lives, it is important to continue to consider the ethical implications and trade-offs.</p>
 <section id="references" class="level4">
 <h4 class="anchored" data-anchor-id="references">References</h4>
 <p>Browne, Simone. 2010. <a href="https://drive.google.com/file/d/1N7PYhPfKG7O7DvO9Tcc3vOAP1x4XtIkg/view?usp=sharing">“Digital Epidermalization: Race, Identity and Biometrics.”</a> Critical Sociology 36 (1): 131–50.</p>
 <p>Buolamwini, Joy, and Timnit Gebru. 2018. <a href="https://proceedings.mlr.press/v81/buolamwini18a.html">“Gender Shades: Intersectional Accuracy Disparities in Commercial Gender Classification.”</a> Proceedings of Machine Learning Research 81: 77-91.</p>
-<p>Toft Djanegara, Nina. Forthcoming. <a href="https://drive.google.com/file/d/1X0pbOuvOMHvVqqLtcmZI6IzXHFNiww17/view?usp=sharing">“Chapter 3: Face in the Crowd: Image Databases and the Visual Ideology of Facial Recognition.”</a> In The Face of the Othered. Stanford University Press.</p>
-</section>
-<section id="convenience-and-control-in-facial-recognition-technology" class="level2">
-<h2 class="anchored" data-anchor-id="convenience-and-control-in-facial-recognition-technology">Convenience and Control in Facial Recognition Technology</h2>
-<p>Facial recognition technology, initially restricted to military and law enforcement surveillance, has quickly expanded into everyday consumer applications, from airport trusted traveler programs to simply unlocking your phone. These biometric systems often rely on machine learning models and neural networks trained on millions of facial images to map facial geometries, classify demographic traits, and recognize individuals across different environments. Their performance depends heavily on the quality, lighting, and demographic composition of the datasets used to train and test them. The need for massive image databases introduces ethical dilemmas, both in how the countless facial images are sourced and in the deployment of the resulting systems.</p>
-<p>To begin to examine these issues, this case study focuses on the Facial Recognition Technology Evaluation (FRTE), the “gold-standard” national benchmark test administered by the National Institute of Standards and Technology (NIST) to evaluate commercial facial recognition algorithms. Dr.&nbsp;Nina Toft Djanegara explains how the benchmark datasets were created using unconsented visa application photos and border detainee mugshots. I then use Joy Buolamwini and Timnit Gebru (2018) and Simone Browne (2010) on bias in facial analysis and the racialization of biometric surveillance as a more theoretical and critical lens to analyze the case.</p>
-<section id="informed-consent-and-data-sourcing" class="level3">
-<h3 class="anchored" data-anchor-id="informed-consent-and-data-sourcing">Informed Consent and Data Sourcing</h3>
-<p>Informed consent requires data subjects to fully understand how their personal information will be collected and used, and to have the autonomy to opt in or out. Toft Djanegara explains that the initial FRTE dataset included around 1,200 volunteers who explicitly consented to being photographed. However, as the technology rapidly developed, NIST needed new images to better evaluate the programs and replaced the initial dataset with the HCInt dataset, composed of 121,589 Mexican visa application photos from the U.S. Department of State. These applicants never agreed to participate, and they had no real choice in the matter, since declining to submit a photo means not receiving a visa. As facial recognition programs continue to improve and new images are needed, NIST continues to draw data from readily available, pre-existing government databases, disproportionately using the faces of immigrants. The FRTE now includes 6.2 million global visa photos and Central American border detainee mugshots.</p>
-<p>This process of capturing data is not limited to NIST. Toft Djanegara finds that commercial firms such as Clearview AI and Everalbum have also trained law enforcement and military models on billions of personal photos scraped from online platforms without users’ awareness. Across these examples, the people whose faces the facial recognition systems rely on are rarely informed or given a choice. For non-citizens in particular, Toft Djanegara describes a tension in which their digitized “data body,” created through mandatory photographs and identification by the state, continues to circulate, even when their physical body is denied entry.</p>
-</section>
-<section id="unintended-data-use" class="level3">
-<h3 class="anchored" data-anchor-id="unintended-data-use">Unintended Data Use</h3>
-<p>Beyond how the data was obtained, the ways data is extracted from its original context and put to new uses create further ethical concerns. “Function creep,” as Toft Djanegara explains, occurs when data gathered for a specific purpose is repurposed for broader applications. In this case, photographs submitted strictly for visa document verification and bureaucratic processing were repurposed by NIST to create evaluation benchmarks that rank commercial facial recognition algorithms. These rankings and scores are then used by private companies to win government contracts to develop and implement systems to identify others.</p>
-<p>Toft Djanegara conceptualizes this as “imperial recycling,” in which state agencies extract value from marginalized non-citizens whose data remains on government servers at the state’s discretion, even if their visa applications are declined. Browne similarly describes an “identity-industrial complex,” in which body data and identification management are monetized while the people they belong to are denied ownership of their own data. The harm, then, extends beyond the initial collection of data; the uses of the data afterward have their own consequences. The data has been repurposed for facial recognition technologies that are used to identify, sort, and control bodies. The original purpose, verifying one applicant’s identity, has ironically become the foundation for a new technology that sorts and identifies others, at the expense of the non-citizens whose images were taken without their knowledge and to the benefit of private corporations and the state.</p>
-</section>
-<section id="representativeness-and-racial-categorization" class="level3">
-<h3 class="anchored" data-anchor-id="representativeness-and-racial-categorization">Representativeness and Racial Categorization</h3>
-<p>Another question considers who was measured, and whether those individuals are representative of the people to whom the algorithm will be applied. Dataset representativeness requires data to reflect real-world populations accurately in order to prevent biased performance. Toft Djanegara explains that the early FRTE datasets lacked diversity, so to remedy this, NIST turned to more databases of “non-white” individuals. U.S. government immigrant photo databases were especially valuable because they were explicitly labeled with important details about the subjects. But a need for more “diverse” data does not have a simple solution, because the race and ethnicity labels themselves are unstable.</p>
-<p>Race, as a social construct, is not something algorithms can directly measure. While there may be some phenotypic commonality within racial groups, there is no clear way to characterize and define these categories. NIST’s datasets equated nationality and race, using skin pigmentation and nationality as proxies. Toft Djanegara explains that in doing so, the creators of these technologies are in effect reifying racial categories and assuming racial homogeneity within national boundaries. The representativeness of a dataset is important; however, achieving it is complicated, because beyond the challenge of obtaining the data consensually, the categories used to define “diversity” are themselves imprecise and constructed.</p>
-</section>
-<section id="data-values-manifesto-recognizing-and-mitigating-bias-in-data" class="level3">
-<h3 class="anchored" data-anchor-id="data-values-manifesto-recognizing-and-mitigating-bias-in-data">Data Values Manifesto: Recognizing and Mitigating Bias in Data</h3>
-<p>One of the values in the Data Values and Principles manifesto is to “recognize and mitigate bias in ourselves and in the data we use.” This requires data teams to acknowledge that algorithms reflect the biases of the creators and to actively work to address them through the data used and the systemic design. Browne describes a “white prototypicality” embedded in facial recognition software, where whiteness is made normative. Camera sensors and software are often optimized for lighter skin, producing errors as algorithms struggle to parse darker skin, irises, or certain Asian features. Buolamwini and Gebru measure this effect by evaluating commercial classifiers on their Pilot Parliaments Benchmark (PPB), finding higher error rates for female subjects and darker-skinned subjects, with error rates up to almost 35% for darker-skinned females compared to 0.0% to 0.8% for lighter-skinned males.</p>
-<p>The question then becomes: how do we attempt to mitigate these biases? One argument is to include more diverse datasets; however, it is important to consider whose photos are being used and how they are collected. Toft Djanegara critiques NIST’s approach of accumulating non-white immigrant photos, arguing that it treats human faces as extractable raw material, “faces in the wild,” and a commodity, rather than as people with a say in how their images are used. Mitigating bias this way seemingly undermines the manifesto’s goal, since the groups least accurately recognized are often the same ones whose data is taken without consent.</p>
-</section>
-<section id="why-it-matters-benefits-harms-power" class="level3">
-<h3 class="anchored" data-anchor-id="why-it-matters-benefits-harms-power">Why It Matters: Benefits, Harms, Power</h3>
-<p>In evaluating this technology, I think it is important to consider the manifesto’s value of “use data to improve life for our users, customers, organizations, and communities.” The incorporation of biometric technologies into everyday applications raises tensions between convenience, privacy, control, and power. These technologies may seem to make our lives more convenient, but at what cost, and at whose convenience?</p>
-<p>Commercial technology vendors and the state benefit both financially and operationally. Companies use government benchmark rankings like NIST’s FRTE to secure lucrative government contracts, converting captured and repurposed human data into profit and increased state power. Darker-skinned individuals, women, immigrants, and non-citizens bear a great portion of the burden in this case study. Not only is their data being harvested without their knowledge or choice, but they are being racialized and categorized in the effort to build and train these systems, becoming commodities that support the same systems later used to surveil and control their own communities. These ethical violations in the data used to train and test facial recognition programs are driven by a combination of commercial profit and state surveillance power. As we continue to incorporate these technologies into our lives, it is important to continue to consider the ethical implications and trade-offs.</p>
+<p>Toft Djanegara, Nina. Forthcoming. “Chapter 3: Face in the Crowd: Image Databases and the Visual Ideology of Facial Recognition.” In The Face of the Othered. Stanford University Press.</p>
+<p>Toft Djanegara, Nina Dewi. 2023. “Ghosts in the Machine.” Media-N 19 (1): 42-67.</p>
 
 
 </section>
@@ -242,6 +430,54 @@ ul.task-list li input[type="checkbox"] {
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
     const icon = "";
     const anchorJS = new window.AnchorJS();
     anchorJS.options = {
