@@ -44,8 +44,8 @@ nsf |>
     summarize(num_perday = n()) |> 
     ggplot(aes(x=termination_letter_date,
         y=num_perday)) +
-        geom_line() +
-        geom_point() +
+        geom_line(color = "#8B6F4E") +
+        geom_point(color = "#734E30") +
         labs(
             title = "NSF Grant Terminations Per Day",
             x = "Termination date",
@@ -81,7 +81,7 @@ nsf |>
     summarize(num = n()) |> 
     filter(num > 100) |> 
     ggplot(aes(x=num,y = fct_reorder(division, num)))+
-        geom_col(fill = "#c84545") +
+        geom_col(fill = "#8F9E8B") +
         labs(
             title = "NSF Grant Terminations by Division",
             subtitle = "Divisions with over 100 terminations",
@@ -105,7 +105,7 @@ nsf |>
     arrange(desc(num)) |> 
     slice_head(n = 4) |> 
     ggplot(aes(x=num,y = fct_reorder(directorate, num)))+
-        geom_col(fill = "#c84545") +
+        geom_col(fill = "#8B6F4E") +
         labs(
             title = "NSF Grant Terminations by Directorate",
             subtitle = "the NSF organization that administered the grant ",
@@ -122,12 +122,14 @@ NSF funds research through several award types. A standard grant provides all it
 #| label: fig-awardtype
 #| fig-cap: "Share of terminated NSF grants by award type."
 #| fig-alt: "Pie chart of terminated grants by award type. Standard grants make up about 64 percent and continuing grants about 32 percent. Cooperative agreements, fellowship awards and interagency agreements together make up the remaining 4 percent."
+#| dev.args: !expr list(bg = "#F2EFE9")
 nsf |> 
     group_by(award_type) |> 
     summarize(num_term = n()) |> 
     mutate(perc = num_term/sum(num_term)) |> 
     ggplot(aes(x="",y = num_term, fill = award_type)) +
         geom_col() +
+        scale_fill_manual(values = c("#8B6F4E", "#C28E7A", "#464831", "#D7C9B6", "#8F9E8B")) +
         coord_polar(theta = "y") +
         labs(
             title = "NSF Terminations by Award Type",
@@ -135,7 +137,7 @@ nsf |>
         ) + theme_void() +
     theme(
         plot.background = element_rect(fill = "#F2EFE9", color = NA),  # same ivory as other plots
-        plot.margin     = margin(12, 12, 12, 12),                      # same padding as other plots
+        #plot.margin     = margin(12, 12, 12, 12),                      # same padding as other plots
         text            = element_text(color = "#3A3A3A")              # same text color
     )
 ```
@@ -158,7 +160,7 @@ org_dollar <- nsf |>
   )
 
 ggplot(org_dollar, aes(x = n_terminations, y = total_dollars)) +
-  geom_point(alpha = 0.6, color = "#2c7fb8") +
+  geom_point(alpha = 0.6, color = "#734E30") +
   scale_x_log10() +
   scale_y_log10(labels = scales::label_dollar(scale = 1e-6, suffix = "M")) +
   labs(
@@ -187,7 +189,7 @@ top_orgs <- nsf |>
   slice_head(n = 15)
 
 ggplot(top_orgs, aes(x = total_dollars, y = fct_reorder(org_name, total_dollars))) +
-  geom_col(fill = "#d95f0e") +
+  geom_col(fill = "#8F9E8B") +
   scale_x_continuous(labels = scales::label_dollar(scale = 1e-6, suffix = "M")) +
   labs(
     title = "Organizations with the most NSF funding terminated",
@@ -217,7 +219,7 @@ nsf |>
     arrange(desc(num)) |> 
     slice_head(n = 16) |> 
     ggplot(aes(x=num,y = fct_reorder(org_state, num)))+
-        geom_col(fill = "#2c7fb8") +
+        geom_col(fill = "#8B6F4E") +
         labs(
             title = "NSF Grant Terminations by State",
             subtitle = "Top 16 States",
@@ -245,6 +247,8 @@ ggplot(cruz_states, aes(x = n_terminations,
                        y = fct_reorder(org_state, total),
                        fill = in_cruz_list))+
         geom_col() +
+        scale_fill_manual(values = c(`TRUE` = "#734E30", `FALSE` = "#D7C9B6"),
+                  labels = c(`TRUE` = "Yes", `FALSE` = "No")) +
         labs(
             title = "NSF Terminations by State Against Cruz's List",
             subtitle = "Top 16 States",
@@ -263,7 +267,8 @@ nsf |>
     group_by(in_cruz_list) |> 
     summarize(num = n()) |> 
     ggplot(aes(x=in_cruz_list, y=num, fill = in_cruz_list)) +
-        geom_col() +
+        geom_col(show.legend = FALSE) +
+        scale_fill_manual(values = c(`TRUE` = "#734E30", `FALSE` = "#D7C9B6")) +
         geom_text(aes(label=num), vjust = -0.2) +
         labs(title = "Grant Terminations on Cruz's List", x = "On Cruz's List", y = "Number of Grants Terminated", fill = "Cruz's List") 
 ```
