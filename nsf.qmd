@@ -1,23 +1,31 @@
 ---
 title: "NSF Grant Terminations"
-description: Analysis of NSF grants terminated by the Trump Administration from TidyTuesday
+description: Analysis of NSF grants terminated by the Trump Administration from TidyTuesday data.
 author: Ava Li
 date: September 30, 2026
 date-modified: today
 format: html
 code-fold: true
+execute:
+  warning: false
+  message: false
 ---
 
-```{r,message=FALSE,warning=FALSE}
-#| echo: false
+```{r}
+#| label: setup
+#| include: false
 library(tidyverse)
-library(openintro)
-source("theme_japandi.R")
+source("theme_japandi.R")    #site-wide plot theme and colors
 
 nsf_terminations <- readr::read_csv('https://raw.githubusercontent.com/rfordatascience/tidytuesday/main/data/2025/2025-05-06/nsf_terminations.csv')
 
 nsf <- nsf_terminations
 ```
+
+## Introduction
+This is one of two first exploratory attempts at using R to visualize data. In April 2025, the National Science Foundation (NSF), one of the main federal funders of scientific research and education, began terminating more than 1,000 active grants under the Trump administration. As these cuts were part of a larger wave of federal research grant terminations, I wanted to understand which fields,
+institutions and states were affected, which connects to my interests in public policy
+and economics. 
 
 ## The Data
 Retrieved from TidyTuesday:   
@@ -25,11 +33,12 @@ Retrieved from TidyTuesday:
 
 The dataset includes information on grants for scientific research and education projects from the U.S. National Science Foundation (NSF) that have been terminated by the Trump administration in 2025. The data was collected by Grant Watch through crowdsourcing from researchers and program administrators, as the administration has not released information on these terminations. 
 
-## Introduction
-This is one of two first exploratory attempts at using R to visualize data. I chose weekly National Science Foundation grant terminations because of its relevance to the current presidential administration and its invovlement in a greater __ of research grant terminations. I thought this would be timely topic to analyze and relevant to my majors in public policy and economics.
-
-I begin by exploring the number of grant terminations per day. The data includes two waves of grant terminatinos, with almost 400 terminations mid-April, and almost 700 terminations at the end of April, for a total of around 1,100 terminations.
+## When Were Grants Terminated?
+I begin by exploring the number of grant terminations that occurred per day.
 ```{r}
+#| label: fig-perday
+#| fig-cap: "Number of NSF grants terminated per termination-letter date, April 2025. Almost all terminations came in two waves, on April 18 and April 25."
+#| fig-alt: "Bar chart of NSF grant terminations by date in April 2025. There are two tall bars: 388 terminations on April 18 and 651 on April 25. April 21 and April 22 each have only one termination."
 nsf |> 
     group_by(termination_letter_date) |> 
     summarize(num_perday = n()) |> 
@@ -42,6 +51,8 @@ nsf |>
             x = "Termination date",
             y = "Number of terminated grants")
 ```
+
+@fig-perday shows that the terminations came in two waves, with almost 400 terminations in mid-April, and almost 700 terminations at the end of April, for a total of around 1,100 terminations.
 
 <!--
 ```{r}
@@ -58,8 +69,12 @@ nsf |>
 ```
 -->
 
-To see if there are specific areas in which these grant terminations were targeting, I looked into what divisions these grant terminations occurred in. Here are the top 3 divisions with grants terminated, each with over 100 terminations. It seems funding toward "research on learning in formal and informal settings" was disproportionately targeted, with around 230 terminations. "Social and economics sciences," followed by "equity for excellence in STEM" were both divisions also largely impacted. 
+## Which Research Areas Were Affected?
+To see whether the terminations were targeted towards specific areas of research, I looked into which NSF divisions these grant terminations occurred in. Here are the top 3 divisions with grants terminated, each with over 100 terminations.
 ```{r}
+#| label: fig-division
+#| fig-cap: "NSF divisions with more than 100 terminated grants."
+#| fig-alt: "Horizontal bar chart of the three NSF divisions with more than 100 terminated grants: Research on Learning in Formal and Informal Settings with 231, Social and Economic Sciences with 145, and Equity for Excellence in STEM with 111."
 nsf |> 
     filter(!is.na(division)) |> 
     group_by(division) |>
@@ -75,8 +90,14 @@ nsf |>
         ) 
 ```
 
-With these divisions in mind, I then looked at grant terminations by directorate, or the NSF organization that adminsitered the grant. The bar chart shows that over 400 grants were cut from the STEM Education directorate, followed by "Social, Behavioral, and Economic sciences" with over 250 cuts. Enginerring and Computer and Information Sicenece and Engineering each received around 100 terminations. 
+As @fig-division shows, funding toward Research on Learning in Formal and Informal Settings which funds research on how people learn science in and out of school, was hit hardest with 231 terminations, followed by Social and Economic Sciences (145) and Equity for Excellence in STEM (111).
+
+Each division belongs to a larger directorate, the part of NSF that oversees a broad
+field of science. Next, I compare terminations across directorates.
 ```{r}
+#| label: fig-directorate
+#| fig-cap: "The four NSF directorates with the most terminated grants."
+#| fig-alt: "Horizontal bar chart of terminated grants by NSF directorate. STEM Education had 416, Social, Behavioral and Economic Sciences had 266, Engineering had 94, and Computer and Information Science and Engineering had 85."
 nsf |> 
     filter(!is.na(directorate)) |> 
     group_by(directorate) |>
@@ -93,8 +114,14 @@ nsf |>
         ) 
 ```
 
-Looking at the award type of NSF terminations, we can see that around two-thirds of terminations involved standard grants, and almost a third of terminaitions were of continuing grants.
+@fig-directorate shows that the STEM Education directorate lost the most grants (416), followed by Social, Behavioral and Economic Sciences (266). Engineering and Computer and Information Science and Engineering each had fewer than 100 terminations.
+
+## What Kinds of Awards Were Terminated?
+NSF funds research through several award types. A standard grant provides all its funding up front, while a continuing grant is paid out in yearly installments. I compared the share of terminations by award type.
 ```{r}
+#| label: fig-awardtype
+#| fig-cap: "Share of terminated NSF grants by award type."
+#| fig-alt: "Pie chart of terminated grants by award type. Standard grants make up about 64 percent and continuing grants about 32 percent. Cooperative agreements, fellowship awards and interagency agreements together make up the remaining 4 percent."
 nsf |> 
     group_by(award_type) |> 
     summarize(num_term = n()) |> 
@@ -105,10 +132,23 @@ nsf |>
         labs(
             title = "NSF Terminations by Award Type",
             fill = "Award Type"
-        ) + theme_void()
+        ) + theme_void() +
+    theme(
+        plot.background = element_rect(fill = "#F2EFE9", color = NA),  # same ivory as other plots
+        plot.margin     = margin(12, 12, 12, 12),                      # same padding as other plots
+        text            = element_text(color = "#3A3A3A")              # same text color
+    )
 ```
 
+Looking at the award type of NSF terminations, we can see that around two-thirds (64%) of terminations involved standard grants, and almost a third (32%) of terminations were continuing grants.
+
+## Which Organizations Were Affected?
+Next, I compared how many grants each organization lost with the total dollars obligated to those grants.
+
 ```{r}
+#| label: fig-orgscatter
+#| fig-cap: "Number of terminated grants and total obligated dollars for each organization (both axes on a log scale). Each point is one organization."
+#| fig-alt: "Scatter plot with one point for each of 371 organizations, showing the number of terminated grants on the horizontal axis and total obligated dollars on the vertical axis, both on log scales. Most points sit at one terminated grant, with dollar totals ranging from about $10,000 to about $3.3 million. A small group of organizations on the right lost 10 to 24 grants each, totaling about $10 million to $17 million."
 org_dollar <- nsf |>
   filter(!is.na(org_name), !is.na(usaspending_obligated)) |>
   group_by(org_name) |>
@@ -128,8 +168,17 @@ ggplot(org_dollar, aes(x = n_terminations, y = total_dollars)) +
   ) 
 ```
 
-Looking more specifically at each organization that had grants terminated. We can see that a majority had 1 grant terminted, worth $10,000 to $5 million. A few organizations had ___ grants terminated, adding up to over $__ million of funding, likely causing massive impacts on these organzations' research work.
+@fig-orgscatter shows that just over half of the 371 organizations had only one grant
+terminated, worth between $10,000 and about $3.3 million. A few organizations lost
+multiple grants, such as Arizona State University losing 24 grants, and the University of Michigan and
+the University of Colorado Boulder each losing 22.
+
+To see which organizations were impacted the most, I ranked them by the total dollars obligated to their terminated grants.
+
 ```{r}
+#| label: fig-toporgs
+#| fig-cap: "The 15 organizations with the most obligated dollars in terminated NSF grants."
+#| fig-alt: "Horizontal bar chart of the 15 organizations with the most terminated NSF funding. The University of Colorado at Boulder is first with about $17.4 million, followed by Arizona State University with about $15.7 million and the University of California-Irvine with about $13.6 million. The 15th organization, Illinois Institute of Technology, lost about $6.2 million."
 top_orgs <- nsf |>
   filter(!is.na(org_name), !is.na(usaspending_obligated)) |>
   group_by(org_name) |>
@@ -147,8 +196,21 @@ ggplot(top_orgs, aes(x = total_dollars, y = fct_reorder(org_name, total_dollars)
   ) 
 ```
 
-To see which of these organizations were impacted the most, I sorted the organization names by those with the most NSF funding termindated. The data shows that University of Colorado Boulder, Arizona State University, and University of California-Irvine were among the top 3 organziations that lost the most funding. These top 15 organizations are all large research universities ?
+The data shows that University of Colorado Boulder (about $17.4 mil), Arizona State University (about $15.7 mil), and University of California-Irvine (about $13.6 mil) lost the most funding. Among the top 15, most are other large public research universities.
+
+## Which States Were Affected?
+Finally, I counted terminations by the state of the receiving organization.
 ```{r}
+#| label: fig-states
+#| fig-cap: "The 16 states (including Washington, D.C.) with the most terminated NSF grants."
+#| fig-alt: "Horizontal bar chart of terminated grants by state for the top 16. California has the most with 112, followed by Texas with 73 and New York with 69. Massachusetts has 51, and the remaining states range from 45 down to 30, with Washington, D.C. last at 30."
+top_states <- nsf |> 
+  filter(!is.na(org_state)) |> 
+  group_by(org_state) |> 
+  summarize(total = n()) |> 
+  arrange(desc(total)) |> 
+  slice_head(n=16)
+
 nsf |> 
     group_by(org_state) |> 
     summarize(num = n()) |> 
@@ -164,19 +226,15 @@ nsf |>
         )
 ```
 
-However, examining the terminations by state, we can see that California was disrporotionately impacted, with over 110 terminations, much gretaer than the next two states. Texas and New York both have around 70 terminatinos. 
-```{r}
-top_states <- nsf |> 
-  filter(!is.na(org_state)) |> 
-  group_by(org_state) |> 
-  summarize(total = n()) |> 
-  arrange(desc(total)) |> 
-  slice_head(n=16)
-```
+@fig-states shows that California had by far the most terminations (112), followed by
+Texas (73) and New York (69).
 
-The fact that California was the state with the leading number of terminiations seems to possibly be connected to political reasons of the current presidential adminstration being unaligned with their political ideology..? 
-One interesting variable in this data set was the Cruz List, meaning whether or not __ was on Republic Senator Ted Cruz's __ list. I thought this factor would make for an interesting way to examine the termination data, and see if there are any possible conjectures. Looking at the terminations by state again, we can see that most states had only half of their actual terminations appear on Cruz's list. 
+## Terminations and Senator Cruz's List
+One interesting variable in this data set was the Cruz List, meaning whether or not a terminated grant also appears on a list released by Senator Ted Cruz (R-Texas). In February 2025, Cruz, as chairman of the Senate Commerce Committee, released a database of more than 3,400 NSF grants awarded during the Biden administration, totaling over $2 billion, that his committee labeled as promoting diversity, equity and inclusion (DEI) or "neo-Marxist" ideas (U.S. Senate Committee on Commerce, Science, and Transportation, 2025) [1]. I thought this factor would make for an interesting way to examine the termination data, and see if there are any overlaps. 
 ```{r}
+#| label: fig-cruzstates
+#| fig-cap: "Terminated NSF grants in the top 16 states, split by whether each grant appears on Senator Cruz's list."
+#| fig-alt: "Stacked horizontal bar chart of terminated grants for the top 16 states, with each bar split into grants on Senator Cruz's list and grants not on it. In every state, between about 37 and 56 percent of terminated grants appear on the list. For example, 49 of California's 112 terminations are on the list."
 cruz_states <- nsf |>
   filter(!is.na(org_state)) |>
   group_by(org_state, in_cruz_list) |>
@@ -195,8 +253,12 @@ ggplot(cruz_states, aes(x = n_terminations,
         ) 
 ```
 
-Looking at these terminations altogether in aggregate, we can see that in fact a little less than half of actual terminations appeared on Cruz's List. This could mean ___, but also it is not a clear indication that ___. 
+Looking at the terminations by state again, we can see that among the top 16 states, between about 37% and 56% of terminated grants appeared on Cruz's list. 
+
 ```{r}
+#| label: fig-cruztotal
+#| fig-cap: "Total terminated NSF grants on and not on Senator Cruz's list."
+#| fig-alt: "Bar chart with two bars: 572 terminated grants were not on Senator Cruz's list and 469 were on it."
 nsf |> 
     group_by(in_cruz_list) |> 
     summarize(num = n()) |> 
@@ -205,6 +267,16 @@ nsf |>
         geom_text(aes(label=num), vjust = -0.2) +
         labs(title = "Grant Terminations on Cruz's List", x = "On Cruz's List", y = "Number of Grants Terminated", fill = "Cruz's List") 
 ```
+
+Looking at all the terminations together, we can see that in fact a little less than half of actual terminations appeared on Cruz's List -- 469 of the 1041 terminated grants (about 45%) appeared on Cruz's list. This overlap is large, which suggests the list and the terminations could havve targeted similar
+kinds of research, but more than half of the terminated grants were not on the list,
+so the list alone does not explain which grants were cut.
+
+
+[1] U.S. Senate Committee on Commerce, Science, and Transportation. (2025, February 11).
+*Cruz-led investigation uncovers \$2 billion in woke DEI grants at NSF, releases full
+database* [Press release].
+<https://www.commerce.senate.gov/2025/2/cruz-led-investigation-uncovers-2-billion-in-woke-dei-grants-at-nsf-releases-full-database>
 <!--
 ```{r}
 nsf |> 

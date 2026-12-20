@@ -8,7 +8,7 @@
 
 <meta name="author" content="Ava Li">
 <meta name="dcterms.date" content="2026-09-30">
-<meta name="description" content="Analysis of NSF grants terminated by the Trump Administration from TidyTuesday">
+<meta name="description" content="Analysis of NSF grants terminated by the Trump Administration from TidyTuesday data.">
 
 <title>NSF Grant Terminations – Ava Li</title>
 <style>
@@ -368,8 +368,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#the-data" id="toc-the-data" class="nav-link active" data-scroll-target="#the-data">The Data</a></li>
-  <li><a href="#introduction" id="toc-introduction" class="nav-link" data-scroll-target="#introduction">Introduction</a></li>
+  <li><a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction">Introduction</a></li>
+  <li><a href="#the-data" id="toc-the-data" class="nav-link" data-scroll-target="#the-data">The Data</a></li>
+  <li><a href="#when-were-grants-terminated" id="toc-when-were-grants-terminated" class="nav-link" data-scroll-target="#when-were-grants-terminated">When Were Grants Terminated?</a></li>
+  <li><a href="#which-research-areas-were-affected" id="toc-which-research-areas-were-affected" class="nav-link" data-scroll-target="#which-research-areas-were-affected">Which Research Areas Were Affected?</a></li>
+  <li><a href="#what-kinds-of-awards-were-terminated" id="toc-what-kinds-of-awards-were-terminated" class="nav-link" data-scroll-target="#what-kinds-of-awards-were-terminated">What Kinds of Awards Were Terminated?</a></li>
+  <li><a href="#which-organizations-were-affected" id="toc-which-organizations-were-affected" class="nav-link" data-scroll-target="#which-organizations-were-affected">Which Organizations Were Affected?</a></li>
+  <li><a href="#which-states-were-affected" id="toc-which-states-were-affected" class="nav-link" data-scroll-target="#which-states-were-affected">Which States Were Affected?</a></li>
+  <li><a href="#terminations-and-senator-cruzs-list" id="toc-terminations-and-senator-cruzs-list" class="nav-link" data-scroll-target="#terminations-and-senator-cruzs-list">Terminations and Senator Cruz’s List</a></li>
   </ul>
 </nav>
     </div>
@@ -384,7 +390,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <div>
   <div class="description">
-    Analysis of NSF grants terminated by the Trump Administration from TidyTuesday
+    Analysis of NSF grants terminated by the Trump Administration from TidyTuesday data.
   </div>
 </div>
 
@@ -419,16 +425,19 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
+<section id="introduction" class="level2">
+<h2 class="anchored" data-anchor-id="introduction">Introduction</h2>
+<p>This is one of two first exploratory attempts at using R to visualize data. In April 2025, the National Science Foundation (NSF), one of the main federal funders of scientific research and education, began terminating more than 1,000 active grants under the Trump administration. As these cuts were part of a larger wave of federal research grant terminations, I wanted to understand which fields, institutions and states were affected, which connects to my interests in public policy and economics.</p>
+</section>
 <section id="the-data" class="level2">
 <h2 class="anchored" data-anchor-id="the-data">The Data</h2>
 <p>Retrieved from TidyTuesday:<br>
 <a href="https://github.com/rfordatascience/tidytuesday/blob/main/data/2025/2025-05-06/readme.md">https://github.com/rfordatascience/tidytuesday/blob/main/data/2025/2025-05-06/readme.md</a></p>
 <p>The dataset includes information on grants for scientific research and education projects from the U.S. National Science Foundation (NSF) that have been terminated by the Trump administration in 2025. The data was collected by Grant Watch through crowdsourcing from researchers and program administrators, as the administration has not released information on these terminations.</p>
 </section>
-<section id="introduction" class="level2">
-<h2 class="anchored" data-anchor-id="introduction">Introduction</h2>
-<p>This is one of two first exploratory attempts at using R to visualize data. I chose weekly National Science Foundation grant terminations because of its relevance to the current presidential administration and its invovlement in a greater __ of research grant terminations. I thought this would be timely topic to analyze and relevant to my majors in public policy and economics.</p>
-<p>I begin by exploring the number of grant terminations per day. The data includes two waves of grant terminatinos, with almost 400 terminations mid-April, and almost 700 terminations at the end of April, for a total of around 1,100 terminations.</p>
+<section id="when-were-grants-terminated" class="level2">
+<h2 class="anchored" data-anchor-id="when-were-grants-terminated">When Were Grants Terminated?</h2>
+<p>I begin by exploring the number of grant terminations that occurred per day.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
@@ -445,13 +454,19 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>            <span class="at">y =</span> <span class="st">"Number of terminated grants"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="nsf_files/figure-html/unnamed-chunk-2-1.png" class="img-fluid figure-img" width="672"></p>
+<div id="fig-perday" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Bar chart of NSF grant terminations by date in April 2025. There are two tall bars: 388 terminations on April 18 and 651 on April 25. April 21 and April 22 each have only one termination.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-perday-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="nsf_files/figure-html/fig-perday-1.png" class="img-fluid figure-img" alt="Bar chart of NSF grant terminations by date in April 2025. There are two tall bars: 388 terminations on April 18 and 651 on April 25. April 21 and April 22 each have only one termination." width="672">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-perday-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: Number of NSF grants terminated per termination-letter date, April 2025. Almost all terminations came in two waves, on April 18 and April 25.
+</figcaption>
 </figure>
 </div>
 </div>
 </div>
+<p><a href="#fig-perday" class="quarto-xref">Figure&nbsp;1</a> shows that the terminations came in two waves, with almost 400 terminations in mid-April, and almost 700 terminations at the end of April, for a total of around 1,100 terminations.</p>
 <!--
 
 ::: {.cell}
@@ -470,12 +485,15 @@ nsf |>
 ```
 
 ::: {.cell-output-display}
-![](nsf_files/figure-html/unnamed-chunk-3-1.png){width=672}
+![](nsf_files/figure-html/unnamed-chunk-1-1.png){width=672}
 :::
 :::
 
 -->
-<p>To see if there are specific areas in which these grant terminations were targeting, I looked into what divisions these grant terminations occurred in. Here are the top 3 divisions with grants terminated, each with over 100 terminations. It seems funding toward “research on learning in formal and informal settings” was disproportionately targeted, with around 230 terminations. “Social and economics sciences,” followed by “equity for excellence in STEM” were both divisions also largely impacted.</p>
+</section>
+<section id="which-research-areas-were-affected" class="level2">
+<h2 class="anchored" data-anchor-id="which-research-areas-were-affected">Which Research Areas Were Affected?</h2>
+<p>To see whether the terminations were targeted towards specific areas of research, I looked into which NSF divisions these grant terminations occurred in. Here are the top 3 divisions with grants terminated, each with over 100 terminations.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
@@ -494,14 +512,20 @@ nsf |>
 <span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>        ) </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="nsf_files/figure-html/unnamed-chunk-4-1.png" class="img-fluid figure-img" width="672"></p>
+<div id="fig-division" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Horizontal bar chart of the three NSF divisions with more than 100 terminated grants: Research on Learning in Formal and Informal Settings with 231, Social and Economic Sciences with 145, and Equity for Excellence in STEM with 111.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-division-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="nsf_files/figure-html/fig-division-1.png" class="img-fluid figure-img" alt="Horizontal bar chart of the three NSF divisions with more than 100 terminated grants: Research on Learning in Formal and Informal Settings with 231, Social and Economic Sciences with 145, and Equity for Excellence in STEM with 111." width="672">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-division-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2: NSF divisions with more than 100 terminated grants.
+</figcaption>
 </figure>
 </div>
 </div>
 </div>
-<p>With these divisions in mind, I then looked at grant terminations by directorate, or the NSF organization that adminsitered the grant. The bar chart shows that over 400 grants were cut from the STEM Education directorate, followed by “Social, Behavioral, and Economic sciences” with over 250 cuts. Enginerring and Computer and Information Sicenece and Engineering each received around 100 terminations.</p>
+<p>As <a href="#fig-division" class="quarto-xref">Figure&nbsp;2</a> shows, funding toward Research on Learning in Formal and Informal Settings which funds research on how people learn science in and out of school, was hit hardest with 231 terminations, followed by Social and Economic Sciences (145) and Equity for Excellence in STEM (111).</p>
+<p>Each division belongs to a larger directorate, the part of NSF that oversees a broad field of science. Next, I compare terminations across directorates.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
@@ -521,14 +545,23 @@ nsf |>
 <span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>        ) </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="nsf_files/figure-html/unnamed-chunk-5-1.png" class="img-fluid figure-img" width="672"></p>
+<div id="fig-directorate" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Horizontal bar chart of terminated grants by NSF directorate. STEM Education had 416, Social, Behavioral and Economic Sciences had 266, Engineering had 94, and Computer and Information Science and Engineering had 85.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-directorate-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="nsf_files/figure-html/fig-directorate-1.png" class="img-fluid figure-img" alt="Horizontal bar chart of terminated grants by NSF directorate. STEM Education had 416, Social, Behavioral and Economic Sciences had 266, Engineering had 94, and Computer and Information Science and Engineering had 85." width="672">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-directorate-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3: The four NSF directorates with the most terminated grants.
+</figcaption>
 </figure>
 </div>
 </div>
 </div>
-<p>Looking at the award type of NSF terminations, we can see that around two-thirds of terminations involved standard grants, and almost a third of terminaitions were of continuing grants.</p>
+<p><a href="#fig-directorate" class="quarto-xref">Figure&nbsp;3</a> shows that the STEM Education directorate lost the most grants (416), followed by Social, Behavioral and Economic Sciences (266). Engineering and Computer and Information Science and Engineering each had fewer than 100 terminations.</p>
+</section>
+<section id="what-kinds-of-awards-were-terminated" class="level2">
+<h2 class="anchored" data-anchor-id="what-kinds-of-awards-were-terminated">What Kinds of Awards Were Terminated?</h2>
+<p>NSF funds research through several award types. A standard grant provides all its funding up front, while a continuing grant is paid out in yearly installments. I compared the share of terminations by award type.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
@@ -542,16 +575,31 @@ nsf |>
 <span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>        <span class="fu">labs</span>(</span>
 <span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>            <span class="at">title =</span> <span class="st">"NSF Terminations by Award Type"</span>,</span>
 <span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>            <span class="at">fill =</span> <span class="st">"Award Type"</span></span>
-<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>        ) <span class="sc">+</span> <span class="fu">theme_void</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>        ) <span class="sc">+</span> <span class="fu">theme_void</span>() <span class="sc">+</span></span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>    <span class="fu">theme</span>(</span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>        <span class="at">plot.background =</span> <span class="fu">element_rect</span>(<span class="at">fill =</span> <span class="st">"#F2EFE9"</span>, <span class="at">color =</span> <span class="cn">NA</span>),  <span class="co"># same ivory as other plots</span></span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>        <span class="at">plot.margin     =</span> <span class="fu">margin</span>(<span class="dv">12</span>, <span class="dv">12</span>, <span class="dv">12</span>, <span class="dv">12</span>),                      <span class="co"># same padding as other plots</span></span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a>        <span class="at">text            =</span> <span class="fu">element_text</span>(<span class="at">color =</span> <span class="st">"#3A3A3A"</span>)              <span class="co"># same text color</span></span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a>    )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="nsf_files/figure-html/unnamed-chunk-6-1.png" class="img-fluid figure-img" width="672"></p>
+<div id="fig-awardtype" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Pie chart of terminated grants by award type. Standard grants make up about 64 percent and continuing grants about 32 percent. Cooperative agreements, fellowship awards and interagency agreements together make up the remaining 4 percent.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-awardtype-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="nsf_files/figure-html/fig-awardtype-1.png" class="img-fluid figure-img" alt="Pie chart of terminated grants by award type. Standard grants make up about 64 percent and continuing grants about 32 percent. Cooperative agreements, fellowship awards and interagency agreements together make up the remaining 4 percent." width="672">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-awardtype-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;4: Share of terminated NSF grants by award type.
+</figcaption>
 </figure>
 </div>
 </div>
 </div>
+<p>Looking at the award type of NSF terminations, we can see that around two-thirds (64%) of terminations involved standard grants, and almost a third (32%) of terminations were continuing grants.</p>
+</section>
+<section id="which-organizations-were-affected" class="level2">
+<h2 class="anchored" data-anchor-id="which-organizations-were-affected">Which Organizations Were Affected?</h2>
+<p>Next, I compared how many grants each organization lost with the total dollars obligated to those grants.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
@@ -574,14 +622,20 @@ nsf |>
 <span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a>  ) </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="nsf_files/figure-html/unnamed-chunk-7-1.png" class="img-fluid figure-img" width="672"></p>
+<div id="fig-orgscatter" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Scatter plot with one point for each of 371 organizations, showing the number of terminated grants on the horizontal axis and total obligated dollars on the vertical axis, both on log scales. Most points sit at one terminated grant, with dollar totals ranging from about $10,000 to about $3.3 million. A small group of organizations on the right lost 10 to 24 grants each, totaling about $10 million to $17 million.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-orgscatter-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="nsf_files/figure-html/fig-orgscatter-1.png" class="img-fluid figure-img" alt="Scatter plot with one point for each of 371 organizations, showing the number of terminated grants on the horizontal axis and total obligated dollars on the vertical axis, both on log scales. Most points sit at one terminated grant, with dollar totals ranging from about $10,000 to about $3.3 million. A small group of organizations on the right lost 10 to 24 grants each, totaling about $10 million to $17 million." width="672">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-orgscatter-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;5: Number of terminated grants and total obligated dollars for each organization (both axes on a log scale). Each point is one organization.
+</figcaption>
 </figure>
 </div>
 </div>
 </div>
-<p>Looking more specifically at each organization that had grants terminated. We can see that a majority had 1 grant terminted, worth $10,000 to $5 million. A few organizations had ___ grants terminated, adding up to over $__ million of funding, likely causing massive impacts on these organzations’ research work.</p>
+<p><a href="#fig-orgscatter" class="quarto-xref">Figure&nbsp;5</a> shows that just over half of the 371 organizations had only one grant terminated, worth between $10,000 and about $3.3 million. A few organizations lost multiple grants, such as Arizona State University losing 24 grants, and the University of Michigan and the University of Colorado Boulder each losing 22.</p>
+<p>To see which organizations were impacted the most, I ranked them by the total dollars obligated to their terminated grants.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
@@ -602,101 +656,125 @@ nsf |>
 <span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a>  ) </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="nsf_files/figure-html/unnamed-chunk-8-1.png" class="img-fluid figure-img" width="672"></p>
+<div id="fig-toporgs" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Horizontal bar chart of the 15 organizations with the most terminated NSF funding. The University of Colorado at Boulder is first with about $17.4 million, followed by Arizona State University with about $15.7 million and the University of California-Irvine with about $13.6 million. The 15th organization, Illinois Institute of Technology, lost about $6.2 million.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-toporgs-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="nsf_files/figure-html/fig-toporgs-1.png" class="img-fluid figure-img" alt="Horizontal bar chart of the 15 organizations with the most terminated NSF funding. The University of Colorado at Boulder is first with about $17.4 million, followed by Arizona State University with about $15.7 million and the University of California-Irvine with about $13.6 million. The 15th organization, Illinois Institute of Technology, lost about $6.2 million." width="672">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-toporgs-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;6: The 15 organizations with the most obligated dollars in terminated NSF grants.
+</figcaption>
 </figure>
 </div>
 </div>
 </div>
-<p>To see which of these organizations were impacted the most, I sorted the organization names by those with the most NSF funding termindated. The data shows that University of Colorado Boulder, Arizona State University, and University of California-Irvine were among the top 3 organziations that lost the most funding. These top 15 organizations are all large research universities ?</p>
+<p>The data shows that University of Colorado Boulder (about $17.4 mil), Arizona State University (about $15.7 mil), and University of California-Irvine (about $13.6 mil) lost the most funding. Among the top 15, most are other large public research universities.</p>
+</section>
+<section id="which-states-were-affected" class="level2">
+<h2 class="anchored" data-anchor-id="which-states-were-affected">Which States Were Affected?</h2>
+<p>Finally, I counted terminations by the state of the receiving organization.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>nsf <span class="sc">|&gt;</span> </span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>    <span class="fu">group_by</span>(org_state) <span class="sc">|&gt;</span> </span>
-<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>    <span class="fu">summarize</span>(<span class="at">num =</span> <span class="fu">n</span>()) <span class="sc">|&gt;</span> </span>
-<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>    <span class="fu">arrange</span>(<span class="fu">desc</span>(num)) <span class="sc">|&gt;</span> </span>
-<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>    <span class="fu">slice_head</span>(<span class="at">n =</span> <span class="dv">16</span>) <span class="sc">|&gt;</span> </span>
-<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>    <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x=</span>num,<span class="at">y =</span> <span class="fu">fct_reorder</span>(org_state, num)))<span class="sc">+</span></span>
-<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>        <span class="fu">geom_col</span>(<span class="at">fill =</span> <span class="st">"#2c7fb8"</span>) <span class="sc">+</span></span>
-<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>        <span class="fu">labs</span>(</span>
-<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>            <span class="at">title =</span> <span class="st">"NSF Grant Terminations by State"</span>,</span>
-<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>            <span class="at">subtitle =</span> <span class="st">"Top 16 States"</span>,</span>
-<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>            <span class="at">x =</span> <span class="st">"Number of Grants Terminated"</span>,</span>
-<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a>            <span class="at">y =</span> <span class="cn">NULL</span></span>
-<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a>        )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>top_states <span class="ot">&lt;-</span> nsf <span class="sc">|&gt;</span> </span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(org_state)) <span class="sc">|&gt;</span> </span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(org_state) <span class="sc">|&gt;</span> </span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarize</span>(<span class="at">total =</span> <span class="fu">n</span>()) <span class="sc">|&gt;</span> </span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(total)) <span class="sc">|&gt;</span> </span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">slice_head</span>(<span class="at">n=</span><span class="dv">16</span>)</span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>nsf <span class="sc">|&gt;</span> </span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>    <span class="fu">group_by</span>(org_state) <span class="sc">|&gt;</span> </span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>    <span class="fu">summarize</span>(<span class="at">num =</span> <span class="fu">n</span>()) <span class="sc">|&gt;</span> </span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>    <span class="fu">arrange</span>(<span class="fu">desc</span>(num)) <span class="sc">|&gt;</span> </span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a>    <span class="fu">slice_head</span>(<span class="at">n =</span> <span class="dv">16</span>) <span class="sc">|&gt;</span> </span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a>    <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x=</span>num,<span class="at">y =</span> <span class="fu">fct_reorder</span>(org_state, num)))<span class="sc">+</span></span>
+<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a>        <span class="fu">geom_col</span>(<span class="at">fill =</span> <span class="st">"#2c7fb8"</span>) <span class="sc">+</span></span>
+<span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a>        <span class="fu">labs</span>(</span>
+<span id="cb7-16"><a href="#cb7-16" aria-hidden="true" tabindex="-1"></a>            <span class="at">title =</span> <span class="st">"NSF Grant Terminations by State"</span>,</span>
+<span id="cb7-17"><a href="#cb7-17" aria-hidden="true" tabindex="-1"></a>            <span class="at">subtitle =</span> <span class="st">"Top 16 States"</span>,</span>
+<span id="cb7-18"><a href="#cb7-18" aria-hidden="true" tabindex="-1"></a>            <span class="at">x =</span> <span class="st">"Number of Grants Terminated"</span>,</span>
+<span id="cb7-19"><a href="#cb7-19" aria-hidden="true" tabindex="-1"></a>            <span class="at">y =</span> <span class="cn">NULL</span></span>
+<span id="cb7-20"><a href="#cb7-20" aria-hidden="true" tabindex="-1"></a>        )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="nsf_files/figure-html/unnamed-chunk-9-1.png" class="img-fluid figure-img" width="672"></p>
+<div id="fig-states" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Horizontal bar chart of terminated grants by state for the top 16. California has the most with 112, followed by Texas with 73 and New York with 69. Massachusetts has 51, and the remaining states range from 45 down to 30, with Washington, D.C. last at 30.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-states-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="nsf_files/figure-html/fig-states-1.png" class="img-fluid figure-img" alt="Horizontal bar chart of terminated grants by state for the top 16. California has the most with 112, followed by Texas with 73 and New York with 69. Massachusetts has 51, and the remaining states range from 45 down to 30, with Washington, D.C. last at 30." width="672">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-states-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;7: The 16 states (including Washington, D.C.) with the most terminated NSF grants.
+</figcaption>
 </figure>
 </div>
 </div>
 </div>
-<p>However, examining the terminations by state, we can see that California was disrporotionately impacted, with over 110 terminations, much gretaer than the next two states. Texas and New York both have around 70 terminatinos.</p>
+<p><a href="#fig-states" class="quarto-xref">Figure&nbsp;7</a> shows that California had by far the most terminations (112), followed by Texas (73) and New York (69).</p>
+</section>
+<section id="terminations-and-senator-cruzs-list" class="level2">
+<h2 class="anchored" data-anchor-id="terminations-and-senator-cruzs-list">Terminations and Senator Cruz’s List</h2>
+<p>One interesting variable in this data set was the Cruz List, meaning whether or not a terminated grant also appears on a list released by Senator Ted Cruz (R-Texas). In February 2025, Cruz, as chairman of the Senate Commerce Committee, released a database of more than 3,400 NSF grants awarded during the Biden administration, totaling over $2 billion, that his committee labeled as promoting diversity, equity and inclusion (DEI) or “neo-Marxist” ideas (U.S. Senate Committee on Commerce, Science, and Transportation, 2025) [1]. I thought this factor would make for an interesting way to examine the termination data, and see if there are any overlaps.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>top_states <span class="ot">&lt;-</span> nsf <span class="sc">|&gt;</span> </span>
-<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(org_state)) <span class="sc">|&gt;</span> </span>
-<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(org_state) <span class="sc">|&gt;</span> </span>
-<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarize</span>(<span class="at">total =</span> <span class="fu">n</span>()) <span class="sc">|&gt;</span> </span>
-<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(total)) <span class="sc">|&gt;</span> </span>
-<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">slice_head</span>(<span class="at">n=</span><span class="dv">16</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details>
-</div>
-<p>The fact that California was the state with the leading number of terminiations seems to possibly be connected to political reasons of the current presidential adminstration being unaligned with their political ideology..? One interesting variable in this data set was the Cruz List, meaning whether or not __ was on Republic Senator Ted Cruz’s __ list. I thought this factor would make for an interesting way to examine the termination data, and see if there are any possible conjectures. Looking at the terminations by state again, we can see that most states had only half of their actual terminations appear on Cruz’s list.</p>
-<div class="cell">
-<details class="code-fold">
-<summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>cruz_states <span class="ot">&lt;-</span> nsf <span class="sc">|&gt;</span></span>
-<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(org_state)) <span class="sc">|&gt;</span></span>
-<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(org_state, in_cruz_list) <span class="sc">|&gt;</span></span>
-<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarize</span>(<span class="at">n_terminations =</span> <span class="fu">n</span>(), <span class="at">.groups =</span> <span class="st">"drop"</span>) <span class="sc">|&gt;</span> </span>
-<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">inner_join</span>(top_states, <span class="at">by =</span> <span class="st">"org_state"</span>)</span>
-<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(cruz_states, <span class="fu">aes</span>(<span class="at">x =</span> n_terminations,</span>
-<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>                       <span class="at">y =</span> <span class="fu">fct_reorder</span>(org_state, total),</span>
-<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>                       <span class="at">fill =</span> in_cruz_list))<span class="sc">+</span></span>
-<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>        <span class="fu">geom_col</span>() <span class="sc">+</span></span>
-<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>        <span class="fu">labs</span>(</span>
-<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a>            <span class="at">title =</span> <span class="st">"NSF Terminations by State Against Cruz's List"</span>,</span>
-<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a>            <span class="at">subtitle =</span> <span class="st">"Top 16 States"</span>,</span>
-<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a>            <span class="at">x =</span> <span class="st">"Number of Grants Terminated"</span>,</span>
-<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a>            <span class="at">y =</span> <span class="cn">NULL</span>, <span class="at">fill =</span> <span class="st">"On Cruz's List"</span></span>
-<span id="cb9-16"><a href="#cb9-16" aria-hidden="true" tabindex="-1"></a>        ) </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>cruz_states <span class="ot">&lt;-</span> nsf <span class="sc">|&gt;</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(org_state)) <span class="sc">|&gt;</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(org_state, in_cruz_list) <span class="sc">|&gt;</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarize</span>(<span class="at">n_terminations =</span> <span class="fu">n</span>(), <span class="at">.groups =</span> <span class="st">"drop"</span>) <span class="sc">|&gt;</span> </span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">inner_join</span>(top_states, <span class="at">by =</span> <span class="st">"org_state"</span>)</span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(cruz_states, <span class="fu">aes</span>(<span class="at">x =</span> n_terminations,</span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>                       <span class="at">y =</span> <span class="fu">fct_reorder</span>(org_state, total),</span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>                       <span class="at">fill =</span> in_cruz_list))<span class="sc">+</span></span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a>        <span class="fu">geom_col</span>() <span class="sc">+</span></span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a>        <span class="fu">labs</span>(</span>
+<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a>            <span class="at">title =</span> <span class="st">"NSF Terminations by State Against Cruz's List"</span>,</span>
+<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a>            <span class="at">subtitle =</span> <span class="st">"Top 16 States"</span>,</span>
+<span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a>            <span class="at">x =</span> <span class="st">"Number of Grants Terminated"</span>,</span>
+<span id="cb8-15"><a href="#cb8-15" aria-hidden="true" tabindex="-1"></a>            <span class="at">y =</span> <span class="cn">NULL</span>, <span class="at">fill =</span> <span class="st">"On Cruz's List"</span></span>
+<span id="cb8-16"><a href="#cb8-16" aria-hidden="true" tabindex="-1"></a>        ) </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="nsf_files/figure-html/unnamed-chunk-11-1.png" class="img-fluid figure-img" width="672"></p>
+<div id="fig-cruzstates" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Stacked horizontal bar chart of terminated grants for the top 16 states, with each bar split into grants on Senator Cruz's list and grants not on it. In every state, between about 37 and 56 percent of terminated grants appear on the list. For example, 49 of California's 112 terminations are on the list.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-cruzstates-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="nsf_files/figure-html/fig-cruzstates-1.png" class="img-fluid figure-img" alt="Stacked horizontal bar chart of terminated grants for the top 16 states, with each bar split into grants on Senator Cruz's list and grants not on it. In every state, between about 37 and 56 percent of terminated grants appear on the list. For example, 49 of California's 112 terminations are on the list." width="672">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-cruzstates-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;8: Terminated NSF grants in the top 16 states, split by whether each grant appears on Senator Cruz’s list.
+</figcaption>
 </figure>
 </div>
 </div>
 </div>
-<p>Looking at these terminations altogether in aggregate, we can see that in fact a little less than half of actual terminations appeared on Cruz’s List. This could mean <strong><em>, but also it is not a clear indication that </em></strong>.</p>
+<p>Looking at the terminations by state again, we can see that among the top 16 states, between about 37% and 56% of terminated grants appeared on Cruz’s list.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>nsf <span class="sc">|&gt;</span> </span>
-<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>    <span class="fu">group_by</span>(in_cruz_list) <span class="sc">|&gt;</span> </span>
-<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>    <span class="fu">summarize</span>(<span class="at">num =</span> <span class="fu">n</span>()) <span class="sc">|&gt;</span> </span>
-<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>    <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x=</span>in_cruz_list, <span class="at">y=</span>num, <span class="at">fill =</span> in_cruz_list)) <span class="sc">+</span></span>
-<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>        <span class="fu">geom_col</span>() <span class="sc">+</span></span>
-<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>        <span class="fu">geom_text</span>(<span class="fu">aes</span>(<span class="at">label=</span>num), <span class="at">vjust =</span> <span class="sc">-</span><span class="fl">0.2</span>) <span class="sc">+</span></span>
-<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>        <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Grant Terminations on Cruz's List"</span>, <span class="at">x =</span> <span class="st">"On Cruz's List"</span>, <span class="at">y =</span> <span class="st">"Number of Grants Terminated"</span>, <span class="at">fill =</span> <span class="st">"Cruz's List"</span>) </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>nsf <span class="sc">|&gt;</span> </span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>    <span class="fu">group_by</span>(in_cruz_list) <span class="sc">|&gt;</span> </span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>    <span class="fu">summarize</span>(<span class="at">num =</span> <span class="fu">n</span>()) <span class="sc">|&gt;</span> </span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>    <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x=</span>in_cruz_list, <span class="at">y=</span>num, <span class="at">fill =</span> in_cruz_list)) <span class="sc">+</span></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>        <span class="fu">geom_col</span>() <span class="sc">+</span></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>        <span class="fu">geom_text</span>(<span class="fu">aes</span>(<span class="at">label=</span>num), <span class="at">vjust =</span> <span class="sc">-</span><span class="fl">0.2</span>) <span class="sc">+</span></span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>        <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Grant Terminations on Cruz's List"</span>, <span class="at">x =</span> <span class="st">"On Cruz's List"</span>, <span class="at">y =</span> <span class="st">"Number of Grants Terminated"</span>, <span class="at">fill =</span> <span class="st">"Cruz's List"</span>) </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="nsf_files/figure-html/unnamed-chunk-12-1.png" class="img-fluid figure-img" width="672"></p>
+<div id="fig-cruztotal" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Bar chart with two bars: 572 terminated grants were not on Senator Cruz's list and 469 were on it.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-cruztotal-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="nsf_files/figure-html/fig-cruztotal-1.png" class="img-fluid figure-img" alt="Bar chart with two bars: 572 terminated grants were not on Senator Cruz's list and 469 were on it." width="672">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-cruztotal-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;9: Total terminated NSF grants on and not on Senator Cruz’s list.
+</figcaption>
 </figure>
 </div>
 </div>
 </div>
-<!--
+<p>Looking at all the terminations together, we can see that in fact a little less than half of actual terminations appeared on Cruz’s List – 469 of the 1041 terminated grants (about 45%) appeared on Cruz’s list. This overlap is large, which suggests the list and the terminations could havve targeted similar kinds of research, but more than half of the terminated grants were not on the list, so the list alone does not explain which grants were cut.</p>
+<p>[1] U.S. Senate Committee on Commerce, Science, and Transportation. (2025, February 11). <em>Cruz-led investigation uncovers $2 billion in woke DEI grants at NSF, releases full database</em> [Press release]. <a href="https://www.commerce.senate.gov/2025/2/cruz-led-investigation-uncovers-2-billion-in-woke-dei-grants-at-nsf-releases-full-database" class="uri">https://www.commerce.senate.gov/2025/2/cruz-led-investigation-uncovers-2-billion-in-woke-dei-grants-at-nsf-releases-full-database</a> <!--
 
 ::: {.cell}
 
@@ -718,12 +796,11 @@ nsf |>
 ```
 
 ::: {.cell-output-display}
-![](nsf_files/figure-html/unnamed-chunk-13-1.png){width=672}
+![](nsf_files/figure-html/unnamed-chunk-2-1.png){width=672}
 :::
 :::
 
--->
-<!--
+--> <!--
 
 ::: {.cell}
 
@@ -744,12 +821,11 @@ nsf |>
 ```
 
 ::: {.cell-output-display}
-![](nsf_files/figure-html/unnamed-chunk-14-1.png){width=672}
+![](nsf_files/figure-html/unnamed-chunk-3-1.png){width=672}
 :::
 :::
 
--->
-<!--
+--> <!--
 
 ::: {.cell}
 
@@ -767,26 +843,12 @@ nsf |>
             y = "Number of terminated grants")
 ```
 
-::: {.cell-output .cell-output-stderr}
-
-```
-`summarise()` has regrouped the output.
-ℹ Summaries were computed grouped by termination_letter_date and in_cruz_list.
-ℹ Output is grouped by termination_letter_date.
-ℹ Use `summarise(.groups = "drop_last")` to silence this message.
-ℹ Use `summarise(.by = c(termination_letter_date, in_cruz_list))` for
-  per-operation grouping (`?dplyr::dplyr_by`) instead.
-```
-
-
-:::
-
 ::: {.cell-output-display}
-![](nsf_files/figure-html/unnamed-chunk-15-1.png){width=672}
+![](nsf_files/figure-html/unnamed-chunk-4-1.png){width=672}
 :::
 :::
 
- -->
+ --></p>
 
 
 </section>
