@@ -45,12 +45,12 @@ B.A. in Public Policy and Economics; Minor in Data Science
 
 <a class="project-card" href="tx2026.html">
   <img src="images/texascard.png" alt="Histogram of correlations from 5,000 random shuffles of county swings">
-  <span>Texas County Vote Margin Swing, 2024–2026</span>
+  <span>Texas 2026 Midterms Vote Margin Swing</span>
 </a>
 
 <a class="project-card" href="traffic.html">
   <img src="images/trafficcard.png" alt="Chart of search hit rates by race in four California cities">
-  <span>Policing Disparities in California Cities</span>
+  <span>Traffic Stop "Hit" Rates in California</span>
 </a>
 
 <a class="project-card" href="nsf.html">
