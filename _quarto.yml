@@ -16,11 +16,11 @@ website:
             href: tx2026.qmd
           - text: "Traffic Stop Analysis"
             href: traffic.qmd
-          - text: "NSF Grants"
+          - text: "NSF Grant Terminations"
             href: nsf.qmd
-          - text: "Obama Tweets"
+          - text: "Obama Tweets Text Analysis"
             href: obama.qmd
-          - text: "U.S. Gas Prices"
+          - text: "Weekly U.S. Gas Prices"
             href: gas.qmd
           - text: "Gas Price Explorer"
             href: gas-app.qmd

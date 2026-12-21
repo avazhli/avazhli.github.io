@@ -64,23 +64,23 @@ B.A. in Public Policy and Economics; Minor in Data Science
 </a>
 
 <a class="project-card" href="gas.html">
-  <img src="images/gascard.png" alt="Chart of average US gas prices over time">
-  <span>US Gas Prices</span>
+  <img src="images/gascard.png" alt="Chart of average U.S. gas prices over time">
+  <span>Weekly U.S. Gas Prices</span>
 </a>
 
-<a class="project-card" href="gas.html">
+<a class="project-card" href="gas-app.html">
   <img src="images/shinycard.png" alt="Weekly gas prices explorer with sliders and chart">
-  <span>Weekly US Gas Prices Explorer</span>
+  <span>Weekly U.S. Gas Prices Explorer</span>
 </a>
 
 <a class="project-card" href="ethics.html">
-  <img src="images/ethicscard.png" alt="Ethics essay text ">
+  <img src="images/ethicscard.png" alt="Facial recognition ethics introduction text">
   <span>Facial Recognition and Data Ethics</span>
 </a>
 
 <a class="project-card" href="ds002final.html">
   <img src="images/ds002finalcard.png" alt="Title slide of final presentation">
-  <span>Final DS 002 Presentation</span>
+  <span>Final Data Science Presentation (DS 002)</span>
 </a>
 
 :::
