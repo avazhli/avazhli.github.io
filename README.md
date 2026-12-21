@@ -23,7 +23,6 @@ R, tidyverse, Quarto, SQL, GitHub Pages
 ## Repository structure
 - `index.qmd`: home/landing page
 - `about.qmd`: about me/resume page
-- `projects/`: project write-ups
 - `data/`: datasets used in the projects
 - `images/`: all images used & in presentation
 - `_quarto.yml`: site configuration

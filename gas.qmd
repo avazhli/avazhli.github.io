@@ -159,3 +159,12 @@ weekly_gas |>
 ```
 
 To compare grades fairly, @fig-box only uses weeks from February 2007 onward, when diesel grade data begins. Over this period, diesel's median price (about \$3.28) was higher than regular and midgrade gasoline but lower than premium. Gasoline grades had lower minimum prices than diesel, while premium gasoline reached the highest price of any grade, about \$6.06.
+
+
+
+## Explore the Data Yourself
+I created an interactive Shiny app to model fuel and grades within a range of years of your choosing. It shows the highest and lowest weekly prices, the overall change for the time window you select, and a graph of the price over time.
+
+<iframe src="https://avazhli.shinyapps.io/gas-prices/" width="100%" height="750px"
+        style="border:none; border-radius:10px;"
+        title="Interactive app for exploring weekly U.S. fuel prices"></iframe>
