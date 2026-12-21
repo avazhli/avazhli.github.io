@@ -4,6 +4,7 @@
 library(shiny)
 library(bslib)
 library(tidyverse)
+thematic::thematic_shiny(font = "auto")
 
 # ---- Data ----------------------------------------------------------
 gas <- read_csv("gas_prices.csv", show_col_types = FALSE) |>
@@ -15,19 +16,20 @@ gas <- read_csv("gas_prices.csv", show_col_types = FALSE) |>
 # ---- Colors/Theme---- ----------------------------------------------
 japandi_theme <- bs_theme(
   bg = "#F2EFE9", fg = "#3A3A3A",               # background, font
-  primary = "#734E30", secondary = "#8F9E8B",   # primary button colors, secondary
+  primary = "#734E30",   # primary button colors, secondary
   base_font    = font_google("Lato"), 
   heading_font = font_google("Cormorant Garamond")
 )
 
 grade_colors <- c("#734E30", "#8F9E8B", "#C28E7A", "#464831")
 
-color_box <- value_box_theme(bg = "#C28E7A", fg = "#F2EFE9")
+color_box <- value_box_theme(bg = "#a7b0a4", fg = "#3A3A3A")
 
 # ---- User interface -------------------------------------------------
 ui <- page_sidebar(
   title = "U.S. Weekly Fuel Prices Explorer",
   theme = japandi_theme,
+  tags$style(".bslib-value-box .value-box-value { font-family: 'Lato', sans-serif !important; font-weight: 700; }"),
 
   sidebar = sidebar(
     radioButtons("fuel", "Fuel", choices = c("Gasoline", "Diesel")),
@@ -61,6 +63,7 @@ server <- function(input, output, session) {
   # When the fuel changes, show only that fuel's grades
   observeEvent(input$fuel, {
     grades <- gas |> filter(fuel == input$fuel) |> distinct(grade) |> pull(grade)
+    grades <- c("All", setdiff(grades, "All"))
     updateCheckboxGroupInput(session, "grades", choices = grades, selected = "All")
   })
 

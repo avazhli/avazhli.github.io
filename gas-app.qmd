@@ -1,0 +1,24 @@
+---
+title: "U.S. Weekly Gas Prices Explorer"
+description: Shiny App with gas prices  from TidyTuesday data
+author: Ava Li
+date: December 18, 2026
+date-modified: today
+format: html
+code-fold: true
+execute:
+  warning: false
+  message: false
+---
+## Explore the Data Yourself
+After doing some exploratory work with the TidyTuesday weekly gas prices data in an earlier project, I wanted to create an interactive Shiny app with the data. This application allows you to model fuel and grades within a range of years of your choosing. It shows the highest and lowest weekly prices, the overall change for the time window you select, and a graph of the price over time.
+
+<iframe src="https://avazhli.shinyapps.io/gas-prices/" width="100%" height="750px"
+        style="border:none; border-radius:10px;"
+        title="Interactive app for exploring weekly U.S. fuel prices"></iframe>
+
+## The Data
+This data is retrieved from TidyTuesday:   
+[https://github.com/rfordatascience/tidytuesday/tree/main/data/2025/2025-07-01](https://github.com/rfordatascience/tidytuesday/tree/main/data/2025/2025-07-01)
+
+The data is originally from the U.S. Energy Information Administration (EIA), which surveys about 1,000 gas stations and about 590 diesel outlets every Monday and publishes the average U.S. retail price per gallon, including taxes. Gasoline prices are broken down by grade (regular, midgrade, premium) and formulation (conventional, or reformulated gasoline, which is required in some areas to reduce air pollution). Diesel prices are broken down by sulfur content. All prices are in U.S. dollars per gallon and are not adjusted for inflation.

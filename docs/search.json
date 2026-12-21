@@ -550,7 +550,7 @@
     "href": "index.html#projects",
     "title": "Ava Li",
     "section": "Projects",
-    "text": "Projects\n\n\n  Texas County Vote Margin Swing, 2024–2026 \n  Policing Disparities in California Cities \n  NSF Grant Terminations \n  Text Analysis of Obama’s Tweets \n  US Gas Prices \n  Facial Recognition and Data Ethics \n  Final DS 002 Presentation"
+    "text": "Projects\n\n\n  Texas County Vote Margin Swing, 2024–2026 \n  Policing Disparities in California Cities \n  NSF Grant Terminations \n  Text Analysis of Obama’s Tweets \n  US Gas Prices \n  Weekly US Gas Prices Explorer \n  Facial Recognition and Data Ethics \n  Final DS 002 Presentation"
   },
   {
     "objectID": "about.html#research",
@@ -684,5 +684,26 @@
     "title": "U.S. Weekly Gas Prices",
     "section": "Explore the Data Yourself",
     "text": "Explore the Data Yourself\nI created an interactive Shiny app to model fuel and grades within a range of years of your choosing. It shows the highest and lowest weekly prices, the overall change for the time window you select, and a graph of the price over time."
+  },
+  {
+    "objectID": "gas-app.html",
+    "href": "gas-app.html",
+    "title": "U.S. Weekly Gas Prices Explorer",
+    "section": "",
+    "text": "After doing some exploratory work with the TidyTuesday weekly gas prices data in an earlier project, I wanted to create an interactive Shiny app with the data. This application allows you to model fuel and grades within a range of years of your choosing. It shows the highest and lowest weekly prices, the overall change for the time window you select, and a graph of the price over time."
+  },
+  {
+    "objectID": "gas-app.html#explore-the-data-yourself",
+    "href": "gas-app.html#explore-the-data-yourself",
+    "title": "U.S. Weekly Gas Prices Explorer",
+    "section": "",
+    "text": "After doing some exploratory work with the TidyTuesday weekly gas prices data in an earlier project, I wanted to create an interactive Shiny app with the data. This application allows you to model fuel and grades within a range of years of your choosing. It shows the highest and lowest weekly prices, the overall change for the time window you select, and a graph of the price over time."
+  },
+  {
+    "objectID": "gas-app.html#the-data",
+    "href": "gas-app.html#the-data",
+    "title": "U.S. Weekly Gas Prices Explorer",
+    "section": "The Data",
+    "text": "The Data\nThis data is retrieved from TidyTuesday:\nhttps://github.com/rfordatascience/tidytuesday/tree/main/data/2025/2025-07-01\nThe data is originally from the U.S. Energy Information Administration (EIA), which surveys about 1,000 gas stations and about 590 diesel outlets every Monday and publishes the average U.S. retail price per gallon, including taxes. Gasoline prices are broken down by grade (regular, midgrade, premium) and formulation (conventional, or reformulated gasoline, which is required in some areas to reduce air pollution). Diesel prices are broken down by sulfur content. All prices are in U.S. dollars per gallon and are not adjusted for inflation."
   }
 ]

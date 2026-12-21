@@ -1,0 +1,11 @@
+name: gas-prices
+title:
+username: avazhli
+account: avazhli
+server: shinyapps.io
+hostUrl: https://api.shinyapps.io/v1
+appId: 18664223
+appGuid:
+bundleId: 12971451
+url: https://avazhli.shinyapps.io/gas-prices/
+version: 1

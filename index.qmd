@@ -44,7 +44,7 @@ B.A. in Public Policy and Economics; Minor in Data Science
 ::: {.project-grid}
 
 <a class="project-card" href="tx2026.html">
-  <img src="images/texascard.png" alt="Boxplot of Democratic swing in Texas counties">
+  <img src="images/texascard.png" alt="Histogram of correlations from 5,000 random shuffles of county swings">
   <span>Texas County Vote Margin Swing, 2024–2026</span>
 </a>
 
@@ -54,12 +54,12 @@ B.A. in Public Policy and Economics; Minor in Data Science
 </a>
 
 <a class="project-card" href="nsf.html">
-  <img src="images/nsfcard.png" alt="Line chart of NSF grant terminations per day">
+  <img src="images/nsfcard.png" alt="Scatter plot of number of NSF terminated grants and total obligated dollars for each organization">
   <span>NSF Grant Terminations</span>
 </a>
 
 <a class="project-card" href="obama.html">
-  <img src="images/obamacard.png" alt="Word frequency chart from Obama's tweets">
+  <img src="images/obamacard2.png" alt="Word frequency chart from Obama's tweets">
   <span>Text Analysis of Obama's Tweets</span>
 </a>
 
@@ -68,8 +68,13 @@ B.A. in Public Policy and Economics; Minor in Data Science
   <span>US Gas Prices</span>
 </a>
 
+<a class="project-card" href="gas.html">
+  <img src="images/shinycard.png" alt="Weekly gas prices explorer with sliders and chart">
+  <span>Weekly US Gas Prices Explorer</span>
+</a>
+
 <a class="project-card" href="ethics.html">
-  <img src="images/facial.png" alt="Illustration of facial recognition technology">
+  <img src="images/ethicscard.png" alt="Ethics essay text ">
   <span>Facial Recognition and Data Ethics</span>
 </a>
 

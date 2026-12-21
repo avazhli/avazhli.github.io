@@ -22,6 +22,8 @@ website:
             href: obama.qmd
           - text: "U.S. Gas Prices"
             href: gas.qmd
+          - text: "Gas Price Explorer"
+            href: gas-app.qmd
           - text: "Ethics: Data and Power"
             href: ethics.qmd
           - text: "DS 002 Final Presentation"
